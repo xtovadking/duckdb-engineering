@@ -1,0 +1,422 @@
+{
+  "tested_commit": "b45380ccfa98d70da5af9ceea5eb9175104d7bdc",
+  "tested_source_tree": "59755cf85d08437fc3d67a8576c0a0b7dff2737a",
+  "runs": [
+    {
+      "id": 51914930577,
+      "mode": "push",
+      "url": "https://github.com/xtovadking/duckdb-engineering/actions/runs/51914930577",
+      "jobs": [
+        {
+          "id": 160508492953,
+          "name": "airflow-graph",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install separate Airflow lock and check DAG graph",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160508493360,
+          "name": "verify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare locked core and API environments",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run clean integrated local capstone and diagnostics",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and smoke test isolated serving container",
+              "conclusion": "success"
+            },
+            {
+              "name": "Package approved-run candidate",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 51915174460,
+      "mode": "workflow_dispatch, all",
+      "url": "https://github.com/xtovadking/duckdb-engineering/actions/runs/51915174460",
+      "jobs": [
+        {
+          "id": 160509282157,
+          "name": "live-object-storage",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install exact locked environments",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute live service acceptance (mandatory assertions)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160509282335,
+          "name": "live-postgres",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install exact locked environments",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute live service acceptance (mandatory assertions)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160509282359,
+          "name": "live-iceberg-rest",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install exact locked environments",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute live service acceptance (mandatory assertions)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160509282454,
+          "name": "live-airflow",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install exact locked environments",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute live service acceptance (mandatory assertions)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verified_artifacts": [
+    {
+      "id": 17899093221,
+      "name": "edap-live-iceberg-rest-b45380ccfa98d70da5af9ceea5eb9175104d7bdc",
+      "sha256": "sha256:4b5fb399220e2ff9dd476b9d9a38ced9d93c0f7b6f78eee979100c88ff08876e",
+      "size": 783,
+      "verified_bytes": true
+    },
+    {
+      "id": 17898999649,
+      "name": "edap-live-airflow-b45380ccfa98d70da5af9ceea5eb9175104d7bdc",
+      "sha256": "sha256:ce7dc0a77feb955c6625ae6c4dd24b3b523d920b510ccfa42b67c441646d9e9e",
+      "size": 1842,
+      "verified_bytes": true
+    },
+    {
+      "id": 17898847657,
+      "name": "edap-live-object-storage-b45380ccfa98d70da5af9ceea5eb9175104d7bdc",
+      "sha256": "sha256:940a6ef78fffadd02250dccf0cac218a616ca86338412e3f3cc1b47715fda1f7",
+      "size": 1189,
+      "verified_bytes": true
+    },
+    {
+      "id": 17898799855,
+      "name": "edap-live-postgres-b45380ccfa98d70da5af9ceea5eb9175104d7bdc",
+      "sha256": "sha256:167eafbe96088050ddeda5aea9b3ac27bbceee9f75f3ede1f6794bfec4f3d4b0",
+      "size": 673,
+      "verified_bytes": true
+    }
+  ],
+  "mode": "Hosted isolated synthetic service acceptance; not production acceptance",
+  "excerpts": {
+    "airflow-graph": [
+      "2026-12-26T07:22:44.4631024Z PASS Airflow 3.4.1 DAG graph, five tasks, pool, ordering and active-run limit; scheduler not tested"
+    ],
+    "verify": [
+      "2026-12-26T07:22:53.6820279Z PASS core_lock",
+      "2026-12-26T07:22:53.7466185Z PASS api_lock",
+      "2026-12-26T07:22:54.1121911Z PASS core_dependencies",
+      "2026-12-26T07:22:54.3276026Z PASS api_dependencies",
+      "2026-12-26T07:22:54.7942821Z PASS extension_preflight",
+      "2026-12-26T07:22:55.8609558Z PASS fixture",
+      "2026-12-26T07:22:56.2275835Z PASS fixture_quality",
+      "2026-12-26T07:23:52.4689570Z PASS pipeline",
+      "2026-12-26T07:23:53.0692241Z PASS cross_engine_lineage",
+      "2026-12-26T07:24:17.6986112Z PASS lakehouse",
+      "2026-12-26T07:24:35.6244250Z PASS performance",
+      "2026-12-26T07:24:35.8396809Z PASS engine_security",
+      "2026-12-26T07:24:36.5060478Z PASS api",
+      "2026-12-26T07:24:40.0279717Z PASS pinned_readers",
+      "2026-12-26T07:24:40.2436207Z PASS alerts",
+      "2026-12-26T07:24:40.6588204Z PASS service_diagnostics",
+      "2026-12-26T07:24:41.8261443Z PASS recovery",
+      "2026-12-26T07:24:43.1969245Z PASS upgrade",
+      "2026-12-26T07:24:44.9660944Z PASS reliability",
+      "2026-12-26T07:24:45.8334632Z PASS staged_serving",
+      "2026-12-26T07:24:45.8355664Z PASS local capstone; service gates remain pending",
+      "2026-12-26T07:24:55.2016064Z PASS rejected removed pending service gates",
+      "2026-12-26T07:24:55.2016758Z PASS rejected incorrect business metric",
+      "2026-12-26T07:24:55.2017611Z PASS rejected unrelated benchmark release",
+      "2026-12-26T07:24:55.2018502Z PASS rejected restore beyond local budget",
+      "2026-12-26T07:24:55.2018982Z PASS rejected unauthorized cross-store HTTP success",
+      "2026-12-26T07:24:55.2019456Z PASS rejected false Docker validation",
+      "2026-12-26T07:24:55.2020358Z PASS local evidence, six inconsistent-evidence cases rejected; no production authorization",
+      "2026-12-26T07:25:15.2230336Z PASS actual container security and resource limits",
+      "2026-12-26T07:25:15.2427424Z PASS actual read-only mounts",
+      "2026-12-26T07:25:15.3906293Z PASS non-root process, zero effective capabilities and no-new-privileges",
+      "2026-12-26T07:25:21.4265249Z PASS forced container failure and restart with exact authorized result and denied requests",
+      "2026-12-26T07:24:53.4649895Z   \"production_promotion_authorized\": false,",
+      "2026-12-26T07:24:53.4652614Z   \"restart_seconds\": 0.3749,",
+      "2026-12-26T07:24:53.4653223Z   \"restore_plus_service_smoke_seconds\": 0.7369,",
+      "2026-12-26T07:25:15.1262079Z {",
+      "2026-12-26T07:25:15.1263009Z   \"health\": 200,",
+      "2026-12-26T07:25:15.1263751Z   \"query\": {",
+      "2026-12-26T07:25:15.1264970Z     \"release_id\": \"gov-ccf87dcd91bc6347a29fa6e52780f604fc4abeeca4b6178ca7605115c5c1a5ee\",",
+      "2026-12-26T07:25:15.1266038Z     \"store_id\": \"S01\",",
+      "2026-12-26T07:25:15.1266633Z     \"sales_lines\": 7461,",
+      "2026-12-26T07:25:15.1267037Z     \"net_sales\": \"2749671.69\"",
+      "2026-12-26T07:25:15.1267443Z   },",
+      "2026-12-26T07:25:15.1267862Z   \"missing_token\": 401,",
+      "2026-12-26T07:25:15.1268599Z   \"cross_store\": 403,",
+      "2026-12-26T07:25:15.1269042Z   \"metrics_unauthorized\": 403,",
+      "2026-12-26T07:25:15.1269477Z   \"metrics_authorized\": 200,",
+      "2026-12-26T07:25:15.1269891Z   \"source_unchanged\": true",
+      "2026-12-26T07:25:15.1270301Z }",
+      "2026-12-26T07:25:15.2230336Z PASS actual container security and resource limits",
+      "2026-12-26T07:25:15.2427424Z PASS actual read-only mounts",
+      "2026-12-26T07:25:21.4080698Z {",
+      "2026-12-26T07:25:21.4081642Z   \"health\": 200,",
+      "2026-12-26T07:25:21.4082216Z   \"query\": {",
+      "2026-12-26T07:25:21.4083136Z     \"release_id\": \"gov-ccf87dcd91bc6347a29fa6e52780f604fc4abeeca4b6178ca7605115c5c1a5ee\",",
+      "2026-12-26T07:25:21.4084152Z     \"store_id\": \"S01\",",
+      "2026-12-26T07:25:21.4084961Z     \"sales_lines\": 7461,",
+      "2026-12-26T07:25:21.4085555Z     \"net_sales\": \"2749671.69\"",
+      "2026-12-26T07:25:21.4086178Z   },",
+      "2026-12-26T07:25:21.4086694Z   \"missing_token\": 401,",
+      "2026-12-26T07:25:21.4087289Z   \"cross_store\": 403,",
+      "2026-12-26T07:25:21.4087806Z   \"metrics_unauthorized\": 403,",
+      "2026-12-26T07:25:21.4088230Z   \"metrics_authorized\": 200,",
+      "2026-12-26T07:25:21.4088667Z   \"source_unchanged\": true",
+      "2026-12-26T07:25:21.4089084Z }",
+      "2026-12-26T07:25:21.4265249Z PASS forced container failure and restart with exact authorized result and denied requests",
+      "2026-12-26T07:25:21.4475385Z sha256:3ac8f2323551c144a8302b9c271fdd4490967a282d73ef00918f7500b9248062"
+    ],
+    "live-object-storage": [
+      "2026-12-26T07:25:35.3154286Z sha256:4b444e65387d720c34e85ca9a6ae6b1c232d0d02d23f874dbaf8779a34c35359 [\"postgres@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57\"]",
+      "2026-12-26T07:25:35.3343619Z sha256:f252f631f4bffc6ad77a9f86396bd25d5fd5ca04a382d43e67ed1418e8ce65be [\"chrislusf/seaweedfs@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef\"]",
+      "2026-12-26T07:25:39.0443039Z PASS authenticated upload, listing/glob and full remote row parity (100000, Decimal('36336360.55'))",
+      "2026-12-26T07:25:39.0446621Z PASS invalid local credentials rejected",
+      "2026-12-26T07:25:40.9656704Z PASS independent append, snapshot isolation, overlapping update rejection and fresh replay",
+      "2026-12-26T07:25:40.9862499Z PASS live profile object-storage; production authorization remains separate."
+    ],
+    "live-postgres": [
+      "2026-12-26T07:25:43.8335646Z PASS source grants SELECT, INSERT, DELETE: t|f|f",
+      "2026-12-26T07:25:44.1056072Z PASS PostgreSQL server denied loader write; source business metrics 100000|36336360.55",
+      "2026-12-26T07:25:53.7123593Z sha256:4b444e65387d720c34e85ca9a6ae6b1c232d0d02d23f874dbaf8779a34c35359 [\"postgres@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57\"]",
+      "2026-12-26T07:25:53.7174563Z PASS live profile postgres; production authorization remains separate."
+    ],
+    "live-iceberg-rest": [
+      "2026-12-26T07:25:54.6698243Z sha256:f252f631f4bffc6ad77a9f86396bd25d5fd5ca04a382d43e67ed1418e8ce65be [\"chrislusf/seaweedfs@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef\"]",
+      "2026-12-26T07:26:15.8196392Z PASS 11 marts, 15 metrics {'sales_line_count': 100001, 'gross_sales': Decimal('38247838.63'), 'total_discount': Decimal('1911439.08'), 'net_sales': Decimal('36336399.55'), 'units_sold': 300296, 'order_count': 33335, 'unidentified_sales_lines': 10003, 'inventory_movement_count': 100323, 'inventory_on_hand': 21714, 'store_S04_net': Decimal('8961302.14'), 'store_S01_net': Decimal('9075176.80'), 'store_S03_net': Decimal('9159808.62'), 'store_S02_net': Decimal('9140111.99'), 'sales_before_cutoff': Decimal('1577712.85'), 'inventory_before_cutoff': 67091}",
+      "2026-12-26T07:27:07.3649363Z FIRST_METRICS {'gross_sales': '38247838.63', 'inventory_before_cutoff': 67091, 'inventory_movement_count': 100323, 'inventory_on_hand': 21714, 'net_sales': '36336399.55', 'order_count': 33335, 'sales_before_cutoff': '1577712.85', 'sales_line_count': 100001, 'store_S01_net': '9075176.80', 'store_S02_net': '9140111.99', 'store_S03_net': '9159808.62', 'store_S04_net': '8961302.14', 'total_discount': '1911439.08', 'unidentified_sales_lines': 10003, 'units_sold': 300296}",
+      "2026-12-26T07:27:07.3652911Z FINAL_METRICS {'gross_sales': '38247838.63', 'inventory_before_cutoff': 67091, 'inventory_movement_count': 100323, 'inventory_on_hand': 21713, 'net_sales': '36336397.55', 'order_count': 33335, 'sales_before_cutoff': '1577710.85', 'sales_line_count': 100001, 'store_S01_net': '9075174.80', 'store_S02_net': '9140111.99', 'store_S03_net': '9159808.62', 'store_S04_net': '8961302.14', 'total_discount': '1911441.08', 'unidentified_sales_lines': 10003, 'units_sold': 300296}",
+      "2026-12-26T07:27:13.0018946Z SNAPSHOTS [(0, 0, '2026-12-26T07:27:07.996121+00:00'), (1, 1, '2026-12-26T07:27:08.681082+00:00'), (2, 1, '2026-12-26T07:27:09.095128+00:00'), (3, 2, '2026-12-26T07:27:10.475120+00:00')]",
+      "2026-12-26T07:27:13.0019804Z HISTORICAL NET SALES 36336399.55 36336397.55 INVENTORY 21714 21713",
+      "2026-12-26T07:27:13.0020572Z PASS two governed facts, multi-table snapshots, time travel, rollback, metadata-only schema evolution, read-only reopen and source integrity",
+      "2026-12-26T07:27:14.2202163Z PASS authenticated REST appends and fresh-client row/snapshot parity",
+      "2026-12-26T07:27:14.2442813Z PASS live profile iceberg-rest; production authorization remains separate."
+    ],
+    "live-airflow": [
+      "2026-12-26T07:25:33.0066628Z PASS Airflow 3.4.1 DAG graph, five tasks, pool, ordering and active-run limit; scheduler not tested",
+      "2026-12-26T07:25:52.8699469Z sha256:4b444e65387d720c34e85ca9a6ae6b1c232d0d02d23f874dbaf8779a34c35359 [\"postgres@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57\"]",
+      "2026-12-26T07:27:07.8914783Z PASS scheduler-backed five-task success and replay",
+      "2026-12-26T07:27:23.7946142Z Actual scheduler states: {'prepare': '', 'transform': '', 'validate': '', 'publish': '', 'ingest': 'queued'}",
+      "2026-12-26T07:27:28.3936414Z Actual scheduler states: {'ingest': 'up_for_retry', 'prepare': '', 'transform': '', 'validate': '', 'publish': ''}",
+      "2026-12-26T07:31:28.5823895Z Actual scheduler states: {'prepare': '', 'transform': '', 'validate': '', 'publish': '', 'ingest': 'running'}",
+      "2026-12-26T07:31:33.1733085Z Actual scheduler states: {'prepare': 'upstream_failed', 'transform': '', 'validate': '', 'publish': '', 'ingest': 'failed'}",
+      "2026-12-26T07:31:37.7073523Z Actual scheduler states: {'prepare': 'upstream_failed', 'transform': 'upstream_failed', 'validate': 'upstream_failed', 'publish': 'upstream_failed', 'ingest': 'failed'}",
+      "2026-12-26T07:31:37.7077278Z PASS actual scheduler retry and failure, no publication, pointer unchanged",
+      "2026-12-26T07:32:41.2324784Z PASS scheduler-backed five-task success and replay",
+      "2026-12-26T07:32:41.4576012Z PASS post-recovery business metrics: (100001, Decimal('36336397.55'), 100323)",
+      "2026-12-26T07:32:44.4844414Z PASS live profile airflow; production authorization remains separate."
+    ]
+  }
+}

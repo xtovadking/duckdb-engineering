@@ -2,9 +2,9 @@
 
 **Build Production-Ready Analytics Platforms with SQL, Python, Parquet, Polars, dbt, DuckLake, Apache Iceberg, and High-Performance Data Pipelines**
 
-**Xto Vadking — First edition — v1.0.0-rc.1 (local verification candidate, not a published tag)**
+**Xto Vadking — First edition — v1.0.0-rc.2 (hosted lab verification candidate; not a published tag)**
 
-The Enterprise DuckDB Analytics Platform (EDAP) is a synthetic retail analytics reference implementation. The local workflow is implemented; PostgreSQL, S3-compatible storage, shared DuckLake, Iceberg REST, actual Airflow scheduling, Docker and hosted CI are advanced service profiles with outstanding validation. No paid account is required for the core. MotherDuck is optional and must not be accessed without approved account, billing and data-transfer permissions.
+The Enterprise DuckDB Analytics Platform (EDAP) is a synthetic retail analytics reference implementation. The local workflow and the isolated PostgreSQL, S3-compatible storage, shared DuckLake, Iceberg REST, Airflow scheduler/recovery and Docker service profiles passed their documented hosted acceptance checks. This is a production-oriented teaching reference, not a certified deployment on a reader’s infrastructure. No paid account is required for the core. MotherDuck is optional and must not be accessed without approved account, billing and data-transfer permissions.
 
 ## Prerequisites and setup
 
@@ -83,20 +83,19 @@ See Chapter 8.5 for a second same-profile benchmark and comparison. Use 20 trial
 
 Provision secrets interactively or through a trusted secret manager; `.env.example` lists variables but contains no live values. Before deploying anything, verify container images/digests, roles, permissions, TLS, resource budgets, service recovery and cloud subscriptions. Lab endpoints bind only to loopback, and no tests should be directed at production systems. Tear down only disposable profiles you own; do not remove real data volumes.
 
-Original companion code is licensed under the [MIT license](LICENSE). The book, author branding, artwork, and third-party software are not relicensed; dependencies remain under their respective licenses. See [release notes](RELEASE_NOTES.md), [verification record](VERIFICATION.md), and [operations runbook](ops/runbook.md). This archive is a local verification candidate; the approved repository and reader release are not yet public. See VERIFICATION.md for the exact acceptance scope, including blocked services.
+Original companion code is licensed under the [MIT license](LICENSE). The book, author branding, artwork, and third-party software are not relicensed; dependencies remain under their respective licenses. See [release notes](RELEASE_NOTES.md), [verification record](VERIFICATION.md), and [operations runbook](ops/runbook.md). This is a verification candidate based on the tested source revision; the reader release is not yet public. See VERIFICATION.md for the exact acceptance scope and remaining limitations.
 
 ## First-edition downloads and issue reporting
 
-The proposed edition asset is `EDAP-Companion-Engineering-v1.0.0-rc.1.zip`. This is a **candidate filename**, not evidence of a GitHub release. Once the author has approved public release and a published asset is verified, use the exact edition-specific release page in the book's resource section. Do not download the automatic GitHub source archive in place of the named asset. Check the SHA-256 against the release verification summary before extracting. When the repository is public, use GitHub Issues to report defects, including edition/tag, platform, interpreter and dependency versions, sanitized command and expected versus observed output. Never attach secrets, live datasets, private book material or personally identifying information.
+The proposed edition asset is `EDAP-Companion-Engineering-v1.0.0-rc.2.zip`. This is a **candidate filename**, not evidence of a GitHub release. Once the author has approved public release and a published asset is verified, use the exact edition-specific release page in the book's resource section. Do not download the automatic GitHub source archive in place of the named asset. Check the SHA-256 against the release verification summary before extracting. When the repository is public, use GitHub Issues to report defects, including edition/tag, platform, interpreter and dependency versions, sanitized command and expected versus observed output. Never attach secrets, live datasets, private book material or personally identifying information.
  
 For a one-shot progressive local exercise sequence after installing the core, CLI and extensions as directed above, run `bash scripts/reader_walkthrough.sh` from a fresh extracted directory. It creates fixed lab output paths; do not execute it over existing exercise data. This sequence does not replace standalone advanced live service checks.
 
-### Private development verification update
+### Hosted lab acceptance
 
-The initial hosted serving CI passed on the imported rc.1 source, including a
-real Docker serving smoke and isolated Airflow graph check. The working source
-now adds manually dispatched live-service checks documented in
-[service profiles](docs/service-profiles.md). Review VERIFICATION.md for the
-revision-specific scope; added checks are not considered passed until run.
-The existing edition candidate ZIP is unchanged; a replacement candidate
-requires a new version, evidence and checksum after the new checks.
+The serving and all four live-service jobs passed on source revision
+`b45380ccfa98d70da5af9ceea5eb9175104d7bdc`. See [verification](VERIFICATION.md)
+and [service profiles](docs/service-profiles.md) for the observed scope,
+reproduction steps and limits. Reader-local configuration, paid cloud
+capabilities and actual organization-specific operational acceptance are
+separate. The original rc.1 archive remains unchanged.

@@ -1,6 +1,6 @@
 # Advanced service profiles — local lab only
 
-These are reproducible provisioning procedures, **not claims that the service integrations passed**. Run on an authorized Docker-capable Linux host, use pinned tags and record actual image digests, verify service capabilities and permissions, and inspect logs before starting the acceptance scripts. Do not expose lab endpoints beyond loopback. The core local path requires none of these services.
+These are reproducible provisioning procedures. The hosted isolated service profiles passed at the tested revision documented in VERIFICATION.md; a fresh operator must independently validate the target environment. Run on an authorized Docker-capable Linux host, use pinned tags and record actual image digests, verify service capabilities and permissions, and inspect logs before starting the acceptance scripts. Do not expose lab endpoints beyond loopback. The core local path requires none of these services.
 
 ## 3.4 S3-compatible storage
 
@@ -127,7 +127,7 @@ airflow tasks states-for-dag-run edap_daily manual__edap_lab -o json
 python tests/test_dag.py --airflow .venv-airflow/bin/airflow --output data/ch06_airflow_acceptance
 ```
 
-Retain logs and successful receipts; the automated runner checks success and identical replay. Independent live retry, invalid candidate failure and concurrency/pool acceptance remain required; use the isolated local fault tests as controls, not as proof of scheduler behavior. Stop the three foreground processes deliberately after completion; stop only the disposable metadata profile.
+Retain logs and successful receipts; the automated runner checks success and identical replay. The hosted Airflow acceptance separately observed actual scheduler retry, invalid candidate failure, unchanged publication pointer and successful recovery. The local fault tests alone are not scheduler evidence. Multi-host scheduler concurrency is a separate deployment concern. Stop the three foreground processes deliberately after completion; stop only the disposable metadata profile.
 
 ## 7.3 Shared DuckLake
 
@@ -173,7 +173,7 @@ docker compose -f infra/compose.yml images
 docker compose -f infra/compose.yml down
 ```
 
-Record actual image IDs/digests, process user, read-only mounts, capabilities and limits before release. The existing .github/workflows/edap-ci.yml requires an authorized hosted runner. Local native staging evidence does not establish actual container or CI behavior.
+Record actual image IDs/digests, process user, read-only mounts, capabilities and limits before release. The .github/workflows/edap-ci.yml hosted run verified actual container restrictions and forced failure recovery. Local native staging evidence alone does not establish container or CI behavior.
 
 ## Documentation references
 

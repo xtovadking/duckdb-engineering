@@ -1,20 +1,12 @@
-# DuckDB Engineering — first edition candidate v1.0.0-rc.1
+# DuckDB Engineering — first edition candidate v1.0.0-rc.2
 
-Xto Vadking. Proposed edition-specific asset: EDAP-Companion-Engineering-v1.0.0-rc.1.zip. Not a published tag; never replace a published version silently.
+Xto Vadking. Proposed candidate asset `EDAP-Companion-Engineering-v1.0.0-rc.2.zip`.
+Not a public release or stable tag. The previous rc.1 archive is preserved.
 
-- Fresh-reader installation corrected the missing signed Avro dependency and isolated CLI interpreter selection.
-- Added resolved Airflow 3.4.1 lock and verified actual DAG import / graph; no scheduler claim.
-- Local fresh retry passed 20/20 capstone stages, 69/69 progressive commands, verifier and negative controls, snapshot/concurrency/Iceberg exercise, five-trial end-to-end pipeline regression.
-- Updated local evidence and copy-ready README, independent Airflow graph CI job, reproducible progressive walkthrough, and preserved original code and license.
-- Required runtime: Linux x86-64 with CPython 3.12.16 and pinned locks; see README.md and VERIFICATION.md for commands, issue reporting, evidence, and blocked service/production checks.
+- All 20 local capstone stages and the principal 69-command local walkthrough passed in the corrected rc.1 setup; retained prior verification.
+- On revision b45380ccfa98d70da5af9ceea5eb9175104d7bdc, both hosted serving jobs and all four real live-service jobs succeeded. Actual container limits, read-only mounts, forced failure/restart, PostgreSQL source grants, S3 access denial, shared DuckLake concurrency, authenticated Iceberg REST writes and PostgreSQL-backed Airflow scheduler retry, failed publication and recovery were verified.
+- Airflow recovery reconciled 100,001 sales facts, 100,323 inventory movements and USD 36,336,397.55 net sales. Four compact hosted evidence archives downloaded and matched GitHub artifact digests.
+- Node.js 24-compatible Actions; exact dependency locks and service profiles retained.
+- No real production environment, off-site failover, representative sustained SLA, independent engine migration or remote MotherDuck account validated. Read VERIFICATION.md for revision-specific evidence and reproduction. Release assets and approval still pending.
 
-MIT applies only to original companion code. No publication until account, rights, required acceptance, visibility and safety are verified. Release notes and exact digest accompany the archive separately.
-
-## Unreleased development verification additions
-- First hosted serving CI passed at the imported rc.1 source revision.
-- Upgrade deprecated Node.js 20-dependent setup/artifact Actions to Node.js 24 variants.
-- Add independently dispatched PostgreSQL, object-storage/shared DuckLake,
-  Iceberg REST and Airflow scheduler recovery profiles; verify actual container
-  security limits and a forced failure/restart.
-- Runtime acceptance for these new controls is pending; no stable release tag
-  or public edition asset yet. The original rc.1 archive is preserved.
+MIT applies only to original companion code. The book and third-party dependencies retain their own rights.
