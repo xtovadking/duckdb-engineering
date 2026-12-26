@@ -1,0 +1,68 @@
+name: EDAP live service CI
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Choose an isolated integration profile
+        type: choice
+        default: all
+        options:
+          - all
+          - postgres
+          - object-storage
+          - iceberg-rest
+          - airflow
+permissions:
+  contents: read
+concurrency:
+  group: edap-live-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  live:
+    name: live-${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ${{ fromJSON(inputs.profile == 'all' && '["postgres","object-storage","iceberg-rest","airflow"]' || format('["{0}"]', inputs.profile)) }}
+    env:
+      EDAP_DISPOSABLE_CI: '1'
+      RUNTIME__DLTHUB_TELEMETRY: 'false'
+      DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
+      DBT_VERSION_CHECK: 'false'
+      POLARS_MAX_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.16'
+      - name: Install exact locked environments
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          sha256sum -c SOURCE_SHA256SUMS
+          python -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check -r requirements.lock
+          .venv/bin/python -m pip check
+          .venv/bin/python scripts/check_environment.py
+          .venv/bin/python -c "import duckdb; duckdb.connect().execute('SET allow_unsigned_extensions=false; INSTALL avro; INSTALL ducklake; INSTALL iceberg; INSTALL postgres; INSTALL httpfs; INSTALL aws')"
+          if [[ "$PROFILE" == airflow ]]; then
+            python -m venv .venv-airflow
+            .venv-airflow/bin/python -m pip install --disable-pip-version-check -r requirements-airflow.lock
+            .venv-airflow/bin/python -m pip check
+            .venv-airflow/bin/python tests/test_airflow_graph.py
+          fi
+      - name: Execute live service acceptance (mandatory assertions)
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: bash scripts/ci_service_profile.sh "$PROFILE"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: edap-live-${{ matrix.profile }}-${{ github.sha }}
+          path: data/ci-evidence/
+          if-no-files-found: warn
+          retention-days: 7

@@ -90,3 +90,13 @@ Original companion code is licensed under the [MIT license](LICENSE). The book, 
 The proposed edition asset is `EDAP-Companion-Engineering-v1.0.0-rc.1.zip`. This is a **candidate filename**, not evidence of a GitHub release. Once the author has approved public release and a published asset is verified, use the exact edition-specific release page in the book's resource section. Do not download the automatic GitHub source archive in place of the named asset. Check the SHA-256 against the release verification summary before extracting. When the repository is public, use GitHub Issues to report defects, including edition/tag, platform, interpreter and dependency versions, sanitized command and expected versus observed output. Never attach secrets, live datasets, private book material or personally identifying information.
  
 For a one-shot progressive local exercise sequence after installing the core, CLI and extensions as directed above, run `bash scripts/reader_walkthrough.sh` from a fresh extracted directory. It creates fixed lab output paths; do not execute it over existing exercise data. This sequence does not replace standalone advanced live service checks.
+
+### Private development verification update
+
+The initial hosted serving CI passed on the imported rc.1 source, including a
+real Docker serving smoke and isolated Airflow graph check. The working source
+now adds manually dispatched live-service checks documented in
+[service profiles](docs/service-profiles.md). Review VERIFICATION.md for the
+revision-specific scope; added checks are not considered passed until run.
+The existing edition candidate ZIP is unchanged; a replacement candidate
+requires a new version, evidence and checksum after the new checks.

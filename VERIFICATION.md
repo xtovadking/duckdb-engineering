@@ -33,3 +33,19 @@ Unchanged query gate passed: baseline P95 11.000 ms, materialized P95 3.848 ms; 
 ## Outstanding mandatory gates
 
 No Docker executable/daemon on test host. Live PostgreSQL source grants/keyset and shared catalog/concurrent clients, SeaweedFS S3 authenticated PUT/read/list/denial, Iceberg REST OAuth2/commit and read-back, PostgreSQL Airflow scheduler success/replay/failure, actual Docker restrictions and hosted CI must execute on an authorized host. Full six-resource PostgreSQL extraction is not promised by the sales-only teaching lab; local full six-source file workflow passed. The added Airflow graph job and updated CI extension preflight are source-reviewed/parsed, not hosted-run proof. IdP/TLS/IAM, distributed alert routing, capacity/SLA, independent target version migration and off-host recovery remain separate real-deployment gates. Optional MotherDuck local export verified; no remote token, cost, cloud query or paid account used. No full manuscript, private editorial register, generated databases/keys/virtual environments, customer data or live secrets bundled. Candidate asset not published and signed-out repository check returned 404. Approval and final public release/download/checksum validation are pending. Do not submit the manuscript before the designated public edition asset exists.
+
+## Hosted verification update — first private runner
+On the uploaded rc.1 source tree, GitHub Actions run
+[51913186676](https://github.com/xtovadking/duckdb-engineering/actions/runs/51913186676)
+tested revision `801ea9b6a2aa8dc079d4cc8613fc738e0739a599`: both jobs and all
+20 capstone stages passed. The actual Docker container became healthy and
+reproduced S01 7,461 lines / USD 2,749,671.69; missing token 401, cross-store
+403, unauthorized metrics 403, authorized metrics 200, source unchanged.
+Six deliberately inconsistent readiness receipts were rejected. The isolated
+Airflow 3.4.1 graph passed, not actual scheduler execution. The runner produced
+a temporary 76,612,202-byte image artifact (not a public edition download).
+The existing local evidence remains scoped to its original revision.
+The next development revision adds Node.js 24-compatible workflow actions,
+actual container restriction/failure controls and four live service profiles.
+These added checks are planned until executed and their evidence inspected.
+No production or public release approval follows from the first hosted run.

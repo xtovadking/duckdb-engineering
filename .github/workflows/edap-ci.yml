@@ -14,11 +14,14 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12.16'
       - name: Prepare locked core and API environments
         run: |
+          sha256sum -c SOURCE_SHA256SUMS
           python -m venv .venv
           .venv/bin/python -m pip install -r requirements.lock
           .venv/bin/python -m pip check
@@ -46,6 +49,16 @@ jobs:
           docker compose -f infra/compose.yml config --quiet
           docker compose -f infra/compose.yml up --build --wait --wait-timeout 120
           .venv-api/bin/python scripts/smoke_service.py --governed-root "$EDAP_GOVERNED_ROOT" --port "$EDAP_PORT"
+          cid="$(docker compose -f infra/compose.yml ps -q analytics-api)"
+          test -n "$cid"
+          docker inspect --format '{{json .HostConfig}}' "$cid" | .venv/bin/python -c 'import json,sys; c=json.load(sys.stdin); assert c["ReadonlyRootfs"] and "ALL" in c["CapDrop"] and any("no-new-privileges" in v for v in c["SecurityOpt"]); assert c["Memory"] == 1073741824 and c["NanoCpus"] == 2000000000 and c["PidsLimit"] == 256; print("PASS actual container security and resource limits")'
+          docker inspect --format '{{json .Mounts}}' "$cid" | .venv/bin/python -c 'import json,sys; m={x["Destination"]:x for x in json.load(sys.stdin)}; assert not m["/releases"]["RW"] and not m["/run/edap-jwt.key"]["RW"]; print("PASS actual read-only mounts")'
+          docker compose -f infra/compose.yml exec -T analytics-api python -c 'import os,pathlib; assert os.getuid() != 0; status=dict(line.split(":",1) for line in pathlib.Path("/proc/self/status").read_text().splitlines() if ":" in line); assert int(status["CapEff"],16)==0 and status["NoNewPrivs"].strip()=="1"; print("PASS non-root process, zero effective capabilities and no-new-privileges")'
+          docker compose -f infra/compose.yml kill --signal SIGKILL analytics-api
+          test "$(docker inspect --format '{{.State.Running}}' "$cid")" == false
+          docker compose -f infra/compose.yml up -d --wait --wait-timeout 120
+          .venv-api/bin/python scripts/smoke_service.py --governed-root "$EDAP_GOVERNED_ROOT" --port "$EDAP_PORT"
+          echo 'PASS forced container failure and restart with exact authorized result and denied requests'
           docker tag edap-analytics-api:2.0.1 "edap-analytics-api:$GITHUB_SHA"
           docker image inspect "edap-analytics-api:$GITHUB_SHA" --format '{{.Id}}'
       - name: Package approved-run candidate
@@ -57,7 +70,7 @@ jobs:
           docker image inspect "edap-analytics-api:$GITHUB_SHA" --format '{{.Id}}' > image-id.txt
           printf '%s\n' "$GITHUB_SHA" > commit.txt
           sha256sum edap-api.tar.gz image-id.txt commit.txt > SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: github.event_name == 'workflow_dispatch'
         with:
           name: edap-api-${{ github.sha }}
@@ -71,11 +84,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12.16'
       - name: Install separate Airflow lock and check DAG graph
         run: |
+          sha256sum -c SOURCE_SHA256SUMS
           python -m venv .venv-airflow
           .venv-airflow/bin/python -m pip install -r requirements-airflow.lock
           .venv-airflow/bin/python -m pip check

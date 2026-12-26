@@ -182,3 +182,37 @@ Record actual image IDs/digests, process user, read-only mounts, capabilities an
 - DuckDB Iceberg writing: https://duckdb.org/docs/2.0/core_extensions/iceberg/writing_to_iceberg
 - Airflow 3.4.1 CLI: https://airflow.apache.org/docs/apache-airflow/3.4.1/cli-and-env-variables-ref.html
 - Airflow install/constraints: https://airflow.apache.org/docs/apache-airflow/stable/installation.html
+
+## Hosted isolated acceptance profiles
+
+The manually dispatched **EDAP live service CI** workflow is an additional
+acceptance harness, not a substitute for the individual chapter instructions.
+On an authorized Linux Docker runner, select `all` to exercise the four
+independent jobs, or select one profile for focused diagnosis. Each job uses
+a fresh generated seed-42 fixture, exact lock, unique disposable Compose
+project and generated loopback credentials. The same commands can be
+reproduced on a fresh disposable checkout with core/extension prerequisites
+(and the separate Airflow lock for the scheduler):
+
+```bash
+EDAP_DISPOSABLE_CI=1 bash scripts/ci_service_profile.sh postgres
+# Use a new disposable checkout for each of the following commands:
+EDAP_DISPOSABLE_CI=1 bash scripts/ci_service_profile.sh object-storage
+EDAP_DISPOSABLE_CI=1 bash scripts/ci_service_profile.sh iceberg-rest
+EDAP_DISPOSABLE_CI=1 bash scripts/ci_service_profile.sh airflow
+```
+
+The PostgreSQL job tests server-side SELECT-only grants, authenticated sales
+extraction, exact keyset and landing parity; object-storage tests authorized S3
+operations, rejection and shared catalog transaction conflict/replay; Iceberg
+REST tests two committed appends and fresh-client parity; Airflow tests actual
+PostgreSQL-backed scheduling, identical replay, injected schema drift with
+observed retry and blocked publication, followed by service restart and exact
+business-outcome recovery. Credentials and full data volumes are never
+uploaded. Compact receipts and live image identities are stored in
+`data/ci-evidence/` for the job; an incomplete or failed job is not a pass.
+The script tears down **only its own disposable Compose project**, including its
+temporary named volumes; never use it against an existing/shared deployment.
+Selecting one profile does not validate the others. Production IAM, external
+credentials, sustained workload, cross-host recovery and cloud services
+remain distinct acceptance gates.
