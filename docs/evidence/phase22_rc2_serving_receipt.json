@@ -1,0 +1,124 @@
+{
+  "conclusion": "success",
+  "run_id": 51916798015,
+  "commit": "35218a543475668daff883aa1b4375a1748926e0",
+  "jobs": [
+    {
+      "id": 160514487995,
+      "name": "airflow-graph",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install separate Airflow lock and check DAG graph",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "excerpts": [
+        "2026-12-26T07:40:21.8668436Z ##[group]Run sha256sum -c SOURCE_SHA256SUMS",
+        "2026-12-26T07:40:21.8670012Z sha256sum -c SOURCE_SHA256SUMS",
+        "2026-12-26T07:40:47.4637586Z No broken requirements found.",
+        "2026-12-26T07:40:48.8626761Z PASS Airflow 3.4.1 DAG graph, five tasks, pool, ordering and active-run limit; scheduler not tested"
+      ]
+    },
+    {
+      "id": 160514488229,
+      "name": "verify",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare locked core and API environments",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run clean integrated local capstone and diagnostics",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build and smoke test isolated serving container",
+          "conclusion": "success"
+        },
+        {
+          "name": "Package approved-run candidate",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "excerpts": [
+        "2026-12-26T07:40:21.7806207Z ##[group]Run sha256sum -c SOURCE_SHA256SUMS",
+        "2026-12-26T07:40:21.7806712Z sha256sum -c SOURCE_SHA256SUMS",
+        "2026-12-26T07:40:45.5937955Z No broken requirements found.",
+        "2026-12-26T07:40:50.8020468Z No broken requirements found.",
+        "2026-12-26T07:42:24.6065037Z PASS local capstone; service gates remain pending",
+        "2026-12-26T07:42:32.1287408Z PASS rejected removed pending service gates",
+        "2026-12-26T07:42:32.1288013Z PASS rejected incorrect business metric",
+        "2026-12-26T07:42:32.1288372Z PASS rejected unrelated benchmark release",
+        "2026-12-26T07:42:32.1289256Z PASS rejected restore beyond local budget",
+        "2026-12-26T07:42:32.1289627Z PASS rejected unauthorized cross-store HTTP success",
+        "2026-12-26T07:42:32.1289994Z PASS rejected false Docker validation",
+        "2026-12-26T07:42:32.1290450Z PASS local evidence, six inconsistent-evidence cases rejected; no production authorization",
+        "2026-12-26T07:42:32.2352403Z docker inspect --format '{{json .HostConfig}}' \"$cid\" | .venv/bin/python -c 'import json,sys; c=json.load(sys.stdin); assert c[\"ReadonlyRootfs\"] and \"ALL\" in c[\"CapDrop\"] and any(\"no-new-privileges\" in v for v in c[\"SecurityOpt\"]); assert c[\"Memory\"] == 1073741824 and c[\"NanoCpus\"] == 2000000000 and c[\"PidsLimit\"] == 256; print(\"PASS actual container security and resource limits\")'",
+        "2026-12-26T07:42:32.2353356Z docker inspect --format '{{json .Mounts}}' \"$cid\" | .venv/bin/python -c 'import json,sys; m={x[\"Destination\"]:x for x in json.load(sys.stdin)}; assert not m[\"/releases\"][\"RW\"] and not m[\"/run/edap-jwt.key\"][\"RW\"]; print(\"PASS actual read-only mounts\")'",
+        "2026-12-26T07:42:32.2354331Z docker compose -f infra/compose.yml exec -T analytics-api python -c 'import os,pathlib; assert os.getuid() != 0; status=dict(line.split(\":\",1) for line in pathlib.Path(\"/proc/self/status\").read_text().splitlines() if \":\" in line); assert int(status[\"CapEff\"],16)==0 and status[\"NoNewPrivs\"].strip()==\"1\"; print(\"PASS non-root process, zero effective capabilities and no-new-privileges\")'",
+        "2026-12-26T07:42:32.2356268Z echo 'PASS forced container failure and restart with exact authorized result and denied requests'",
+        "2026-12-26T07:42:40.6754118Z #10 3.782 No broken requirements found.",
+        "2026-12-26T07:42:49.5139747Z     \"net_sales\": \"2749671.69\"",
+        "2026-12-26T07:42:49.6152409Z PASS actual container security and resource limits",
+        "2026-12-26T07:42:49.6338777Z PASS actual read-only mounts",
+        "2026-12-26T07:42:49.7731095Z PASS non-root process, zero effective capabilities and no-new-privileges",
+        "2026-12-26T07:42:55.8234740Z     \"net_sales\": \"2749671.69\"",
+        "2026-12-26T07:42:55.8389004Z PASS forced container failure and restart with exact authorized result and denied requests"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "validated_archive": {
+    "filename": "EDAP-Companion-Engineering-v1.0.0-rc.2.zip",
+    "sha256": "0a57ca764ee67adf03e6a2b8f859e67dc7d1edaa12bc34c2ae749169b8dc8134"
+  },
+  "mode": "fresh extracted isolated synthetic reader lab",
+  "core_environment": "Linux x86-64 CPython 3.12.16, DuckDB 2.0.1; exact locks in repository",
+  "checks": {
+    "fresh_core_api_cli_setup": "passed",
+    "signed_extensions": "passed",
+    "capstone_stages_passed": 20,
+    "negative_readiness_cases_rejected": 6,
+    "production_promotion_exit_code": 2,
+    "principal_reader_commands_passed": 69,
+    "benchmark_independent_trials": 20,
+    "benchmark_stage_samples": 80,
+    "benchmark_raw_timing_parity_replay_negative_gate": "passed"
+  },
+  "benchmark_report": {
+    "path": "benchmarks/reference/ch05_pipeline/phase22_20_trial.json",
+    "sha256": "c8854ee6dc465143d3d9c2127a4bcdfd9da3e3c3d5e6ab0ba1b1c7ddaf3f737f"
+  },
+  "scope": "Source-equivalent documentation/evidence updates for v1.0.0. Pipeline spill, external cloud, and production acceptance are not verified."
+}

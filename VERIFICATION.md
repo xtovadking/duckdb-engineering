@@ -1,6 +1,6 @@
-# EDAP verification record — first-edition candidate v1.0.0-rc.2
+# EDAP verification record — first edition v1.0.0
 
-**Local engineering and hosted isolated service acceptance passed on the tested code revision. Public reader-resource release is pending approval and download verification.** This is neither a GitHub tag nor production approval. Linux x86-64, CPython 3.12.16; DuckDB 2.0.1, Polars 2.2.0, PyArrow 25.0.1, dlt 1.33.0, dbt-core 1.12.8, dbt-duckdb 1.12.0, PyIceberg 0.12.0, separate API lock and independently constrained Airflow 3.4.1 freeze (139 pins). Each environment installed from the package registry with pip cache disabled in a fresh extracted workspace; no previous environment or extension cache used. Official constraints retrieved and signed Avro/DuckLake/Iceberg/HTTPFS/PostgreSQL extension installation repeated. Initial clean preflight failed because Avro was missing; setup and CI fixed, then preflight and full retry passed. The isolated retry used the newly installed environments, not a prior author's environment.
+**Local engineering and hosted isolated service acceptance passed on the tested code revision.** This record is scoped to a reproducible educational lab, not production approval or evidence of a public asset download. Linux x86-64, CPython 3.12.16; DuckDB 2.0.1, Polars 2.2.0, PyArrow 25.0.1, dlt 1.33.0, dbt-core 1.12.8, dbt-duckdb 1.12.0, PyIceberg 0.12.0, separate API lock and independently constrained Airflow 3.4.1 freeze (139 pins). Each environment installed from the package registry with pip cache disabled in a fresh extracted workspace; no previous environment or extension cache used. Official constraints retrieved and signed Avro/DuckLake/Iceberg/HTTPFS/PostgreSQL extension installation repeated. Initial clean preflight failed because Avro was missing; setup and CI fixed, then preflight and full retry passed. The isolated retry used the newly installed environments, not a prior author's environment.
 
 ## Reproduce
 
@@ -69,4 +69,52 @@ Tested code commit: `b45380ccfa98d70da5af9ceea5eb9175104d7bdc`, source tree
 - [Live service CI #1](https://github.com/xtovadking/duckdb-engineering/actions/runs/51915174460): all four selected jobs passed and each produced a checksum-verified artifact. PostgreSQL sales-source dlt read, server write denial and keyset parity (100,000 rows, USD 36,336,360.55); S3 valid PUT/GET/list, wrong credential rejection and exact parity; shared DuckLake nonconflicting appends, snapshot isolation, conflicting correction refusal and fresh replay; Iceberg REST authenticated writes, two committed snapshots and fresh-client exact row parity; real PostgreSQL-backed Airflow 3.4.1 schedule, five tasks per valid run, identical replay, retry then failure on drift, no publication or pointer advance, worker restart and successful replay. Post-recovery 100,001 sales lines, USD 36,336,397.55 and 100,323 inventory movements.
 - PostgreSQL 17.12 image registry digest `sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57`; SeaweedFS 4.59 `sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef`; Python base image `sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2`.
 - Reproduce with the two workflow files: serving (push or workflow_dispatch) and live service (workflow_dispatch, profile all). Each live job uses a disposable host and synthetic data. Compact receipt `docs/evidence/phase22_hosted_receipt.json`; four artifact digests and result excerpts included. Individual steps and run mode are recorded; skipped image-package steps in the push run are not tests.
-- This validates the promised teaching lab, not production operation: organization-specific IdP/TLS/IAM, multi-host/off-site disaster recovery, independent engine upgrade, sustained load/SLA and real MotherDuck cloud remain outside executed acceptance. Pipeline spill was not instrumented in the five-trial pipeline benchmark; query spill was independently measured. Do not submit until the public edition-specific ZIP and matching checksum are verified signed-out. Candidate version and release approval remain pending.
+- This validates the promised teaching lab, not production operation: organization-specific IdP/TLS/IAM, multi-host/off-site disaster recovery, independent engine upgrade, sustained load/SLA and real MotherDuck cloud remain outside executed acceptance. Pipeline spill was not instrumented in the five-trial pipeline benchmark; query spill was independently measured. Do not submit until the public edition-specific ZIP and matching checksum are verified signed-out. See the edition-specific release verification summary for the archive digest, final revision and public distribution status.
+
+
+## Reader-package replay and 20-trial benchmark
+
+The separately versioned rc.2 archive (SHA-256 `0a57ca764ee67adf03e6a2b8f859e67dc7d1edaa12bc34c2ae749169b8dc8134`) was extracted
+into a new disposable directory with a fresh home directory and no reused
+venv or package/extension cache. The README installation, exact core/API/CLI
+setup, dependency and signed-extension checks, all 20 capstone stages, six
+negative readiness controls, intentional production refusal (exit 2), and all
+69 bundled principal reader walkthrough commands completed successfully. The
+independently resolved Airflow lock and actual scheduler were verified by the
+hosted runs above. The documentation-only follow-up commit
+`35218a543475668daff883aa1b4375a1748926e0` also passed both serving jobs in
+[run 51916798015](https://github.com/xtovadking/duckdb-engineering/actions/runs/51916798015).
+The final edition updates documentation, evidence, and the source checksum
+manifest only after this replay; it does not modify tested executable sources,
+dependencies, workflow definitions, or synthetic fixtures.
+
+Run from a clean root after the chapter 5 fixtures exist:
+
+```bash
+python benchmarks/pipeline.py --source data/raw --batches data/ch05_integrated_batches --output data/pipeline_20 --repeats 20
+python tests/test_pipeline_benchmark.py data/pipeline_20/pipeline_report.json
+```
+
+Observed independent stage timings (fresh per trial, no OS cache purge):
+
+| Stage | Independent trials | P50 seconds | P95 seconds | Peak sampled process-tree RSS bytes |
+|---|---:|---:|---:|---:|
+| incremental_01 | 20 | 4.200 | 4.752 | 385,712,128 |
+| incremental_02 | 20 | 3.547 | 3.995 | 384,794,624 |
+| initialize | 20 | 8.115 | 8.830 | 430,477,312 |
+| replay_02 | 20 | 0.939 | 1.295 | 176,824,320 |
+
+The raw report in `benchmarks/reference/ch05_pipeline/phase22_20_trial.json`
+contains all 80 measured stage samples, source hashes, actual interpreter/host
+details, correctness totals, replay checks and sampled RSS. The raw timing,
+parity, replay and deliberately failing regression-gate tests completed.
+Median initialization throughput was 24,702 input records/second
+across the six source tables, not a universal end-user workload guarantee.
+The 20-trial run is a distinct measurement, not a comparison against the
+historical five-trial maximum. Pipeline-specific spill was not instrumented;
+actual query spill was independently measured in the query lab. Neither the
+20 trials nor isolated hosted recovery certify sustained production capacity,
+security, distributed alerting, off-host disaster recovery, independently
+versioned upgrades, or optional live MotherDuck access. See the release
+verification summary for the exact edition-archive identity and any distribution
+checks.
