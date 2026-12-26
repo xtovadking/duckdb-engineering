@@ -1,0 +1,160 @@
+[
+    {
+        "name": "PROJECTION",
+        "children": [
+            {
+                "name": "ORDER_BY",
+                "children": [
+                    {
+                        "name": "PROJECTION",
+                        "children": [
+                            {
+                                "name": "PROJECTION",
+                                "children": [
+                                    {
+                                        "name": "HASH_GROUP_BY",
+                                        "children": [
+                                            {
+                                                "name": "PROJECTION",
+                                                "children": [
+                                                    {
+                                                        "name": "PROJECTION",
+                                                        "children": [
+                                                            {
+                                                                "name": "HASH_JOIN",
+                                                                "children": [
+                                                                    {
+                                                                        "name": "HASH_JOIN",
+                                                                        "children": [
+                                                                            {
+                                                                                "name": "SEQ_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "Table": "governed.analytics.fact_sales",
+                                                                                    "Type": "Sequential Scan",
+                                                                                    "Projections": [
+                                                                                        "store_id",
+                                                                                        "product_id",
+                                                                                        "net_sales"
+                                                                                    ],
+                                                                                    "Filters": "((sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE))",
+                                                                                    "Estimated Cardinality": "100001"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "SEQ_SCAN",
+                                                                                "children": [],
+                                                                                "extra_info": {
+                                                                                    "Table": "governed.analytics.dim_store",
+                                                                                    "Type": "Sequential Scan",
+                                                                                    "Projections": [
+                                                                                        "store_id",
+                                                                                        "region"
+                                                                                    ],
+                                                                                    "Estimated Cardinality": "4"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "extra_info": {
+                                                                            "Join Type": "INNER",
+                                                                            "Conditions": "store_id = store_id",
+                                                                            "Estimated Cardinality": "100001"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "SEQ_SCAN",
+                                                                        "children": [],
+                                                                        "extra_info": {
+                                                                            "Table": "governed.analytics.dim_product",
+                                                                            "Type": "Sequential Scan",
+                                                                            "Projections": [
+                                                                                "product_id",
+                                                                                "category"
+                                                                            ],
+                                                                            "Filters": "(category = 'Electronics')",
+                                                                            "Estimated Cardinality": "21"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "extra_info": {
+                                                                    "Join Type": "INNER",
+                                                                    "Conditions": "product_id = product_id",
+                                                                    "Estimated Cardinality": "100001"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "extra_info": {
+                                                            "Projections": [
+                                                                "#0",
+                                                                "__internal_compress_string_ubigint(#1)",
+                                                                "__internal_compress_string_uhugeint(#2)"
+                                                            ],
+                                                            "Estimated Cardinality": "100001"
+                                                        }
+                                                    }
+                                                ],
+                                                "extra_info": {
+                                                    "Projections": [
+                                                        "region",
+                                                        "category",
+                                                        "net_sales"
+                                                    ],
+                                                    "Estimated Cardinality": "100001"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Groups": [
+                                                "#0",
+                                                "#1"
+                                            ],
+                                            "Aggregates": [
+                                                "count_star()",
+                                                "sum(#2)"
+                                            ],
+                                            "Estimated Cardinality": "100001"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Projections": [
+                                        "__internal_decompress_string(#0)",
+                                        "__internal_decompress_string(#1)",
+                                        "#2",
+                                        "#3"
+                                    ],
+                                    "Estimated Cardinality": "100001"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Projections": [
+                                "__internal_compress_string_ubigint(#0)",
+                                "__internal_compress_string_uhugeint(#1)",
+                                "#2",
+                                "#3"
+                            ],
+                            "Estimated Cardinality": "100001"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Order By": [
+                        "region ASC",
+                        "category ASC"
+                    ],
+                    "Estimated Cardinality": "100001"
+                }
+            }
+        ],
+        "extra_info": {
+            "Projections": [
+                "__internal_decompress_string(#0)",
+                "__internal_decompress_string(#1)",
+                "#2",
+                "#3"
+            ],
+            "Estimated Cardinality": "100001"
+        }
+    }
+]

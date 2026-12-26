@@ -1,0 +1,7 @@
+services:
+  duckdb:
+    image: duckdb/duckdb:2.0.1
+    working_dir: /workspace
+    command: ["-c", "SELECT version();"]
+    volumes:
+      - ../:/workspace:ro

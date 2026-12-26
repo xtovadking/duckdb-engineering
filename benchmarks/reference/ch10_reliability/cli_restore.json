@@ -1,0 +1,22 @@
+{
+  "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+  "manifest_sha256": "f1a5267a9701bf1ff45ada80cec6241a3d12bcaa6600158317e2de0449dabd8e",
+  "watermark": "2026-01-27T00:00:00+00:00",
+  "metrics": {
+    "gross_sales": "38247838.63",
+    "inventory_before_cutoff": 67091,
+    "inventory_movement_count": 100323,
+    "inventory_on_hand": 21713,
+    "net_sales": "36336397.55",
+    "order_count": 33335,
+    "sales_before_cutoff": "1577710.85",
+    "sales_line_count": 100001,
+    "store_S01_net": "9075174.80",
+    "store_S02_net": "9140111.99",
+    "store_S03_net": "9159808.62",
+    "store_S04_net": "8961302.14",
+    "total_discount": "1911441.08",
+    "unidentified_sales_lines": 10003,
+    "units_sold": 300296
+  }
+}

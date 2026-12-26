@@ -1,0 +1,616 @@
+{
+  "duckdb": "2.0.1",
+  "ducklake": {
+    "configuration": {
+      "disabled_optimizers": "",
+      "explain_output": "physical_only",
+      "memory_limit": "488.2 MiB",
+      "threads": "2",
+      "tracked_metrics": "[*]"
+    },
+    "files": {
+      "ducklake_snapshot_analyzed.txt": "09afe3e935dd15a2109ad5bdb6763ee51c5c8a82d2faefabe7e3f5f5cfbe603c",
+      "ducklake_snapshot_plan.json": "9a289e49ec737a376e04afa107de8637169350c83849e6ad61c886ad9f3b3483",
+      "ducklake_snapshot_plan.txt": "3aa0d34da60c7a0d2d0277f33cad39bb6a7c07408be158d8015f1746b6673cc6",
+      "ducklake_snapshot_profile.json": "7617cc641ea51cb082fd72659739056b942d491794412fcdb738e1668c57b8a1",
+      "ducklake_snapshot_stages.txt": "5035f6554d8685216d5592ad8726d2e683cdbf60c9f5352dbbf9c028cefe446d"
+    },
+    "io_metrics": {
+      "total_bytes_read": 629152,
+      "total_bytes_written": 0,
+      "total_read_operations": 11,
+      "total_read_time": 0.000162,
+      "total_write_operations": 0,
+      "total_write_time": 0.0
+    },
+    "operators": [
+      {
+        "actual_rows": 0,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": null,
+        "filters": null,
+        "operator": "RESULT_COLLECTOR",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 1.0346e-05
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "3",
+        "filters": null,
+        "operator": "ORDER_BY",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.000124096
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "3",
+        "filters": null,
+        "operator": "HASH_GROUP_BY",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.000542085
+      },
+      {
+        "actual_rows": 9137,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "3809",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 2.022e-06
+      },
+      {
+        "actual_rows": 9137,
+        "condition": "store_id = store_id",
+        "dynamic_filters": null,
+        "estimated_rows": "3809",
+        "filters": null,
+        "operator": "HASH_JOIN",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.000275285
+      },
+      {
+        "actual_rows": 9137,
+        "condition": "product_id = product_id",
+        "dynamic_filters": null,
+        "estimated_rows": "3809",
+        "filters": null,
+        "operator": "HASH_JOIN",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.000134202
+      },
+      {
+        "actual_rows": 9137,
+        "condition": null,
+        "dynamic_filters": [
+          "(optional: (product_id IN ('P018', 'P009', 'P012', 'P015', 'P006', 'P003')) AND optional: product_id IN PRF(product_id))",
+          "(optional: (store_id IN ('S02', 'S04', 'S01', 'S03')) AND optional: store_id IN PRF(store_id))"
+        ],
+        "estimated_rows": "20000",
+        "filters": "((sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE))",
+        "operator": "DUCKLAKE_SCAN",
+        "rows_scanned": 9137,
+        "table": "lake.analytics.fact_sales",
+        "time_seconds": 0.0031771540000000006
+      },
+      {
+        "actual_rows": 6,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "4",
+        "filters": "(category = 'Electronics')",
+        "operator": "DUCKLAKE_SCAN",
+        "rows_scanned": 6,
+        "table": "lake.analytics.dim_product",
+        "time_seconds": 0.000542582
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "4",
+        "filters": null,
+        "operator": "DUCKLAKE_SCAN",
+        "rows_scanned": 4,
+        "table": "lake.analytics.dim_store",
+        "time_seconds": 0.000298607
+      }
+    ],
+    "query_metrics": {
+      "cpu_time": 0.005106379,
+      "sql": "SELECT st.region,\n       p.category,\n       COUNT(*) AS sales_lines,\n       SUM(s.net_sales) AS net_sales\nFROM (SELECT * FROM lake.analytics.fact_sales AT (VERSION => 1)) AS s\nJOIN (SELECT * FROM lake.analytics.dim_store AT (VERSION => 1)) AS st ON s.store_id = st.store_id\nJOIN (SELECT * FROM lake.analytics.dim_product AT (VERSION => 1)) AS p ON s.product_id = p.product_id\nWHERE s.sales_date >= DATE '2026-01-15'\n  AND s.sales_date < DATE '2026-01-22'\n  AND p.category = 'Electronics'\nGROUP BY st.region, p.category\nORDER BY st.region, p.category",
+      "total_intermediate_rows": 36566,
+      "total_intermediate_size_bytes": 1755464,
+      "total_row_groups_scanned": 0,
+      "total_row_groups_to_scan": 0,
+      "total_rows_scanned": 9147,
+      "total_time": 0.024537617
+    },
+    "result": [
+      [
+        "East",
+        "Electronics",
+        2302,
+        "837029.35"
+      ],
+      [
+        "North",
+        "Electronics",
+        2225,
+        "814425.60"
+      ],
+      [
+        "South",
+        "Electronics",
+        2329,
+        "855728.94"
+      ],
+      [
+        "West",
+        "Electronics",
+        2281,
+        "845029.23"
+      ]
+    ],
+    "system_metrics": {
+      "blocked_thread_time": 0.015712,
+      "peak_buffer_memory": 11907578,
+      "peak_streaming_buffer_size": 224,
+      "peak_temp_dir_size": 0,
+      "total_bytes_spilled": 0,
+      "total_memory_allocated": 4718592
+    }
+  },
+  "ducklake_snapshot": 1,
+  "governed_manifest_sha256": "e36f54722dba031ea28bd65dc192356811379ac2320b966fc54ed220e70c96df",
+  "governed_release": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+  "lakehouse_release": "lake-dde0553cd7a7486c8875495a786b91cc",
+  "native_forced": {
+    "configuration": {
+      "disabled_optimizers": "join_order,build_side_probe_side",
+      "explain_output": "physical_only",
+      "memory_limit": "488.2 MiB",
+      "threads": "2",
+      "tracked_metrics": "[*]"
+    },
+    "files": {
+      "native_forced_analyzed.txt": "3daf1bb3d6804c411a9c6a8f42a6fd82af449c0e776712fe41c2cf3959628658",
+      "native_forced_plan.json": "7563538c3cd63fe0f822d8d70d7199fd0c02c3b215ea5d1f3920196eda78839f",
+      "native_forced_plan.txt": "f2add8053f072821f874958e7e43c6d183f88ddd27d0dfb0e2cbff664229623c",
+      "native_forced_profile.json": "9b405643c0104ec36c565bfa81a0eb105e29fb687d55e70588b787206168d3d4",
+      "native_forced_stages.txt": "d62fca79d45c26e599058cee34b5eee6fa954af884a9d71ecf7a291eefff2846"
+    },
+    "io_metrics": {
+      "total_bytes_read": 0,
+      "total_bytes_written": 0,
+      "total_read_operations": 0,
+      "total_read_time": 0.0,
+      "total_write_operations": 0,
+      "total_write_time": 0.0
+    },
+    "operators": [
+      {
+        "actual_rows": 0,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": null,
+        "filters": null,
+        "operator": "RESULT_COLLECTOR",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 4.307e-06
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "100001",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 6.51e-07
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "100001",
+        "filters": null,
+        "operator": "ORDER_BY",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 6.1121e-05
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "100001",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 1.862e-06
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "100001",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 3.325e-06
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "100001",
+        "filters": null,
+        "operator": "HASH_GROUP_BY",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.000292277
+      },
+      {
+        "actual_rows": 9137,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "100001",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 1.4409999999999996e-06
+      },
+      {
+        "actual_rows": 9137,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "100001",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.00010543600000000003
+      },
+      {
+        "actual_rows": 9137,
+        "condition": "product_id = product_id",
+        "dynamic_filters": null,
+        "estimated_rows": "100001",
+        "filters": null,
+        "operator": "HASH_JOIN",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.00018432100000000004
+      },
+      {
+        "actual_rows": 9137,
+        "condition": "store_id = store_id",
+        "dynamic_filters": null,
+        "estimated_rows": "100001",
+        "filters": null,
+        "operator": "HASH_JOIN",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 8.247300000000004e-05
+      },
+      {
+        "actual_rows": 9137,
+        "condition": null,
+        "dynamic_filters": [
+          "(optional: (store_id IN ('S02', 'S04', 'S01', 'S03')) AND optional: store_id IN PRF(store_id))",
+          "(optional: (product_id IN ('P018', 'P009', 'P012', 'P015', 'P006', 'P003')) AND optional: product_id IN PRF(product_id))"
+        ],
+        "estimated_rows": "100001",
+        "filters": "((sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE))",
+        "operator": "SEQ_SCAN",
+        "rows_scanned": 100001,
+        "table": "governed.analytics.fact_sales",
+        "time_seconds": 0.0008464980000000002
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "4",
+        "filters": null,
+        "operator": "SEQ_SCAN",
+        "rows_scanned": 4,
+        "table": "governed.analytics.dim_store",
+        "time_seconds": 1.0165e-05
+      },
+      {
+        "actual_rows": 6,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "21",
+        "filters": "(category = 'Electronics')",
+        "operator": "SEQ_SCAN",
+        "rows_scanned": 21,
+        "table": "governed.analytics.dim_product",
+        "time_seconds": 1.2699e-05
+      }
+    ],
+    "query_metrics": {
+      "cpu_time": 0.0016065760000000002,
+      "sql": "SELECT st.region,\n       p.category,\n       COUNT(*) AS sales_lines,\n       SUM(s.net_sales) AS net_sales\nFROM analytics.fact_sales AS s\nJOIN analytics.dim_store AS st ON s.store_id = st.store_id\nJOIN analytics.dim_product AS p ON s.product_id = p.product_id\nWHERE s.sales_date >= DATE '2026-01-15'\n  AND s.sales_date < DATE '2026-01-22'\n  AND p.category = 'Electronics'\nGROUP BY st.region, p.category\nORDER BY st.region, p.category",
+      "total_intermediate_rows": 45715,
+      "total_intermediate_size_bytes": 2060320,
+      "total_row_groups_scanned": 3,
+      "total_row_groups_to_scan": 3,
+      "total_rows_scanned": 100026,
+      "total_time": 0.002974287
+    },
+    "result": [
+      [
+        "East",
+        "Electronics",
+        2302,
+        "837029.35"
+      ],
+      [
+        "North",
+        "Electronics",
+        2225,
+        "814425.60"
+      ],
+      [
+        "South",
+        "Electronics",
+        2329,
+        "855728.94"
+      ],
+      [
+        "West",
+        "Electronics",
+        2281,
+        "845029.23"
+      ]
+    ],
+    "system_metrics": {
+      "blocked_thread_time": 0.001828,
+      "peak_buffer_memory": 7385192,
+      "peak_streaming_buffer_size": 224,
+      "peak_temp_dir_size": 0,
+      "total_bytes_spilled": 0,
+      "total_memory_allocated": 4718592
+    }
+  },
+  "native_optimized": {
+    "configuration": {
+      "disabled_optimizers": "",
+      "explain_output": "physical_only",
+      "memory_limit": "488.2 MiB",
+      "threads": "2",
+      "tracked_metrics": "[*]"
+    },
+    "files": {
+      "native_optimized_analyzed.txt": "eb8ba5ab69801965c8a6dedf9aae602c12674097670cb5d66158adc13d76b7db",
+      "native_optimized_plan.json": "20f6fbc2ae30a3f88bfa442670f3f00b3616b2c6d2859439710fdced8e343eec",
+      "native_optimized_plan.txt": "f06bb367a58be0a36ff2abb67a5ae08975ad1afcb6bc7f5e6daf41b40c1866d0",
+      "native_optimized_profile.json": "46a86953fa709f5069fcc2e77927fc1dc163c70308b622da6368224ccc35c06a",
+      "native_optimized_stages.txt": "86be6cbd5657278b8c707323e6c51f3413d9b16a7150243e52a2ff16be40bc22"
+    },
+    "io_metrics": {
+      "total_bytes_read": 0,
+      "total_bytes_written": 0,
+      "total_read_operations": 0,
+      "total_read_time": 0.0,
+      "total_write_operations": 0,
+      "total_write_time": 0.0
+    },
+    "operators": [
+      {
+        "actual_rows": 0,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": null,
+        "filters": null,
+        "operator": "RESULT_COLLECTOR",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 6.9790000000000004e-06
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "3",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 1.372e-06
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "3",
+        "filters": null,
+        "operator": "ORDER_BY",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 8.4417e-05
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "3",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 5.558e-06
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "3",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 5.018e-06
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "3",
+        "filters": null,
+        "operator": "HASH_GROUP_BY",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.0012922259999999998
+      },
+      {
+        "actual_rows": 9137,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "6363",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 1.7009999999999999e-06
+      },
+      {
+        "actual_rows": 9137,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "6363",
+        "filters": null,
+        "operator": "PROJECTION",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.000105508
+      },
+      {
+        "actual_rows": 9137,
+        "condition": "store_id = store_id",
+        "dynamic_filters": null,
+        "estimated_rows": "6363",
+        "filters": null,
+        "operator": "HASH_JOIN",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.000111147
+      },
+      {
+        "actual_rows": 9137,
+        "condition": "product_id = product_id",
+        "dynamic_filters": null,
+        "estimated_rows": "6363",
+        "filters": null,
+        "operator": "HASH_JOIN",
+        "rows_scanned": null,
+        "table": null,
+        "time_seconds": 0.00023064499999999997
+      },
+      {
+        "actual_rows": 9137,
+        "condition": null,
+        "dynamic_filters": [
+          "(optional: (store_id IN ('S02', 'S04', 'S01', 'S03')) AND optional: store_id IN PRF(store_id))",
+          "(optional: (product_id IN ('P018', 'P009', 'P012', 'P015', 'P006', 'P003')) AND optional: product_id IN PRF(product_id))"
+        ],
+        "estimated_rows": "20000",
+        "filters": "((sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE))",
+        "operator": "SEQ_SCAN",
+        "rows_scanned": 100001,
+        "table": "governed.analytics.fact_sales",
+        "time_seconds": 0.001713145
+      },
+      {
+        "actual_rows": 6,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "7",
+        "filters": "(category = 'Electronics')",
+        "operator": "SEQ_SCAN",
+        "rows_scanned": 21,
+        "table": "governed.analytics.dim_product",
+        "time_seconds": 2.4676e-05
+      },
+      {
+        "actual_rows": 4,
+        "condition": null,
+        "dynamic_filters": null,
+        "estimated_rows": "4",
+        "filters": null,
+        "operator": "SEQ_SCAN",
+        "rows_scanned": 4,
+        "table": "governed.analytics.dim_store",
+        "time_seconds": 1.4652e-05
+      }
+    ],
+    "query_metrics": {
+      "cpu_time": 0.0035970439999999998,
+      "sql": "SELECT st.region,\n       p.category,\n       COUNT(*) AS sales_lines,\n       SUM(s.net_sales) AS net_sales\nFROM analytics.fact_sales AS s\nJOIN analytics.dim_store AS st ON s.store_id = st.store_id\nJOIN analytics.dim_product AS p ON s.product_id = p.product_id\nWHERE s.sales_date >= DATE '2026-01-15'\n  AND s.sales_date < DATE '2026-01-22'\n  AND p.category = 'Electronics'\nGROUP BY st.region, p.category\nORDER BY st.region, p.category",
+      "total_intermediate_rows": 45715,
+      "total_intermediate_size_bytes": 2060320,
+      "total_row_groups_scanned": 3,
+      "total_row_groups_to_scan": 3,
+      "total_rows_scanned": 100026,
+      "total_time": 0.006130545
+    },
+    "result": [
+      [
+        "East",
+        "Electronics",
+        2302,
+        "837029.35"
+      ],
+      [
+        "North",
+        "Electronics",
+        2225,
+        "814425.60"
+      ],
+      [
+        "South",
+        "Electronics",
+        2329,
+        "855728.94"
+      ],
+      [
+        "West",
+        "Electronics",
+        2281,
+        "845029.23"
+      ]
+    ],
+    "system_metrics": {
+      "blocked_thread_time": 0.00010899999999999999,
+      "peak_buffer_memory": 7368704,
+      "peak_streaming_buffer_size": 224,
+      "peak_temp_dir_size": 0,
+      "total_bytes_spilled": 0,
+      "total_memory_allocated": 4718592
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "private_analyze_passed": true,
+  "python": "3.12.16",
+  "timing_note": "One profiled execution per case after plan/analyze inspection; diagnostic timings only, not a reproducible performance benchmark.",
+  "unchanged_releases": true
+}

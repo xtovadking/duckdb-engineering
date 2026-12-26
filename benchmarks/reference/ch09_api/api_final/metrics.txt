@@ -1,0 +1,123 @@
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 3.656945664e+09
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 1.168384e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79815732983e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 0.89
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 8.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 16384.0
+# HELP edap_http_requests_total Completed HTTP requests
+# TYPE edap_http_requests_total counter
+edap_http_requests_total{route="store_sales",status="200"} 13.0
+edap_http_requests_total{route="store_sales",status="401"} 10.0
+edap_http_requests_total{route="store_sales",status="403"} 4.0
+edap_http_requests_total{route="store_sales",status="422"} 3.0
+edap_http_requests_total{route="metrics",status="401"} 1.0
+edap_http_requests_total{route="metrics",status="403"} 1.0
+edap_http_requests_total{route="unknown",status="404"} 1.0
+edap_http_requests_total{route="store_sales",status="503"} 1.0
+edap_http_requests_total{route="store_sales",status="500"} 1.0
+# HELP edap_http_requests_created Completed HTTP requests
+# TYPE edap_http_requests_created gauge
+edap_http_requests_created{route="store_sales",status="200"} 1.7981573306026382e+09
+edap_http_requests_created{route="store_sales",status="401"} 1.7981573306066499e+09
+edap_http_requests_created{route="store_sales",status="403"} 1.7981573306346939e+09
+edap_http_requests_created{route="store_sales",status="422"} 1.7981573306462572e+09
+edap_http_requests_created{route="metrics",status="401"} 1.7981573306548145e+09
+edap_http_requests_created{route="metrics",status="403"} 1.7981573306578493e+09
+edap_http_requests_created{route="unknown",status="404"} 1.798157330660049e+09
+edap_http_requests_created{route="store_sales",status="503"} 1.798157330723003e+09
+edap_http_requests_created{route="store_sales",status="500"} 1.798157330730375e+09
+# HELP edap_http_request_duration_seconds HTTP request duration
+# TYPE edap_http_request_duration_seconds histogram
+edap_http_request_duration_seconds_bucket{le="0.005",route="store_sales"} 30.0
+edap_http_request_duration_seconds_bucket{le="0.01",route="store_sales"} 32.0
+edap_http_request_duration_seconds_bucket{le="0.025",route="store_sales"} 32.0
+edap_http_request_duration_seconds_bucket{le="0.05",route="store_sales"} 32.0
+edap_http_request_duration_seconds_bucket{le="0.1",route="store_sales"} 32.0
+edap_http_request_duration_seconds_bucket{le="0.25",route="store_sales"} 32.0
+edap_http_request_duration_seconds_bucket{le="0.5",route="store_sales"} 32.0
+edap_http_request_duration_seconds_bucket{le="1.0",route="store_sales"} 32.0
+edap_http_request_duration_seconds_bucket{le="2.0",route="store_sales"} 32.0
+edap_http_request_duration_seconds_bucket{le="5.0",route="store_sales"} 32.0
+edap_http_request_duration_seconds_bucket{le="+Inf",route="store_sales"} 32.0
+edap_http_request_duration_seconds_count{route="store_sales"} 32.0
+edap_http_request_duration_seconds_sum{route="store_sales"} 0.06833407500010935
+edap_http_request_duration_seconds_bucket{le="0.005",route="metrics"} 2.0
+edap_http_request_duration_seconds_bucket{le="0.01",route="metrics"} 2.0
+edap_http_request_duration_seconds_bucket{le="0.025",route="metrics"} 2.0
+edap_http_request_duration_seconds_bucket{le="0.05",route="metrics"} 2.0
+edap_http_request_duration_seconds_bucket{le="0.1",route="metrics"} 2.0
+edap_http_request_duration_seconds_bucket{le="0.25",route="metrics"} 2.0
+edap_http_request_duration_seconds_bucket{le="0.5",route="metrics"} 2.0
+edap_http_request_duration_seconds_bucket{le="1.0",route="metrics"} 2.0
+edap_http_request_duration_seconds_bucket{le="2.0",route="metrics"} 2.0
+edap_http_request_duration_seconds_bucket{le="5.0",route="metrics"} 2.0
+edap_http_request_duration_seconds_bucket{le="+Inf",route="metrics"} 2.0
+edap_http_request_duration_seconds_count{route="metrics"} 2.0
+edap_http_request_duration_seconds_sum{route="metrics"} 0.001530232999925829
+edap_http_request_duration_seconds_bucket{le="0.005",route="unknown"} 1.0
+edap_http_request_duration_seconds_bucket{le="0.01",route="unknown"} 1.0
+edap_http_request_duration_seconds_bucket{le="0.025",route="unknown"} 1.0
+edap_http_request_duration_seconds_bucket{le="0.05",route="unknown"} 1.0
+edap_http_request_duration_seconds_bucket{le="0.1",route="unknown"} 1.0
+edap_http_request_duration_seconds_bucket{le="0.25",route="unknown"} 1.0
+edap_http_request_duration_seconds_bucket{le="0.5",route="unknown"} 1.0
+edap_http_request_duration_seconds_bucket{le="1.0",route="unknown"} 1.0
+edap_http_request_duration_seconds_bucket{le="2.0",route="unknown"} 1.0
+edap_http_request_duration_seconds_bucket{le="5.0",route="unknown"} 1.0
+edap_http_request_duration_seconds_bucket{le="+Inf",route="unknown"} 1.0
+edap_http_request_duration_seconds_count{route="unknown"} 1.0
+edap_http_request_duration_seconds_sum{route="unknown"} 0.00027976899997383953
+# HELP edap_http_request_duration_seconds_created HTTP request duration
+# TYPE edap_http_request_duration_seconds_created gauge
+edap_http_request_duration_seconds_created{route="store_sales"} 1.798157330602669e+09
+edap_http_request_duration_seconds_created{route="metrics"} 1.7981573306548438e+09
+edap_http_request_duration_seconds_created{route="unknown"} 1.79815733066008e+09
+# HELP edap_queries_total Admitted query executions
+# TYPE edap_queries_total counter
+edap_queries_total{outcome="success"} 13.0
+edap_queries_total{outcome="error"} 1.0
+# HELP edap_queries_created Admitted query executions
+# TYPE edap_queries_created gauge
+edap_queries_created{outcome="success"} 1.798157330601833e+09
+edap_queries_created{outcome="error"} 1.7981573307301302e+09
+# HELP edap_query_duration_seconds Admitted query duration
+# TYPE edap_query_duration_seconds histogram
+edap_query_duration_seconds_bucket{le="0.005"} 13.0
+edap_query_duration_seconds_bucket{le="0.01"} 14.0
+edap_query_duration_seconds_bucket{le="0.025"} 14.0
+edap_query_duration_seconds_bucket{le="0.05"} 14.0
+edap_query_duration_seconds_bucket{le="0.075"} 14.0
+edap_query_duration_seconds_bucket{le="0.1"} 14.0
+edap_query_duration_seconds_bucket{le="0.25"} 14.0
+edap_query_duration_seconds_bucket{le="0.5"} 14.0
+edap_query_duration_seconds_bucket{le="0.75"} 14.0
+edap_query_duration_seconds_bucket{le="1.0"} 14.0
+edap_query_duration_seconds_bucket{le="2.5"} 14.0
+edap_query_duration_seconds_bucket{le="5.0"} 14.0
+edap_query_duration_seconds_bucket{le="7.5"} 14.0
+edap_query_duration_seconds_bucket{le="10.0"} 14.0
+edap_query_duration_seconds_bucket{le="+Inf"} 14.0
+edap_query_duration_seconds_count 14.0
+edap_query_duration_seconds_sum 0.03380841299997428
+# HELP edap_query_duration_seconds_created Admitted query duration
+# TYPE edap_query_duration_seconds_created gauge
+edap_query_duration_seconds_created 1.7981573305009246e+09
+# HELP edap_queries_in_flight Admitted queries
+# TYPE edap_queries_in_flight gauge
+edap_queries_in_flight 0.0
+# HELP edap_alert_active Local alert condition
+# TYPE edap_alert_active gauge
+edap_alert_active{alert="high_error_rate"} 1.0
+edap_alert_active{alert="high_p95_latency"} 0.0

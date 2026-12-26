@@ -1,0 +1,55 @@
+{
+  "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+  "receipt_sha256": "e5fa5ac37823ce8b38c497be6c68863ef27d57fd9a5385c3fe3ee4de38dc3f64",
+  "watermark": "2026-01-27T00:00:00+00:00",
+  "metrics": {
+    "gross_sales": "38247838.63",
+    "inventory_before_cutoff": 67091,
+    "inventory_movement_count": 100323,
+    "inventory_on_hand": 21713,
+    "net_sales": "36336397.55",
+    "order_count": 33335,
+    "sales_before_cutoff": "1577710.85",
+    "sales_line_count": 100001,
+    "store_S01_net": "9075174.80",
+    "store_S02_net": "9140111.99",
+    "store_S03_net": "9159808.62",
+    "store_S04_net": "8961302.14",
+    "total_discount": "1911441.08",
+    "unidentified_sales_lines": 10003,
+    "units_sold": 300296
+  },
+  "backup_seconds": 0.4724,
+  "restore_seconds": 0.4702,
+  "restore_plus_service_smoke_seconds": 1.7771,
+  "rto_lab_budget_seconds": 900,
+  "rpo_scope": "latest backed-up governed release",
+  "negatives": {
+    "corrupted_database": "rejected",
+    "wrong_receipt": "rejected",
+    "interrupted_before_pointer": "rejected",
+    "existing_restore_root": "rejected"
+  },
+  "database_byte_identical": true,
+  "source_unchanged": true,
+  "service_smoke": {
+    "transport": "real TCP loopback HTTP",
+    "host": "127.0.0.1",
+    "authorized": {
+      "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "store_id": "S01",
+      "sales_lines": 7461,
+      "net_sales": "2749671.69"
+    },
+    "status_codes": [
+      200,
+      401,
+      403
+    ],
+    "access_log_disabled": true,
+    "signing_key_removed": true,
+    "secret_redaction_verified": true,
+    "lifespan_cleanup": true,
+    "source_unchanged": true
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "commands": [
+    {
+      "command": "core-python -m py_compile scripts/verify_readiness.py tests/test_readiness.py",
+      "exit": 0
+    },
+    {
+      "command": "core-python scripts/verify_readiness.py --run-root data/ch10_capstone_run",
+      "exit": 0
+    },
+    {
+      "command": "core-python tests/test_readiness.py --run-root data/ch10_capstone_run",
+      "exit": 0
+    },
+    {
+      "command": "core-python scripts/verify_readiness.py --run-root data/ch10_capstone_run --require-production",
+      "exit": 2,
+      "expected": true
+    },
+    {
+      "command": "core-python scripts/verify_readiness.py --run-root data/appendix_c_check/nonexistent",
+      "exit": 1,
+      "expected": true
+    },
+    {
+      "command": "core-python -c parse candidate workflow with PyYAML",
+      "exit": 0
+    }
+  ],
+  "environment": {
+    "core": "data/ch09_runtime/core/bin/python",
+    "duckdb": "2.0.1",
+    "python": "3.12.16"
+  },
+  "hosted_workflow": "not executed",
+  "missing_evidence": {
+    "error_type": "FileNotFoundError",
+    "production_promotion_authorized": false,
+    "status": "invalid_or_incomplete"
+  },
+  "negative_tests": [
+    "PASS rejected removed pending service gates",
+    "PASS rejected incorrect business metric",
+    "PASS rejected unrelated benchmark release",
+    "PASS rejected restore beyond local budget",
+    "PASS rejected unauthorized cross-store HTTP success",
+    "PASS rejected false Docker validation",
+    "PASS local evidence, six inconsistent-evidence cases rejected; no production authorization"
+  ],
+  "production_required_exit": 2,
+  "readiness": {
+    "benchmark_evidence_files": 31,
+    "load_status_counts": [
+      {
+        "clients": 1,
+        "status_counts": {
+          "200": 40
+        }
+      },
+      {
+        "clients": 4,
+        "status_counts": {
+          "200": 26,
+          "503": 94
+        }
+      },
+      {
+        "clients": 8,
+        "status_counts": {
+          "200": 23,
+          "503": 97
+        }
+      }
+    ],
+    "local_stages": 20,
+    "metrics_reconciled": 15,
+    "pending_service_gates": [
+      "live PostgreSQL source extraction and shared DuckLake catalog",
+      "authenticated S3-compatible storage and Iceberg REST writes",
+      "Airflow scheduler/executor and persisted orchestration service",
+      "Docker/Compose runtime, hosted CI/CD, artifact delivery and traffic switching",
+      "production IdP/TLS, network/IAM, distributed monitoring and alert delivery",
+      "representative sustained load and production availability",
+      "off-host full-platform recovery and independent target-engine migration",
+      "optional MotherDuck account/client/cloud results"
+    ],
+    "production_promotion_authorized": false,
+    "production_status": "blocked_pending_external_gates",
+    "release_id": "gov-3c300965b849e158b353a38b5f5eda90757f425c09398137dcfb7e9befa995be",
+    "restart_seconds": 0.5889,
+    "restore_plus_service_smoke_seconds": 1.1786,
+    "scope": "revalidation of existing local evidence, not a fresh service execution or tamper-proof attestation",
+    "simulated_fixture_clock": "2026-01-27T01:00:00+00:00",
+    "status": "verified_local_evidence"
+  },
+  "scope": "read-only review of existing local capstone evidence, not another clean capstone run or production authorization"
+}

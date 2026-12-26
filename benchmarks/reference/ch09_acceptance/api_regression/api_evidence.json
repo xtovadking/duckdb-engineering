@@ -1,0 +1,48 @@
+{
+  "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+  "authorized": {
+    "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+    "store_id": "S01",
+    "sales_lines": 7461,
+    "net_sales": "2749671.69"
+  },
+  "status_codes": {
+    "authorized": 200,
+    "missing_token": 401,
+    "malformed_token": 401,
+    "expired": 401,
+    "future_nbf": 401,
+    "wrong_issuer": 401,
+    "wrong_audience": 401,
+    "excess_lifetime": 401,
+    "bad_signature": 401,
+    "wrong_alg": 401,
+    "missing_exp": 401,
+    "cross_store": 403,
+    "unknown_subject": 403,
+    "monitor_no_sales": 403,
+    "injected_path": 403,
+    "invalid_date": 422,
+    "overlong_range": 422,
+    "reversed_date": 422,
+    "metrics_missing_token": 401,
+    "metrics_denied": 403,
+    "unknown_route": 404,
+    "capacity_busy": 503,
+    "injected_query_failure": 500,
+    "recovered": 200,
+    "metrics_authorized": 200,
+    "health": 200
+  },
+  "request_events": 37,
+  "query_events": 14,
+  "error_alert": true,
+  "redaction_verified": true,
+  "lifespan_cleanup": true,
+  "source_unchanged": true,
+  "simulated_controls": [
+    "held query for capacity rejection",
+    "injected application exception"
+  ],
+  "transport": "FastAPI TestClient ASGI"
+}

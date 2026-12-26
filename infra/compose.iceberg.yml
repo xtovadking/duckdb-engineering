@@ -1,0 +1,7 @@
+# Optional overlay on compose.storage.yml. Only loopback, non-production.
+services:
+  seaweedfs:
+    environment:
+      S3_TABLE_BUCKET: edap-iceberg
+    ports:
+      - "127.0.0.1:8181:8181"

@@ -1,0 +1,206 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "duckdb": "2.0.1",
+    "fastapi": "0.168.4",
+    "uvicorn": "0.58.0",
+    "pyjwt": "2.15.1",
+    "prometheus_client": "0.27.0"
+  },
+  "commands": [
+    {
+      "command": "python tests/test_ch09_integrated.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch09_runtime/ch09_integrated_final",
+      "exit": 0
+    },
+    {
+      "command": "python tests/test_ch09_diagnostics.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch09_runtime/ch09_diagnostics_final",
+      "exit": 0
+    },
+    {
+      "command": "python tests/test_ch09_security.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch09_runtime/ch09_regression_security",
+      "exit": 0
+    },
+    {
+      "command": "python tests/test_api.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch09_runtime/ch09_regression_api",
+      "exit": 0
+    },
+    {
+      "command": "python tests/test_alerts.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch09_runtime/ch09_regression_alerts",
+      "exit": 0
+    }
+  ],
+  "pip_check": "passed",
+  "compileall": "passed",
+  "results": {
+    "integration": {
+      "stages": [
+        {
+          "stage": "initial",
+          "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412326.28"
+        },
+        {
+          "stage": "old_reader_after_publish",
+          "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412326.28"
+        },
+        {
+          "stage": "invalid_pointer",
+          "startup": "rejected"
+        },
+        {
+          "stage": "old_reader_after_refusal",
+          "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412326.28"
+        },
+        {
+          "stage": "replacement",
+          "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412324.28"
+        },
+        {
+          "stage": "new_reader_after_rollback",
+          "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412324.28"
+        },
+        {
+          "stage": "rolled_back",
+          "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412326.28"
+        },
+        {
+          "stage": "restored",
+          "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412324.28"
+        }
+      ],
+      "source_unchanged": true,
+      "copy_restored": true,
+      "monitor_exit_codes": [
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "simulated_clock": "2026-01-27T01:00:00+00:00",
+      "metrics_authenticated": true,
+      "tokens_absent_from_logs": true
+    },
+    "diagnostics": {
+      "ready": {
+        "duckdb_version": "2.0.1",
+        "status": "ready",
+        "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+        "watermark": "2026-01-27T00:00:00+00:00",
+        "settings": {
+          "access_mode": "read_only",
+          "allow_community_extensions": "false",
+          "allow_extension_repositories": "forbidden",
+          "allow_persistent_secrets": "false",
+          "allow_unredacted_secrets": "false",
+          "allow_unsigned_extensions": "false",
+          "autoinstall_known_extensions": "false",
+          "autoload_known_extensions": "false",
+          "enable_external_access": "false",
+          "lock_configuration": "true",
+          "threads": "2"
+        },
+        "extension_inventory": "inspect_separately_in_operator_environment",
+        "sales_line_count": 100001
+      },
+      "unsafe_key": {
+        "duckdb_version": "2.0.1",
+        "status": "failed",
+        "failed_stage": "signing_key"
+      },
+      "nested_scratch": {
+        "duckdb_version": "2.0.1",
+        "status": "failed",
+        "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+        "watermark": "2026-01-27T00:00:00+00:00",
+        "failed_stage": "restricted_reader"
+      },
+      "missing_release": {
+        "duckdb_version": "2.0.1",
+        "status": "failed",
+        "failed_stage": "release_verification"
+      },
+      "invalid_manifest": {
+        "duckdb_version": "2.0.1",
+        "status": "failed",
+        "failed_stage": "release_verification"
+      },
+      "recovered": {
+        "duckdb_version": "2.0.1",
+        "status": "ready",
+        "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+        "watermark": "2026-01-27T00:00:00+00:00",
+        "settings": {
+          "access_mode": "read_only",
+          "allow_community_extensions": "false",
+          "allow_extension_repositories": "forbidden",
+          "allow_persistent_secrets": "false",
+          "allow_unredacted_secrets": "false",
+          "allow_unsigned_extensions": "false",
+          "autoinstall_known_extensions": "false",
+          "autoload_known_extensions": "false",
+          "enable_external_access": "false",
+          "lock_configuration": "true",
+          "threads": "2"
+        },
+        "extension_inventory": "inspect_separately_in_operator_environment",
+        "sales_line_count": 100001
+      }
+    },
+    "extension_inventory": {
+      "version": "v2.0.1",
+      "platform": "linux_amd64",
+      "extensions": [
+        [
+          "ducklake",
+          false,
+          false,
+          ""
+        ],
+        [
+          "httpfs",
+          false,
+          false,
+          ""
+        ],
+        [
+          "iceberg",
+          false,
+          false,
+          ""
+        ]
+      ],
+      "scope": "separate trusted operator connection, not restricted serving connection"
+    }
+  },
+  "initial_failed_attempts": [
+    "ASGI in-process monitors conflicted with restricted reader connection configuration; changed rollover test to separate real Uvicorn processes and separate monitor subprocess.",
+    "duckdb_extensions() could not access extension directory in restricted connection; separate trusted operator inventory, no relaxations."
+  ],
+  "pending": [
+    "production traffic switching and distributed service/load tests",
+    "managed identity, TLS, key rotation/revocation, IAM/network and OS/container limits",
+    "external scraping/alert delivery and live schedule",
+    "full platform gate and GitHub release"
+  ]
+}

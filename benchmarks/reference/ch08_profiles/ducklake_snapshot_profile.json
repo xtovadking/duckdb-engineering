@@ -1,0 +1,243 @@
+{
+    "io": {
+        "total_bytes_read": 629152,
+        "total_bytes_written": 0,
+        "total_read_operations": 11,
+        "total_read_time": 0.000162,
+        "total_write_operations": 0,
+        "total_write_time": 0.0
+    },
+    "operator": [
+        {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "intermediate_size_bytes": 0,
+            "name": "RESULT_COLLECTOR",
+            "timing": 0.000010346,
+            "type": "RESULT_COLLECTOR",
+            "children": [
+                {
+                    "extra_info": {
+                        "Order By": [
+                            "region ASC",
+                            "category ASC"
+                        ],
+                        "Estimated Cardinality": "3"
+                    },
+                    "intermediate_rows": 4,
+                    "intermediate_size_bytes": 224,
+                    "name": "ORDER_BY",
+                    "timing": 0.000124096,
+                    "type": "ORDER_BY",
+                    "children": [
+                        {
+                            "extra_info": {
+                                "Groups": [
+                                    "#0",
+                                    "#1"
+                                ],
+                                "Aggregates": [
+                                    "count_star()",
+                                    "sum(#2)"
+                                ],
+                                "Estimated Cardinality": "3"
+                            },
+                            "intermediate_rows": 4,
+                            "intermediate_size_bytes": 224,
+                            "name": "HASH_GROUP_BY",
+                            "timing": 0.000542085,
+                            "type": "HASH_GROUP_BY",
+                            "children": [
+                                {
+                                    "extra_info": {
+                                        "Projections": [
+                                            "region",
+                                            "category",
+                                            "net_sales"
+                                        ],
+                                        "Estimated Cardinality": "3809"
+                                    },
+                                    "intermediate_rows": 9137,
+                                    "intermediate_size_bytes": 438576,
+                                    "name": "PROJECTION",
+                                    "timing": 0.000002022,
+                                    "type": "PROJECTION",
+                                    "children": [
+                                        {
+                                            "extra_info": {
+                                                "Join Type": "INNER",
+                                                "Conditions": "store_id = store_id",
+                                                "Estimated Cardinality": "3809"
+                                            },
+                                            "intermediate_rows": 9137,
+                                            "intermediate_size_bytes": 438576,
+                                            "name": "HASH_JOIN",
+                                            "timing": 0.000275285,
+                                            "type": "HASH_JOIN",
+                                            "children": [
+                                                {
+                                                    "extra_info": {
+                                                        "Join Type": "INNER",
+                                                        "Conditions": "product_id = product_id",
+                                                        "Estimated Cardinality": "3809"
+                                                    },
+                                                    "intermediate_rows": 9137,
+                                                    "intermediate_size_bytes": 438704,
+                                                    "name": "HASH_JOIN",
+                                                    "timing": 0.000134202,
+                                                    "type": "HASH_JOIN",
+                                                    "children": [
+                                                        {
+                                                            "extra_info": {
+                                                                "Table": "lake.analytics.fact_sales",
+                                                                "Projections": [
+                                                                    "product_id",
+                                                                    "store_id",
+                                                                    "net_sales"
+                                                                ],
+                                                                "Filters": "((sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE))",
+                                                                "Dynamic Filters": [
+                                                                    "(optional: (product_id IN ('P018', 'P009', 'P012', 'P015', 'P006', 'P003')) AND optional: product_id IN PRF(product_id))",
+                                                                    "(optional: (store_id IN ('S02', 'S04', 'S01', 'S03')) AND optional: store_id IN PRF(store_id))"
+                                                                ],
+                                                                "Estimated Cardinality": "20000",
+                                                                "Total Files Read": "1",
+                                                                "Filename(s)": "/tmp/edap-lakehouse-final-yUpp/lakehouse/lake-dde0553cd7a7486c8875495a786b91cc/ducklake_data/analytics/fact_sales/ducklake-01a2a8ad-9b13-72f1-96fd-0b3fc21a2e37.parquet"
+                                                            },
+                                                            "intermediate_rows": 9137,
+                                                            "intermediate_size_bytes": 438832,
+                                                            "name": "DUCKLAKE_SCAN",
+                                                            "row_groups_scanned": 0,
+                                                            "rows_scanned": 9137,
+                                                            "timing": 0.0031771540000000006,
+                                                            "total_row_groups_to_scan": 0,
+                                                            "type": "TABLE_SCAN"
+                                                        },
+                                                        {
+                                                            "extra_info": {
+                                                                "Table": "lake.analytics.dim_product",
+                                                                "Projections": [
+                                                                    "product_id",
+                                                                    "category"
+                                                                ],
+                                                                "Filters": "(category = 'Electronics')",
+                                                                "Estimated Cardinality": "4",
+                                                                "Total Files Read": "1",
+                                                                "Filename(s)": "/tmp/edap-lakehouse-final-yUpp/lakehouse/lake-dde0553cd7a7486c8875495a786b91cc/ducklake_data/analytics/dim_product/ducklake-01a2a8ad-9b06-7064-adb4-b6dc134ddce0.parquet"
+                                                            },
+                                                            "intermediate_rows": 6,
+                                                            "intermediate_size_bytes": 200,
+                                                            "name": "DUCKLAKE_SCAN",
+                                                            "row_groups_scanned": 0,
+                                                            "rows_scanned": 6,
+                                                            "timing": 0.000542582,
+                                                            "total_row_groups_to_scan": 0,
+                                                            "type": "TABLE_SCAN"
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "extra_info": {
+                                                        "Table": "lake.analytics.dim_store",
+                                                        "Projections": [
+                                                            "store_id",
+                                                            "region"
+                                                        ],
+                                                        "Estimated Cardinality": "4",
+                                                        "Total Files Read": "1",
+                                                        "Filename(s)": "/tmp/edap-lakehouse-final-yUpp/lakehouse/lake-dde0553cd7a7486c8875495a786b91cc/ducklake_data/analytics/dim_store/ducklake-01a2a8ad-9b09-7c6e-b2b2-e32e2a0fd1ce.parquet"
+                                                    },
+                                                    "intermediate_rows": 4,
+                                                    "intermediate_size_bytes": 128,
+                                                    "name": "DUCKLAKE_SCAN",
+                                                    "row_groups_scanned": 0,
+                                                    "rows_scanned": 4,
+                                                    "timing": 0.000298607,
+                                                    "total_row_groups_to_scan": 0,
+                                                    "type": "TABLE_SCAN"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "optimizer": {
+        "aggregate_function_rewriter": 0.00000606,
+        "aggregate_reuse": 0.000004757,
+        "build_side_probe_side": 0.000013981,
+        "column_lifetime": 0.000009434,
+        "common_aggregate": 0.000001832,
+        "common_subexpressions": 0.000002293,
+        "common_subplan": 0.000052549,
+        "cte_filter_pusher": 0.000001212,
+        "cte_inlining": 5.81e-7,
+        "deliminator": 0.000002093,
+        "duplicate_groups": 0.000004537,
+        "empty_result_pullup": 0.000001172,
+        "expression_rewriter": 0.000065017,
+        "filter_pullup": 0.000007502,
+        "filter_pushdown": 0.000100601,
+        "grouping_sets": 0.000001412,
+        "in_clause": 9.32e-7,
+        "join_elimination": 0.00000669,
+        "join_filter_pushdown": 0.000036074,
+        "join_order": 0.000182483,
+        "late_materialization": 0.000001162,
+        "limit_pushdown": 6.31e-7,
+        "outer_join_simplification": 0.000003816,
+        "partial_aggregate_pushdown": 0.000031336,
+        "partitioned_execution": 7.31e-7,
+        "projection_placement": 0.000003365,
+        "projection_pullup": 0.000013079,
+        "redundant_order_keys": 0.000002503,
+        "regex_range": 6.91e-7,
+        "reorder_filter": 0.000001232,
+        "row_group_pruner": 3.8e-7,
+        "row_number_rewriter": 7.31e-7,
+        "sampling_pushdown": 4.31e-7,
+        "scalar_fn_pushdown": 0.000002434,
+        "self_join_aggregate": 0.000002784,
+        "statistics_propagation": 0.000064777,
+        "top_n": 7.31e-7,
+        "top_n_window_elimination": 0.000003645,
+        "total_time": 0.000750805,
+        "type_pushdown": 0.000003495,
+        "unnest_rewriter": 0.000001162,
+        "unused_columns": 0.000050907,
+        "window_self_join": 0.000001362
+    },
+    "physical_planner": {
+        "column_binding": 0.000005218,
+        "create_plan": 0.000029284,
+        "resolve_types": 7.41e-7,
+        "total_time": 0.000040982
+    },
+    "planner": {
+        "binding_time": 0.003188778,
+        "total_time": 0.003339885
+    },
+    "query": {
+        "cpu_time": 0.005106379,
+        "sql": "SELECT st.region,\n       p.category,\n       COUNT(*) AS sales_lines,\n       SUM(s.net_sales) AS net_sales\nFROM (SELECT * FROM lake.analytics.fact_sales AT (VERSION => 1)) AS s\nJOIN (SELECT * FROM lake.analytics.dim_store AT (VERSION => 1)) AS st ON s.store_id = st.store_id\nJOIN (SELECT * FROM lake.analytics.dim_product AT (VERSION => 1)) AS p ON s.product_id = p.product_id\nWHERE s.sales_date >= DATE '2026-01-15'\n  AND s.sales_date < DATE '2026-01-22'\n  AND p.category = 'Electronics'\nGROUP BY st.region, p.category\nORDER BY st.region, p.category",
+        "total_intermediate_rows": 36566,
+        "total_intermediate_size_bytes": 1755464,
+        "total_row_groups_scanned": 0,
+        "total_row_groups_to_scan": 0,
+        "total_rows_scanned": 9147,
+        "total_time": 0.024537617
+    },
+    "system": {
+        "blocked_thread_time": 0.015712,
+        "peak_buffer_memory": 11907578,
+        "peak_streaming_buffer_size": 224,
+        "peak_temp_dir_size": 0,
+        "total_bytes_spilled": 0,
+        "total_memory_allocated": 4718592
+    }
+}

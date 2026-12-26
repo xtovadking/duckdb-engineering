@@ -1,0 +1,1368 @@
+{
+  "commands": [
+    "/tmp/edap-lockcheck-p3/bin/python scripts/query_optimization.py --governed-root /tmp/edap-governed-v3Ek/governed --output /tmp/edap-optimization-Dn1Y --repeats 20",
+    "/tmp/edap-lockcheck-p3/bin/python benchmarks/ch08_spill.py --governed-root /tmp/edap-governed-v3Ek/governed --output <EDAP_ROOT>/data/ch08_spill_acceptance_1798127103 --repeats 20"
+  ],
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "limits": "Optimization process did not capture RSS separately by query; spill RSS is lifetime process peak. No cold-cache data or larger physical RAM claim. Full 8.5 regression acceptance pending.",
+  "optimization": {
+    "aggregation": {
+      "baseline": {
+        "median_ms": 6.973641,
+        "p95_method": "nearest_rank",
+        "p95_ms": 9.614479,
+        "samples_ms": [
+          5.800667,
+          6.977785,
+          6.357551,
+          5.151435,
+          6.291292,
+          5.639095,
+          6.411571,
+          12.835122,
+          8.444967,
+          9.0607,
+          8.075565,
+          7.977988,
+          9.614479,
+          7.175266,
+          9.174869,
+          6.969497,
+          4.649904,
+          5.666145,
+          6.379945,
+          9.008642
+        ]
+      },
+      "materialized": {
+        "median_ms": 3.3730215,
+        "p95_method": "nearest_rank",
+        "p95_ms": 4.902378,
+        "samples_ms": [
+          3.277519,
+          2.869277,
+          7.633782,
+          3.368625,
+          3.377418,
+          3.900261,
+          4.545888,
+          3.336296,
+          3.914943,
+          3.903636,
+          4.902378,
+          4.020191,
+          2.501927,
+          4.358798,
+          3.032872,
+          4.142093,
+          3.056047,
+          3.030388,
+          2.932341,
+          3.016408
+        ]
+      },
+      "preaggregate": {
+        "median_ms": 5.573068,
+        "p95_method": "nearest_rank",
+        "p95_ms": 7.928738,
+        "samples_ms": [
+          4.816197,
+          6.920464,
+          5.629571,
+          4.938396,
+          4.579489,
+          5.567818,
+          5.310773,
+          6.210801,
+          6.29686,
+          5.425125,
+          7.928738,
+          5.056061,
+          5.834893,
+          5.578318,
+          6.886032,
+          4.930043,
+          6.113946,
+          4.586559,
+          4.524455,
+          38.711999
+        ]
+      }
+    },
+    "aggregation_profiles": {
+      "baseline": {
+        "file": "baseline_profile.json",
+        "operators": [
+          {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "name": "RESULT_COLLECTOR",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "__internal_decompress_string(#0)",
+                "__internal_decompress_string(#1)",
+                "#2",
+                "#3"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Order By": [
+                "region ASC",
+                "category ASC"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "ORDER_BY",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "__internal_compress_string_ubigint(#0)",
+                "__internal_compress_string_uhugeint(#1)",
+                "#2",
+                "#3"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "__internal_decompress_string(#0)",
+                "__internal_decompress_string(#1)",
+                "#2",
+                "#3"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Aggregates": [
+                "count_star()",
+                "sum(#2)"
+              ],
+              "Estimated Cardinality": "3",
+              "Groups": [
+                "#0",
+                "#1"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "HASH_GROUP_BY",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "6363",
+              "Projections": [
+                "region",
+                "category",
+                "net_sales"
+              ]
+            },
+            "intermediate_rows": 9137,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "6363",
+              "Projections": [
+                "#0",
+                "__internal_compress_string_uhugeint(#1)",
+                "__internal_compress_string_ubigint(#2)"
+              ]
+            },
+            "intermediate_rows": 9137,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Conditions": "store_id = store_id",
+              "Estimated Cardinality": "6363",
+              "Join Type": "INNER"
+            },
+            "intermediate_rows": 9137,
+            "name": "HASH_JOIN",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Conditions": "product_id = product_id",
+              "Estimated Cardinality": "6363",
+              "Join Type": "INNER"
+            },
+            "intermediate_rows": 9137,
+            "name": "HASH_JOIN",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Dynamic Filters": [
+                "(optional: (store_id IN ('S02', 'S04', 'S01', 'S03')) AND optional: store_id IN PRF(store_id))",
+                "(optional: (product_id IN ('P018', 'P009', 'P012', 'P015', 'P006', 'P003')) AND optional: product_id IN PRF(product_id))"
+              ],
+              "Estimated Cardinality": "20000",
+              "Filters": "((sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE))",
+              "Projections": [
+                "store_id",
+                "product_id",
+                "net_sales"
+              ],
+              "Table": "optimization.analytics.fact_sales",
+              "Type": "Sequential Scan"
+            },
+            "intermediate_rows": 9137,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 77473
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "7",
+              "Filters": "(category = 'Electronics')",
+              "Projections": [
+                "product_id",
+                "category"
+              ],
+              "Table": "optimization.analytics.dim_product",
+              "Type": "Sequential Scan"
+            },
+            "intermediate_rows": 6,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 21
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "4",
+              "Projections": [
+                "store_id",
+                "region"
+              ],
+              "Table": "optimization.analytics.dim_store",
+              "Type": "Sequential Scan"
+            },
+            "intermediate_rows": 4,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 4
+          }
+        ],
+        "query": {
+          "cpu_time": 0.004214077,
+          "sql": "SELECT st.region,\n       p.category,\n       COUNT(*) AS sales_lines,\n       SUM(s.net_sales) AS net_sales\nFROM analytics.fact_sales AS s\nJOIN analytics.dim_store AS st ON s.store_id = st.store_id\nJOIN analytics.dim_product AS p ON s.product_id = p.product_id\nWHERE s.sales_date >= DATE '2026-01-15'\n  AND s.sales_date < DATE '2026-01-22'\n  AND p.category = 'Electronics'\nGROUP BY st.region, p.category\nORDER BY st.region, p.category",
+          "total_intermediate_rows": 45715,
+          "total_intermediate_size_bytes": 2048032,
+          "total_row_groups_scanned": 3,
+          "total_row_groups_to_scan": 3,
+          "total_rows_scanned": 77498,
+          "total_time": 0.006985241
+        },
+        "sha256": "d21f2e5b303aa29c786662aaa9f20f229f60010464a8df58301486357a93a095",
+        "system": {
+          "blocked_thread_time": 0.004785,
+          "peak_buffer_memory": 22171200,
+          "peak_streaming_buffer_size": 224,
+          "peak_temp_dir_size": 0,
+          "total_bytes_spilled": 0,
+          "total_memory_allocated": 3932160
+        }
+      },
+      "materialized": {
+        "file": "materialized_profile.json",
+        "operators": [
+          {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "name": "RESULT_COLLECTOR",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "__internal_decompress_string(#0)",
+                "__internal_decompress_string(#1)",
+                "#2",
+                "#3"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Order By": [
+                "region ASC",
+                "category ASC"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "ORDER_BY",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "__internal_compress_string_ubigint(#0)",
+                "__internal_compress_string_uhugeint(#1)",
+                "#2",
+                "#3"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "region",
+                "category",
+                "sales_lines",
+                "net_sales"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "__internal_decompress_string(#0)",
+                "__internal_decompress_string(#1)",
+                "#2",
+                "#3"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Aggregates": [
+                "sum(#2)",
+                "sum(#3)"
+              ],
+              "Estimated Cardinality": "3",
+              "Groups": [
+                "#0",
+                "#1"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "HASH_GROUP_BY",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "112",
+              "Projections": [
+                "region",
+                "category",
+                "sales_lines",
+                "net_sales"
+              ]
+            },
+            "intermediate_rows": 168,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "112",
+              "Projections": [
+                "#0",
+                "#1",
+                "__internal_compress_string_uhugeint(#2)",
+                "__internal_compress_string_ubigint(#3)"
+              ]
+            },
+            "intermediate_rows": 168,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Conditions": "store_id = store_id",
+              "Estimated Cardinality": "112",
+              "Join Type": "INNER"
+            },
+            "intermediate_rows": 168,
+            "name": "HASH_JOIN",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Conditions": "product_id = product_id",
+              "Estimated Cardinality": "112",
+              "Join Type": "INNER"
+            },
+            "intermediate_rows": 168,
+            "name": "HASH_JOIN",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Dynamic Filters": [
+                "(optional: (store_id IN ('S02', 'S04', 'S01', 'S03')) AND optional: store_id IN PRF(store_id))",
+                "(optional: (product_id IN ('P018', 'P009', 'P012', 'P015', 'P006', 'P003')) AND optional: product_id IN PRF(product_id))"
+              ],
+              "Estimated Cardinality": "384",
+              "Filters": "((sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE))",
+              "Projections": [
+                "store_id",
+                "product_id",
+                "sales_lines",
+                "net_sales"
+              ],
+              "Table": "optimization.lab.daily_product_store_sales",
+              "Type": "Sequential Scan"
+            },
+            "intermediate_rows": 168,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 1920
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "7",
+              "Filters": "(category = 'Electronics')",
+              "Projections": [
+                "product_id",
+                "category"
+              ],
+              "Table": "optimization.analytics.dim_product",
+              "Type": "Sequential Scan"
+            },
+            "intermediate_rows": 6,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 21
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "4",
+              "Projections": [
+                "store_id",
+                "region"
+              ],
+              "Table": "optimization.analytics.dim_store",
+              "Type": "Sequential Scan"
+            },
+            "intermediate_rows": 4,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 4
+          }
+        ],
+        "query": {
+          "cpu_time": 0.000783722,
+          "sql": "SELECT st.region, p.category,\n       CAST(SUM(s.sales_lines) AS BIGINT) AS sales_lines,\n       SUM(s.net_sales) AS net_sales\nFROM lab.daily_product_store_sales AS s\nJOIN analytics.dim_store AS st ON s.store_id = st.store_id\nJOIN analytics.dim_product AS p ON s.product_id = p.product_id\nWHERE s.sales_date >= DATE '2026-01-15'\n  AND s.sales_date < DATE '2026-01-22'\n  AND p.category = 'Electronics'\nGROUP BY st.region, p.category\nORDER BY st.region, p.category",
+          "total_intermediate_rows": 874,
+          "total_intermediate_size_bytes": 45984,
+          "total_row_groups_scanned": 3,
+          "total_row_groups_to_scan": 3,
+          "total_rows_scanned": 1945,
+          "total_time": 0.002822047
+        },
+        "sha256": "8c94db3447ded7c721babd00000ef6ce39d5df4b7aaff260ef19698c4f198b60",
+        "system": {
+          "blocked_thread_time": 0.0011799999999999998,
+          "peak_buffer_memory": 22195944,
+          "peak_streaming_buffer_size": 224,
+          "peak_temp_dir_size": 0,
+          "total_bytes_spilled": 0,
+          "total_memory_allocated": 4718592
+        }
+      },
+      "preaggregate": {
+        "file": "preaggregate_profile.json",
+        "operators": [
+          {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "name": "RESULT_COLLECTOR",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "__internal_decompress_string(#0)",
+                "__internal_decompress_string(#1)",
+                "#2",
+                "#3"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Order By": [
+                "region ASC",
+                "category ASC"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "ORDER_BY",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "__internal_compress_string_ubigint(#0)",
+                "__internal_compress_string_uhugeint(#1)",
+                "#2",
+                "#3"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "region",
+                "category",
+                "sales_lines",
+                "net_sales"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "3",
+              "Projections": [
+                "__internal_decompress_string(#0)",
+                "__internal_decompress_string(#1)",
+                "#2",
+                "#3"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Aggregates": [
+                "sum(#2)",
+                "sum(#3)"
+              ],
+              "Estimated Cardinality": "3",
+              "Groups": [
+                "#0",
+                "#1"
+              ]
+            },
+            "intermediate_rows": 4,
+            "name": "HASH_GROUP_BY",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "26",
+              "Projections": [
+                "region",
+                "category",
+                "sales_lines",
+                "net_sales"
+              ]
+            },
+            "intermediate_rows": 24,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "26",
+              "Projections": [
+                "#0",
+                "#1",
+                "__internal_compress_string_uhugeint(#2)",
+                "__internal_compress_string_ubigint(#3)"
+              ]
+            },
+            "intermediate_rows": 24,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Conditions": "store_id = store_id",
+              "Estimated Cardinality": "26",
+              "Join Type": "INNER"
+            },
+            "intermediate_rows": 24,
+            "name": "HASH_JOIN",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "26",
+              "Projections": [
+                "#3",
+                "#0",
+                "#1",
+                "#2"
+              ]
+            },
+            "intermediate_rows": 24,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "26",
+              "Projections": [
+                "#0",
+                "#1",
+                "#3",
+                "__internal_decompress_string(#2)"
+              ]
+            },
+            "intermediate_rows": 24,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Conditions": "product_id = product_id",
+              "Estimated Cardinality": "26",
+              "Join Type": "INNER"
+            },
+            "intermediate_rows": 24,
+            "name": "HASH_JOIN",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "83",
+              "Projections": [
+                "__internal_decompress_string(#1)",
+                "#2",
+                "#3",
+                "#0"
+              ]
+            },
+            "intermediate_rows": 80,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Aggregates": [
+                "count_star()",
+                "sum(#2)"
+              ],
+              "Estimated Cardinality": "83",
+              "Groups": [
+                "#0",
+                "#1"
+              ]
+            },
+            "intermediate_rows": 80,
+            "name": "HASH_GROUP_BY",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "20000",
+              "Projections": [
+                "store_id",
+                "product_id",
+                "net_sales"
+              ]
+            },
+            "intermediate_rows": 30240,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "20000",
+              "Projections": [
+                "__internal_compress_string_uinteger(#0)",
+                "__internal_compress_string_ubigint(#1)",
+                "#2"
+              ]
+            },
+            "intermediate_rows": 30240,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "20000",
+              "Filters": "((sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE))",
+              "Projections": [
+                "store_id",
+                "product_id",
+                "net_sales"
+              ],
+              "Table": "optimization.analytics.fact_sales",
+              "Type": "Sequential Scan"
+            },
+            "intermediate_rows": 30240,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 77473
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "7",
+              "Filters": "(category = 'Electronics')",
+              "Projections": [
+                "product_id",
+                "category"
+              ],
+              "Table": "optimization.analytics.dim_product",
+              "Type": "Sequential Scan"
+            },
+            "intermediate_rows": 6,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 21
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "4",
+              "Projections": [
+                "store_id",
+                "region"
+              ],
+              "Table": "optimization.analytics.dim_store",
+              "Type": "Sequential Scan"
+            },
+            "intermediate_rows": 4,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 4
+          }
+        ],
+        "query": {
+          "cpu_time": 0.0025098379999999995,
+          "sql": "WITH sales_by_key AS (\n    SELECT store_id, product_id,\n           COUNT(*) AS sales_lines,\n           SUM(net_sales) AS net_sales\n    FROM analytics.fact_sales\n    WHERE sales_date >= DATE '2026-01-15'\n      AND sales_date < DATE '2026-01-22'\n    GROUP BY store_id, product_id\n)\nSELECT st.region, p.category,\n       CAST(SUM(s.sales_lines) AS BIGINT) AS sales_lines,\n       SUM(s.net_sales) AS net_sales\nFROM sales_by_key AS s\nJOIN analytics.dim_store AS st ON s.store_id = st.store_id\nJOIN analytics.dim_product AS p ON s.product_id = p.product_id\nWHERE p.category = 'Electronics'\nGROUP BY st.region, p.category\nORDER BY st.region, p.category",
+          "total_intermediate_rows": 91058,
+          "total_intermediate_size_bytes": 3160384,
+          "total_row_groups_scanned": 3,
+          "total_row_groups_to_scan": 3,
+          "total_rows_scanned": 77498,
+          "total_time": 0.005460442
+        },
+        "sha256": "047092fdf623b479b0d40c20adabe898fd45b881a80d49589577c17f52e14b82",
+        "system": {
+          "blocked_thread_time": 0.0026579999999999998,
+          "peak_buffer_memory": 22244928,
+          "peak_streaming_buffer_size": 224,
+          "peak_temp_dir_size": 0,
+          "total_bytes_spilled": 0,
+          "total_memory_allocated": 4456448
+        }
+      }
+    },
+    "config": {
+      "index_scan_max_count": "2048",
+      "index_scan_percentage": "0.001",
+      "memory_limit": "488.2 MiB",
+      "threads": "2"
+    },
+    "duckdb": "2.0.1",
+    "index": {
+      "art_index": {
+        "median_ms": 0.735717,
+        "p95_method": "nearest_rank",
+        "p95_ms": 1.175431,
+        "samples_ms": [
+          1.175431,
+          0.591095,
+          0.96547,
+          0.710394,
+          0.708961,
+          1.011384,
+          1.209121,
+          0.782402,
+          0.678777,
+          0.731105,
+          0.740329,
+          0.709012,
+          0.704335,
+          0.913668,
+          0.887189,
+          0.764975,
+          0.716814,
+          0.74126,
+          0.726989,
+          0.708351
+        ]
+      },
+      "scan_only": {
+        "median_ms": 1.0037485,
+        "p95_method": "nearest_rank",
+        "p95_ms": 1.40255,
+        "samples_ms": [
+          1.740246,
+          0.900509,
+          1.005326,
+          1.189912,
+          0.977894,
+          0.982011,
+          1.004925,
+          1.40255,
+          1.00779,
+          0.972827,
+          0.928189,
+          0.955812,
+          0.971875,
+          1.13507,
+          1.097003,
+          1.122071,
+          1.076532,
+          1.002572,
+          0.966668,
+          0.999777
+        ]
+      }
+    },
+    "index_build_ms": 48.925396,
+    "index_profiles": {
+      "art_index": {
+        "file": "art_index_profile.json",
+        "operators": [
+          {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "name": "RESULT_COLLECTOR",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "2",
+              "Projections": [
+                "__internal_decompress_string(#0)",
+                "CAST(#1 AS INTEGER)",
+                "#2"
+              ]
+            },
+            "intermediate_rows": 3,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "2",
+              "Order By": "line_number ASC"
+            },
+            "intermediate_rows": 3,
+            "name": "ORDER_BY",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "2",
+              "Projections": [
+                "__internal_compress_string_uhugeint(#0)",
+                "CAST(#1 AS TINYINT)",
+                "#2"
+              ]
+            },
+            "intermediate_rows": 3,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "2",
+              "Filters": "(order_id = 'O000000001')",
+              "Projections": [
+                "order_id",
+                "line_number",
+                "net_sales"
+              ],
+              "Table": "optimization.analytics.fact_sales",
+              "Type": "Index Scan"
+            },
+            "intermediate_rows": 3,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 3
+          }
+        ],
+        "query": {
+          "cpu_time": 5.6262e-05,
+          "sql": "SELECT order_id,line_number,net_sales FROM analytics.fact_sales WHERE order_id='O000000001' ORDER BY line_number",
+          "total_intermediate_rows": 12,
+          "total_intermediate_size_bytes": 414,
+          "total_row_groups_scanned": 0,
+          "total_row_groups_to_scan": 1,
+          "total_rows_scanned": 3,
+          "total_time": 0.000683513
+        },
+        "sha256": "d6d649da1e74605bee04e9bb270b9cd8490fe5cd3bad6e761c67da62e33572b5",
+        "system": {
+          "blocked_thread_time": 0.0,
+          "peak_buffer_memory": 20389392,
+          "peak_streaming_buffer_size": 108,
+          "peak_temp_dir_size": 0,
+          "total_bytes_spilled": 0,
+          "total_memory_allocated": 524288
+        }
+      },
+      "scan_only": {
+        "file": "scan_only_profile.json",
+        "operators": [
+          {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "name": "RESULT_COLLECTOR",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "2",
+              "Projections": [
+                "__internal_decompress_string(#0)",
+                "CAST(#1 AS INTEGER)",
+                "#2"
+              ]
+            },
+            "intermediate_rows": 3,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "2",
+              "Order By": "line_number ASC"
+            },
+            "intermediate_rows": 3,
+            "name": "ORDER_BY",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "2",
+              "Projections": [
+                "__internal_compress_string_uhugeint(#0)",
+                "CAST(#1 AS TINYINT)",
+                "#2"
+              ]
+            },
+            "intermediate_rows": 3,
+            "name": "PROJECTION",
+            "rows_scanned": null
+          },
+          {
+            "extra_info": {
+              "Estimated Cardinality": "2",
+              "Filters": "(order_id = 'O000000001')",
+              "Projections": [
+                "order_id",
+                "line_number",
+                "net_sales"
+              ],
+              "Table": "optimization.analytics.fact_sales",
+              "Type": "Sequential Scan"
+            },
+            "intermediate_rows": 3,
+            "name": "SEQ_SCAN",
+            "rows_scanned": 24225
+          }
+        ],
+        "query": {
+          "cpu_time": 0.000445836,
+          "sql": "SELECT order_id,line_number,net_sales FROM analytics.fact_sales WHERE order_id='O000000001' ORDER BY line_number",
+          "total_intermediate_rows": 12,
+          "total_intermediate_size_bytes": 414,
+          "total_row_groups_scanned": 1,
+          "total_row_groups_to_scan": 1,
+          "total_rows_scanned": 24225,
+          "total_time": 0.001227898
+        },
+        "sha256": "47885568071c7de7fed1be3d38ea40fb138a3651ae5308772d871fd687bf54f2",
+        "system": {
+          "blocked_thread_time": 0.0,
+          "peak_buffer_memory": 20389392,
+          "peak_streaming_buffer_size": 108,
+          "peak_temp_dir_size": 0,
+          "total_bytes_spilled": 0,
+          "total_memory_allocated": 524288
+        }
+      }
+    },
+    "manifest_sha256": "e36f54722dba031ea28bd65dc192356811379ac2320b966fc54ed220e70c96df",
+    "materialization_build_ms": 10.987656,
+    "materialization_rows": 1920,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "point_result": [
+      [
+        "O000000001",
+        1,
+        "245.58"
+      ],
+      [
+        "O000000001",
+        2,
+        "202.41"
+      ],
+      [
+        "O000000001",
+        3,
+        "713.65"
+      ]
+    ],
+    "python": "3.12.16",
+    "release_id": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+    "repeats": 20,
+    "result": [
+      [
+        "East",
+        "Electronics",
+        2302,
+        "837029.35"
+      ],
+      [
+        "North",
+        "Electronics",
+        2225,
+        "814425.60"
+      ],
+      [
+        "South",
+        "Electronics",
+        2329,
+        "855728.94"
+      ],
+      [
+        "West",
+        "Electronics",
+        2281,
+        "845029.23"
+      ]
+    ],
+    "result_schema": [
+      [
+        "region",
+        "VARCHAR"
+      ],
+      [
+        "category",
+        "VARCHAR"
+      ],
+      [
+        "sales_lines",
+        "BIGINT"
+      ],
+      [
+        "net_sales",
+        "DECIMAL(38,2)"
+      ]
+    ],
+    "scope": "Warm query latency including fetchall, excludes setup/DDL/profile; no OS cache reset; same process/table copies; index build and materialization isolated setup times",
+    "shuffle_seed": 42,
+    "source_unchanged": true,
+    "warmups_per_case": 2
+  },
+  "optimization_filesystem": "Linux /tmp tmpfs, warm native scratch database; no cold disk inference",
+  "profile_sha256": {
+    "benchmarks/reference/ch08_optimization/art_index_profile.json": "d6d649da1e74605bee04e9bb270b9cd8490fe5cd3bad6e761c67da62e33572b5",
+    "benchmarks/reference/ch08_optimization/baseline_profile.json": "d21f2e5b303aa29c786662aaa9f20f229f60010464a8df58301486357a93a095",
+    "benchmarks/reference/ch08_optimization/materialized_profile.json": "8c94db3447ded7c721babd00000ef6ce39d5df4b7aaff260ef19698c4f198b60",
+    "benchmarks/reference/ch08_optimization/preaggregate_profile.json": "047092fdf623b479b0d40c20adabe898fd45b881a80d49589577c17f52e14b82",
+    "benchmarks/reference/ch08_optimization/scan_only_profile.json": "47885568071c7de7fed1be3d38ea40fb138a3651ae5308772d871fd687bf54f2",
+    "benchmarks/reference/ch08_spill/mem512_threads1_profile.json": "5affe17a13478daccbcfd573d673e95743fae79c52542ebcc8bd248f6a14109d",
+    "benchmarks/reference/ch08_spill/mem512_threads2_profile.json": "fe5cf568b270b59f67ba14e3f9f9e327cac4f17260d07438fc7b179ddb145b88",
+    "benchmarks/reference/ch08_spill/mem64_threads1_profile.json": "fadf46498862b56dc42ca88ddc431ab8b40a06c319f8b167a0fe9ea2ff9fd43d",
+    "benchmarks/reference/ch08_spill/mem64_threads2_profile.json": "3ce65c1c48ecb65838347cb6dfa1c1afcbd12e4aa1b3a6c5956eae8139607629"
+  },
+  "spill": {
+    "case_order": [
+      "mem64_threads1",
+      "mem512_threads2",
+      "mem64_threads2",
+      "mem512_threads1"
+    ],
+    "cases": {
+      "mem512_threads1": {
+        "median_ms": 118.956872,
+        "p95_method": "nearest_rank",
+        "p95_ms": 144.357587,
+        "process_peak_rss_kib_linux": 257816,
+        "profile_sha256": "5affe17a13478daccbcfd573d673e95743fae79c52542ebcc8bd248f6a14109d",
+        "query": {
+          "cpu_time": 0.12402763100000001,
+          "sql": "SELECT COUNT(*) AS groups, SUM(lines) AS sales_lines,\n       SUM(net) AS net_sales\nFROM (\n    SELECT replica, order_id, line_number,\n           COUNT(*) AS lines, SUM(net_sales) AS net\n    FROM scaled_sales\n    GROUP BY replica, order_id, line_number\n) AS grouped_sales",
+          "total_intermediate_rows": 7000071,
+          "total_intermediate_size_bytes": 246757444,
+          "total_row_groups_scanned": 9,
+          "total_row_groups_to_scan": 9,
+          "total_rows_scanned": 1000010,
+          "total_time": 0.127896268
+        },
+        "rows": [
+          "1000010",
+          "1000010",
+          "363363975.50"
+        ],
+        "samples_ms": [
+          112.679884,
+          116.797973,
+          113.710428,
+          105.12088,
+          114.221694,
+          101.758123,
+          133.541895,
+          122.464251,
+          158.785179,
+          108.169718,
+          113.88528,
+          121.115771,
+          109.569544,
+          101.287047,
+          121.500527,
+          125.102043,
+          143.174754,
+          144.357587,
+          136.050353,
+          126.759426
+        ],
+        "settings": {
+          "max_temp_directory_size": "953.6 MiB",
+          "memory_limit": "488.2 MiB",
+          "temp_directory": "<EDAP_ROOT>/data/ch08_spill_acceptance_1798127103/mem512_threads1/temp",
+          "threads": "1"
+        },
+        "system": {
+          "blocked_thread_time": 0.0,
+          "peak_buffer_memory": 86208512,
+          "peak_streaming_buffer_size": 40,
+          "peak_temp_dir_size": 0,
+          "total_bytes_spilled": 0,
+          "total_memory_allocated": 64225280
+        }
+      },
+      "mem512_threads2": {
+        "median_ms": 115.027715,
+        "p95_method": "nearest_rank",
+        "p95_ms": 120.817479,
+        "process_peak_rss_kib_linux": 276220,
+        "profile_sha256": "fe5cf568b270b59f67ba14e3f9f9e327cac4f17260d07438fc7b179ddb145b88",
+        "query": {
+          "cpu_time": 0.22696453500000005,
+          "sql": "SELECT COUNT(*) AS groups, SUM(lines) AS sales_lines,\n       SUM(net) AS net_sales\nFROM (\n    SELECT replica, order_id, line_number,\n           COUNT(*) AS lines, SUM(net_sales) AS net\n    FROM scaled_sales\n    GROUP BY replica, order_id, line_number\n) AS grouped_sales",
+          "total_intermediate_rows": 7000071,
+          "total_intermediate_size_bytes": 246757444,
+          "total_row_groups_scanned": 9,
+          "total_row_groups_to_scan": 9,
+          "total_rows_scanned": 1000010,
+          "total_time": 0.117143965
+        },
+        "rows": [
+          "1000010",
+          "1000010",
+          "363363975.50"
+        ],
+        "samples_ms": [
+          118.531385,
+          123.723161,
+          112.703724,
+          104.435708,
+          115.065421,
+          114.990009,
+          94.406745,
+          104.55335,
+          90.919295,
+          120.817479,
+          116.498855,
+          110.697263,
+          117.868982,
+          116.530025,
+          115.338942,
+          114.971081,
+          114.082109,
+          101.99465,
+          116.119911,
+          119.025484
+        ],
+        "settings": {
+          "max_temp_directory_size": "953.6 MiB",
+          "memory_limit": "488.2 MiB",
+          "temp_directory": "<EDAP_ROOT>/data/ch08_spill_acceptance_1798127103/mem512_threads2/temp",
+          "threads": "2"
+        },
+        "system": {
+          "blocked_thread_time": 0.0015660000000000001,
+          "peak_buffer_memory": 87482368,
+          "peak_streaming_buffer_size": 40,
+          "peak_temp_dir_size": 0,
+          "total_bytes_spilled": 0,
+          "total_memory_allocated": 129236992
+        }
+      },
+      "mem64_threads1": {
+        "median_ms": 208.5043855,
+        "p95_method": "nearest_rank",
+        "p95_ms": 246.003267,
+        "process_peak_rss_kib_linux": 220068,
+        "profile_sha256": "fadf46498862b56dc42ca88ddc431ab8b40a06c319f8b167a0fe9ea2ff9fd43d",
+        "query": {
+          "cpu_time": 0.17993876500000003,
+          "sql": "SELECT COUNT(*) AS groups, SUM(lines) AS sales_lines,\n       SUM(net) AS net_sales\nFROM (\n    SELECT replica, order_id, line_number,\n           COUNT(*) AS lines, SUM(net_sales) AS net\n    FROM scaled_sales\n    GROUP BY replica, order_id, line_number\n) AS grouped_sales",
+          "total_intermediate_rows": 7000071,
+          "total_intermediate_size_bytes": 246757444,
+          "total_row_groups_scanned": 9,
+          "total_row_groups_to_scan": 9,
+          "total_rows_scanned": 1000010,
+          "total_time": 0.182848177
+        },
+        "rows": [
+          "1000010",
+          "1000010",
+          "363363975.50"
+        ],
+        "samples_ms": [
+          190.64896,
+          216.723767,
+          210.331912,
+          188.97117,
+          194.097226,
+          191.745276,
+          206.892749,
+          208.047634,
+          185.513696,
+          208.961137,
+          170.647726,
+          191.326425,
+          220.031963,
+          163.687339,
+          215.73471,
+          235.379825,
+          226.566573,
+          246.003267,
+          210.357283,
+          251.751643
+        ],
+        "settings": {
+          "max_temp_directory_size": "953.6 MiB",
+          "memory_limit": "61.0 MiB",
+          "temp_directory": "<EDAP_ROOT>/data/ch08_spill_acceptance_1798127103/mem64_threads1/temp",
+          "threads": "1"
+        },
+        "system": {
+          "blocked_thread_time": 0.0,
+          "peak_buffer_memory": 63860736,
+          "peak_streaming_buffer_size": 40,
+          "peak_temp_dir_size": 6914048,
+          "total_bytes_spilled": 6914048,
+          "total_memory_allocated": 160694272
+        }
+      },
+      "mem64_threads2": {
+        "median_ms": 143.59468650000002,
+        "p95_method": "nearest_rank",
+        "p95_ms": 205.485529,
+        "process_peak_rss_kib_linux": 224128,
+        "profile_sha256": "3ce65c1c48ecb65838347cb6dfa1c1afcbd12e4aa1b3a6c5956eae8139607629",
+        "query": {
+          "cpu_time": 0.27218496099999995,
+          "sql": "SELECT COUNT(*) AS groups, SUM(lines) AS sales_lines,\n       SUM(net) AS net_sales\nFROM (\n    SELECT replica, order_id, line_number,\n           COUNT(*) AS lines, SUM(net_sales) AS net\n    FROM scaled_sales\n    GROUP BY replica, order_id, line_number\n) AS grouped_sales",
+          "total_intermediate_rows": 7000071,
+          "total_intermediate_size_bytes": 246757444,
+          "total_row_groups_scanned": 9,
+          "total_row_groups_to_scan": 9,
+          "total_rows_scanned": 1000010,
+          "total_time": 0.14003367
+        },
+        "rows": [
+          "1000010",
+          "1000010",
+          "363363975.50"
+        ],
+        "samples_ms": [
+          146.809085,
+          131.600121,
+          148.631695,
+          134.593485,
+          141.540051,
+          279.475348,
+          205.485529,
+          155.447425,
+          149.762149,
+          153.209913,
+          138.76222,
+          134.093998,
+          135.551581,
+          136.361982,
+          139.401147,
+          139.720846,
+          137.955878,
+          148.858329,
+          169.330034,
+          145.649322
+        ],
+        "settings": {
+          "max_temp_directory_size": "953.6 MiB",
+          "memory_limit": "61.0 MiB",
+          "temp_directory": "<EDAP_ROOT>/data/ch08_spill_acceptance_1798127103/mem64_threads2/temp",
+          "threads": "2"
+        },
+        "system": {
+          "blocked_thread_time": 0.0022530000000000002,
+          "peak_buffer_memory": 64188416,
+          "peak_streaming_buffer_size": 40,
+          "peak_temp_dir_size": 14745600,
+          "total_bytes_spilled": 13926400,
+          "total_memory_allocated": 180355072
+        }
+      }
+    },
+    "database_size_bytes": 4993024,
+    "duckdb": "2.0.1",
+    "expected": [
+      1000010,
+      1000010,
+      "363363975.50"
+    ],
+    "host_meminfo": "MemTotal:       10206448 kB",
+    "manifest_sha256": "e36f54722dba031ea28bd65dc192356811379ac2320b966fc54ed220e70c96df",
+    "method": "Linux separate process per case; query+fetch time excludes setup/profiling; warm OS cache, no cache reset; profile from one additional execution; process RSS lifetime",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "release": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+    "repeats": 20,
+    "scale": 10,
+    "scratch_filesystem": "Filesystem     Type 1K-blocks   Used Available Use% Mounted on\n/dev/vdb       ext4  20466256 968632  18432664   5% /workspace\n",
+    "scratch_free_bytes_before": 18880155648,
+    "source_rows": 100001,
+    "source_unchanged": true,
+    "visible_cpus": 9,
+    "warmups_per_case": 2
+  }
+}

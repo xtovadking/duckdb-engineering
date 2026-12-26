@@ -1,0 +1,148 @@
+{
+  "environment": {
+    "cgroup_limits": {
+      "cpu.max": null,
+      "memory.max": null
+    },
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "duckdb": "2.0.1",
+    "memtotal": "MemTotal:       10206448 kB",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "scratch_device": 65040,
+    "scratch_type": "ext2/ext3"
+  },
+  "evidence_sha256": {
+    "optimization/art_index_profile.json": "760c0a9fdeaea8a43945e32e81d1c70a5b87191b8f0827a4b9c1d9fca7b336b9",
+    "optimization/baseline_profile.json": "96e5a27ff308f519697e3e7014e5d27c614b9dfe5e2cda2b356e4d1ec747bfed",
+    "optimization/materialized_profile.json": "a6cac9219ba509a6e24aa0538b7a94cdbb01b5a38b4fea6a21752f976b8188d6",
+    "optimization/optimization_evidence.json": "efd3bdbfeb7af386b6c3cc1d962c56a84b4726896d2cb1a827753bc65dada573",
+    "optimization/preaggregate_profile.json": "af289696820cb4759fc00bc031195e8586f0245911a41bd25b0777555445e527",
+    "optimization/scan_only_profile.json": "d35b29eda77b77965486df241f546b8c47d5f77f6c78a2292238a4499a3a71b2",
+    "profiles/ducklake_snapshot_analyzed.txt": "87c381247ab026e335843cfaa06e0c0cce6d3cc7b23593d1fe052cf81c973454",
+    "profiles/ducklake_snapshot_plan.json": "9a289e49ec737a376e04afa107de8637169350c83849e6ad61c886ad9f3b3483",
+    "profiles/ducklake_snapshot_plan.txt": "3aa0d34da60c7a0d2d0277f33cad39bb6a7c07408be158d8015f1746b6673cc6",
+    "profiles/ducklake_snapshot_profile.json": "f498bd092318d04a2d58ffc52512ef7011f4e59187189ec819163381849296df",
+    "profiles/ducklake_snapshot_stages.txt": "5035f6554d8685216d5592ad8726d2e683cdbf60c9f5352dbbf9c028cefe446d",
+    "profiles/native_forced_analyzed.txt": "bc39a86ebd84020563950bb7dcb088d658b1b1db2e1ee6857c6b6275006d6483",
+    "profiles/native_forced_plan.json": "7563538c3cd63fe0f822d8d70d7199fd0c02c3b215ea5d1f3920196eda78839f",
+    "profiles/native_forced_plan.txt": "f2add8053f072821f874958e7e43c6d183f88ddd27d0dfb0e2cbff664229623c",
+    "profiles/native_forced_profile.json": "1b76d5262e7003e629fe662a06f172a9f0dff6f44ed4b97afca6698d4147fd3c",
+    "profiles/native_forced_stages.txt": "d62fca79d45c26e599058cee34b5eee6fa954af884a9d71ecf7a291eefff2846",
+    "profiles/native_optimized_analyzed.txt": "5ce13989e8d8d7fa5b18ec89ab94c4f39d7120aeb3cd1630bf478c6918fa9142",
+    "profiles/native_optimized_plan.json": "20f6fbc2ae30a3f88bfa442670f3f00b3616b2c6d2859439710fdced8e343eec",
+    "profiles/native_optimized_plan.txt": "f06bb367a58be0a36ff2abb67a5ae08975ad1afcb6bc7f5e6daf41b40c1866d0",
+    "profiles/native_optimized_profile.json": "f784a262105d06c83330ceb9cfc482259a31c29b5b76904bb8be73deafaf3de2",
+    "profiles/native_optimized_stages.txt": "86be6cbd5657278b8c707323e6c51f3413d9b16a7150243e52a2ff16be40bc22",
+    "profiles/profile_evidence.json": "d8fcd97bedaec44a257356d48a6007e4c2cabeef98bcd9e06969c0caef117f97",
+    "spill/mem512_threads1/profile.json": "64c0476848dcf1dc5b882ab69992dd002b669ef103fe28b7931dd1de9d63a1cd",
+    "spill/mem512_threads1/result.json": "314301430a77eb14164ce773d8f33fef1ae9f535608f31800850ae4d311bb763",
+    "spill/mem512_threads2/profile.json": "e4f948aaef9c8a78e10b77d674c98979599f11d8f2ce83ba072c8562a3304ea2",
+    "spill/mem512_threads2/result.json": "12b4f1d609a96b4a7bce91cb7a00bbea3a4754967304bfdc69ced4604fdcb5c5",
+    "spill/mem64_threads1/profile.json": "429a4cc3ebfdf84088180ccf6650da6c7245d8397d6a19bf6a31934f841d20b8",
+    "spill/mem64_threads1/result.json": "5cd2eb865d7d6bc8ff1d4798e9ac006c6a63a318bb6965049854ff220575a9bf",
+    "spill/mem64_threads2/profile.json": "e934cfc7064a805d24bc9f8735598961db9f5205f34fb512a288e379535d81ec",
+    "spill/mem64_threads2/result.json": "19318660efb214c80e20e6c07b41a7ad113c2d81c0b29e33a4bacb9fbfe32b25",
+    "spill/spill_evidence.json": "490e4702c6391c5bced4e7dc146085c34e739f0f27dec29cc8f814c3f2dab69f"
+  },
+  "failures": [],
+  "metrics": {
+    "art_index": {
+      "median_ms": 0.6839305,
+      "p95_ms": 0.830825
+    },
+    "baseline": {
+      "median_ms": 4.9577295,
+      "p95_ms": 7.738847
+    },
+    "materialized": {
+      "median_ms": 2.454528,
+      "p95_ms": 3.374246
+    },
+    "mem512_threads1": {
+      "median_ms": 103.3065805,
+      "p95_ms": 115.437006,
+      "peak_buffer_memory": 86208512,
+      "peak_temp_dir_size": 0,
+      "process_peak_rss_kib_linux": 257928,
+      "total_bytes_spilled": 0
+    },
+    "mem512_threads2": {
+      "median_ms": 110.30510799999999,
+      "p95_ms": 118.074175,
+      "peak_buffer_memory": 87416832,
+      "peak_temp_dir_size": 0,
+      "process_peak_rss_kib_linux": 275956,
+      "total_bytes_spilled": 0
+    },
+    "mem64_threads1": {
+      "median_ms": 164.5102985,
+      "p95_ms": 229.513043,
+      "peak_buffer_memory": 63860736,
+      "peak_temp_dir_size": 6881280,
+      "process_peak_rss_kib_linux": 218952,
+      "total_bytes_spilled": 6881280
+    },
+    "mem64_threads2": {
+      "median_ms": 123.5780645,
+      "p95_ms": 171.135805,
+      "peak_buffer_memory": 64217088,
+      "peak_temp_dir_size": 14811136,
+      "process_peak_rss_kib_linux": 222980,
+      "total_bytes_spilled": 14450688
+    },
+    "preaggregate": {
+      "median_ms": 4.152042,
+      "p95_ms": 15.255631
+    },
+    "scan_only": {
+      "median_ms": 0.9772845,
+      "p95_ms": 1.376743
+    }
+  },
+  "policy": {
+    "aggregation_p95_ms": 50,
+    "high_memory_p95_ms": 750,
+    "low_memory_p95_ms": 1200,
+    "note": "Illustrative acceptance budgets for the pinned local EDAP fixture, not production SLAs.",
+    "peak_temp_bytes": 67108864,
+    "point_p95_ms": 15,
+    "relative_p95_factor": 1.5,
+    "relative_p95_slack_ms": 5,
+    "repeats": 20,
+    "version": 1,
+    "worker_peak_rss_kib": 524288
+  },
+  "policy_sha256": "44866e398254301fa3383c37e0bfc9c867c2a56f1c3e828587b5f31a36d4d88d",
+  "reference_sha256": "1f5641cbce21c8aafbb9ba0a9f7866eb68dfb2df61e1480e65b4c3d842bdef37",
+  "source": {
+    "governed_manifest": "e36f54722dba031ea28bd65dc192356811379ac2320b966fc54ed220e70c96df",
+    "governed_release": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+    "lakehouse_manifest": "cb9c06f912b8b26617af1a33fe9130ce3463fc9b0d2158a67fe141763dc30c9b",
+    "lakehouse_release": "lake-dde0553cd7a7486c8875495a786b91cc"
+  },
+  "source_unchanged": true,
+  "status": "passed",
+  "workload_sha256": {
+    "benchmarks/ch08_spill.py": "080b8c2d3938eed659ed9d4431440a3f959441ac1d889139af22da008595bbff",
+    "scripts/query_optimization.py": "e5b0dc9123c7f3f644078448935c6127bb8b343c616192d64759346f46fa6c79",
+    "scripts/query_profiles.py": "da6008335d2728f0c194fdad5de0229731beab5b1ac7d9eef699d8fcfbce4e8a",
+    "sql/08_index.sql": "72968d62d3b8b28af488f7eed9067ec07161a1b6c6ae3c19a9d3491583f44748",
+    "sql/08_materialize.sql": "a59eb8e6a87e71bce748e032b4db78636f119f6ea85e2ed051bd857e10cba861",
+    "sql/08_materialized.sql": "e4fb0bc98d75cd43571fd5576bc2d4e9c101cd5f748631c5904b7156b5ad5cd5",
+    "sql/08_preaggregate.sql": "8634370b619a8aa842f824b90f916271d9f26e18efcf6a047ff041c63dee6e92",
+    "sql/08_profiles.sql": "958608301b01f085bc95657c309761eda221d19a6081cf6643bf2b2af21cfb62",
+    "sql/08_spill.sql": "afd4f2399c69fb8ca0ad03577300a046369e7d8d1df7a9ce9aae70ff9b4d08f8"
+  }
+}

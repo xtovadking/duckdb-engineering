@@ -1,0 +1,21 @@
+{
+  "exclusive_cutoff_utc": "2026-01-02T00:00:00+00:00",
+  "manifest_sha256": "f0001c99a94ea0c9d1a67be67b5419221437f6fb82e578c927892f9eb819e8fb",
+  "metrics": {
+    "gross_sales": "38247798.63",
+    "inventory_before_cutoff": 67081,
+    "inventory_movement_count": 100322,
+    "inventory_on_hand": 21706,
+    "net_sales": "36336360.55",
+    "order_count": 33334,
+    "sales_before_cutoff": "1577713.85",
+    "sales_line_count": 100000,
+    "store_S01_net": "9075137.80",
+    "store_S02_net": "9140111.99",
+    "store_S03_net": "9159808.62",
+    "store_S04_net": "8961302.14",
+    "total_discount": "1911438.08",
+    "unidentified_sales_lines": 10002,
+    "units_sold": 300294
+  }
+}

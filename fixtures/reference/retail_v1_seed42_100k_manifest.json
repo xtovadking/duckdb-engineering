@@ -1,0 +1,46 @@
+{
+  "contract_version": "1.0",
+  "expected": {
+    "gross_sales": "38247798.63",
+    "inventory_on_hand": 21706,
+    "net_sales": "36336360.55",
+    "order_count": 33334,
+    "units_sold": 300294
+  },
+  "files": {
+    "customers.csv": {
+      "bytes": 4305,
+      "sha256": "c745ed15d5b91bd1e823395e44e026a2ae11210b9bcefa7addd4260da1ba77c5"
+    },
+    "inventory_movements.jsonl": {
+      "bytes": 21271326,
+      "sha256": "729c7844bb3721672c1eea51e3a980b2da3f642ab1be23f29ca8c4a54068e4a2"
+    },
+    "products.csv": {
+      "bytes": 1294,
+      "sha256": "dab3247552dc5a3e4d01a7f34b6ec0078f1bac3d89f000aa2dff014ff8c53adb"
+    },
+    "sales_lines.csv": {
+      "bytes": 9964728,
+      "sha256": "7642132368388e5cec60edb3395cfe29fcb5e5c863b280a97829520ad9ac8dec"
+    },
+    "stores.csv": {
+      "bytes": 243,
+      "sha256": "417c0a0aaa56887349aa8e74f85ec9f2ebe96ef515497ae75d84661fa2bbff9b"
+    },
+    "suppliers.csv": {
+      "bytes": 307,
+      "sha256": "7b8ff075d5b946665d035f4b3004eb086763799e33d29e4e1bf64ca6b4f41350"
+    }
+  },
+  "row_counts": {
+    "customers": 100,
+    "inventory_movements": 100322,
+    "products": 20,
+    "sales_lines": 100000,
+    "stores": 4,
+    "suppliers": 5
+  },
+  "sales_line_count": 100000,
+  "seed": 42
+}

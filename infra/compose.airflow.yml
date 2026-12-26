@@ -1,0 +1,19 @@
+# Local Airflow metadata DB only; no source or lakehouse credentials.
+services:
+  airflow_metadata:
+    image: postgres:17.12
+    environment:
+      POSTGRES_DB: edap_airflow
+      POSTGRES_USER: edap_airflow_admin
+      POSTGRES_PASSWORD: "${EDAP_AIRFLOW_ADMIN_PASSWORD:?Set a disposable metadata admin password}"
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - edap_airflow_metadata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edap_airflow_admin -d edap_airflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  edap_airflow_metadata:

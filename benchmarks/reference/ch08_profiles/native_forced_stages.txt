@@ -1,0 +1,150 @@
+logical_plan
+╭─ Order By ─────────────────────────────────╮
+│ Order By: region, category                 │
+╰──────────────────────┬─────────────────────╯
+╭─ Projection ─────────┴─────────────────────╮
+│ Expressions: region, category,             │
+│              sales_lines, net_sales        │
+╰──────────────────────┬─────────────────────╯
+╭─ Aggregate ──────────┴─────────────────────╮
+│ Groups: region, category                   │
+│ Expressions: count_star(), sum(net_sales)  │
+╰──────────────────────┬─────────────────────╯
+╭─ Filter ─────────────┴─────────────────────╮
+│ Expressions:                               │
+│ sales_date >= CAST('2026-01-15' AS DATE),  │
+│ sales_date < CAST('2026-01-22' AS DATE),   │
+│ category = CAST('Electronics' AS VARCHAR)  │
+╰──────────────────────┬─────────────────────╯
+╭─ Comparison Join ────┴─────────────────────╮
+│ Join Type: INNER                           │
+│ Conditions: product_id = product_id        │
+╰──────────────────────┬─────────────────────╯
+                       ├────────────────────────────────────────────╮
+╭─ Comparison Join ────┴─────────────────────╮  ╭─ Seq Scan ────────┴───────────────────╮
+│ Join Type: INNER                           │  │ Table: governed.analytics.dim_product │
+│ Conditions: store_id = store_id            │  │ Type: Sequential Scan                 │
+╰──────────────────────┬─────────────────────╯  ╰───────────────────────────────────────╯
+                       ├───────────────────────────────────────────╮
+╭─ Seq Scan ───────────┴─────────────────────╮  ╭─ Seq Scan ───────┴──────────────────╮
+│ Table: governed.analytics.fact_sales       │  │ Table: governed.analytics.dim_store │
+│ Type: Sequential Scan                      │  │ Type: Sequential Scan               │
+╰────────────────────────────────────────────╯  ╰─────────────────────────────────────╯
+
+
+logical_opt
+╭─ Projection ─────────────────────────────────────────────────────────────╮
+│ Expressions:                                                             │
+│ __internal_decompress_string(#0), __internal_decompress_string(#1), #2,  │
+│ #3                                                                       │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Order By ──────────────────────────┴────────────────────────────────────╮
+│ Order By: region, category                                               │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Projection ────────────────────────┴────────────────────────────────────╮
+│ Expressions:                                                             │
+│ __internal_compress_string_ubigint(#0),                                  │
+│ __internal_compress_string_uhugeint(#1), #2, #3                          │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Projection ────────────────────────┴────────────────────────────────────╮
+│ Expressions: region, category, sales_lines, net_sales                    │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Projection ────────────────────────┴────────────────────────────────────╮
+│ Expressions:                                                             │
+│ __internal_decompress_string(#0), __internal_decompress_string(#1), #2,  │
+│ #3                                                                       │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Aggregate ─────────────────────────┴────────────────────────────────────╮
+│ Groups: region, category                                                 │
+│ Expressions: count_star(), sum(net_sales)                                │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Projection ────────────────────────┴────────────────────────────────────╮
+│ Expressions:                                                             │
+│ #0, __internal_compress_string_ubigint(#1),                              │
+│ __internal_compress_string_uhugeint(#2)                                  │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Comparison Join ───────────────────┴────────────────────────────────────╮
+│ Join Type: INNER                                                         │
+│ Conditions: product_id = product_id                                      │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+                                      ├───────────────────────────────────────────────────────────╮
+╭─ Comparison Join ───────────────────┴────────────────────────────────────╮  ╭─ Seq Scan ────────┴───────────────────╮
+│ Join Type: INNER                                                         │  │ Filters: category = 'Electronics'     │
+│ Conditions: store_id = store_id                                          │  │ Table: governed.analytics.dim_product │
+│ ~100,001 rows                                                            │  │ Type: Sequential Scan                 │
+╰─────────────────────────────────────┬────────────────────────────────────╯  ╰───────────────────────────────────────╯
+                                      ├──────────────────────────────────────────────────────────╮
+╭─ Seq Scan ──────────────────────────┴────────────────────────────────────╮  ╭─ Seq Scan ───────┴──────────────────╮
+│ Filters:                                                                 │  │ Table: governed.analytics.dim_store │
+│ (sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE) │  │ Type: Sequential Scan               │
+│ Table: governed.analytics.fact_sales                                     │  ╰─────────────────────────────────────╯
+│ Type: Sequential Scan                                                    │
+╰──────────────────────────────────────────────────────────────────────────╯
+
+
+physical_plan
+╭─ Projection ─────────────────────────────────────────────────────────────╮
+│ Projections:                                                             │
+│ __internal_decompress_string(#0), __internal_decompress_string(#1), #2,  │
+│ #3                                                                       │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Order By ──────────────────────────┴────────────────────────────────────╮
+│ Order By: region ASC, category ASC                                       │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Projection ────────────────────────┴────────────────────────────────────╮
+│ Projections:                                                             │
+│ __internal_compress_string_ubigint(#0),                                  │
+│ __internal_compress_string_uhugeint(#1), #2, #3                          │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Projection ────────────────────────┴────────────────────────────────────╮
+│ Projections:                                                             │
+│ __internal_decompress_string(#0), __internal_decompress_string(#1), #2,  │
+│ #3                                                                       │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Hash Group By ─────────────────────┴────────────────────────────────────╮
+│ Groups: #0, #1                                                           │
+│ Aggregates: count_star(), sum(#2)                                        │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Projection ────────────────────────┴────────────────────────────────────╮
+│ Projections: region, category, net_sales                                 │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Projection ────────────────────────┴────────────────────────────────────╮
+│ Projections:                                                             │
+│ #0, __internal_compress_string_ubigint(#1),                              │
+│ __internal_compress_string_uhugeint(#2)                                  │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Hash Join ─────────────────────────┴────────────────────────────────────╮
+│ Join Type: INNER                                                         │
+│ Conditions: product_id = product_id                                      │
+│ ~100,001 rows                                                            │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+                                      ├────────────────────────────────────────────────────────────────────────────────────────────────────╮
+╭─ Hash Join ─────────────────────────┴────────────────────────────────────╮                                           ╭─ Seq Scan ────────┴───────────────────╮
+│ Join Type: INNER                                                         │                                           │ Table: governed.analytics.dim_product │
+│ Conditions: store_id = store_id                                          │                                           │ Type: Sequential Scan                 │
+│ ~100,001 rows                                                            │                                           │ Projections: product_id, category     │
+╰─────────────────────────────────────┬────────────────────────────────────╯                                           │ Filters: category = 'Electronics'     │
+                                      ├──────────────────────────────────────────────────────────╮                     │ ~21 rows                              │
+╭─ Seq Scan ──────────────────────────┴────────────────────────────────────╮  ╭─ Seq Scan ───────┴──────────────────╮  ╰───────────────────────────────────────╯
+│ Table: governed.analytics.fact_sales                                     │  │ Table: governed.analytics.dim_store │
+│ Type: Sequential Scan                                                    │  │ Type: Sequential Scan               │
+│ Projections: store_id, product_id, net_sales                             │  │ Projections: store_id, region       │
+│ Filters:                                                                 │  │ ~4 rows                             │
+│ (sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE) │  ╰─────────────────────────────────────╯
+│ ~100,001 rows                                                            │
+╰──────────────────────────────────────────────────────────────────────────╯

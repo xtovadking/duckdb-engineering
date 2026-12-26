@@ -1,0 +1,1344 @@
+{
+  "diagnostics": {
+    "expiration_dry_run": {
+      "preview": [
+        [
+          "1",
+          "2026-12-24 15:31:48.552132+00:00",
+          "1",
+          "{'schemas_created': ['analytics'], 'tables_created': ['analytics.daily_store_sales'], 'tables_inserted_into': ['2']}",
+          "None",
+          "None",
+          "None"
+        ]
+      ],
+      "retained_versions": [
+        0,
+        1,
+        2
+      ]
+    },
+    "missing_metadata": "IO Error: Cannot open file \"/tmp/edap-lakehouse-final-diag-hrvE/unknown.metadata.json\": No such file or directory",
+    "overflow": "Iceberg long overflow: daily_store_sales.units_sold",
+    "read_only_diagnostics": {
+      "ducklake_snapshot": 1,
+      "history": [
+        [
+          0,
+          0,
+          "2026-12-24T15:31:19.391397+00:00"
+        ],
+        [
+          1,
+          1,
+          "2026-12-24T15:31:19.556513+00:00"
+        ]
+      ],
+      "metrics": {
+        "gross_sales": "38247838.63",
+        "inventory_before_cutoff": 67091,
+        "inventory_movement_count": 100323,
+        "inventory_on_hand": 21713,
+        "net_sales": "36336397.55",
+        "order_count": 33335,
+        "sales_before_cutoff": "1577710.85",
+        "sales_line_count": 100001,
+        "store_S01_net": "9075174.80",
+        "store_S02_net": "9140111.99",
+        "store_S03_net": "9159808.62",
+        "store_S04_net": "8961302.14",
+        "total_discount": "1911441.08",
+        "unidentified_sales_lines": 10003,
+        "units_sold": 300296
+      },
+      "products": {
+        "daily_store_sales": {
+          "rows": 96,
+          "snapshots": [
+            6309434460752852516
+          ]
+        },
+        "fact_inventory_movements": {
+          "rows": 100323,
+          "snapshots": [
+            3714766229819363843
+          ]
+        },
+        "fact_sales": {
+          "rows": 100001,
+          "snapshots": [
+            4574665415520910414
+          ]
+        }
+      },
+      "release": "lake-dde0553cd7a7486c8875495a786b91cc",
+      "sales_files": [
+        [
+          "/tmp/edap-lakehouse-final-yUpp/lakehouse/lake-dde0553cd7a7486c8875495a786b91cc/ducklake_data/analytics/fact_sales/ducklake-01a2a8ad-9b13-72f1-96fd-0b3fc21a2e37.parquet",
+          null
+        ]
+      ]
+    },
+    "release_unchanged": true,
+    "unknown_snapshot": "Invalid Input Error: No snapshot found at version 1000"
+  },
+  "integration": {
+    "current": {
+      "created_at": "2026-12-24T15:31:21.838047+00:00",
+      "datasets": {
+        "business_kpis": {
+          "rows": 1,
+          "schema": [
+            [
+              "sales_line_count",
+              "BIGINT"
+            ],
+            [
+              "gross_sales",
+              "DECIMAL(38,2)"
+            ],
+            [
+              "total_discount",
+              "DECIMAL(38,2)"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(38,2)"
+            ],
+            [
+              "units_sold",
+              "HUGEINT"
+            ],
+            [
+              "order_count",
+              "BIGINT"
+            ],
+            [
+              "unidentified_sales_lines",
+              "BIGINT"
+            ],
+            [
+              "inventory_movement_count",
+              "BIGINT"
+            ],
+            [
+              "inventory_on_hand",
+              "HUGEINT"
+            ]
+          ]
+        },
+        "category_sales": {
+          "rows": 3,
+          "schema": [
+            [
+              "category",
+              "VARCHAR"
+            ],
+            [
+              "sales_line_count",
+              "BIGINT"
+            ],
+            [
+              "order_count",
+              "BIGINT"
+            ],
+            [
+              "units_sold",
+              "HUGEINT"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(38,2)"
+            ]
+          ]
+        },
+        "daily_store_sales": {
+          "rows": 96,
+          "schema": [
+            [
+              "sales_date",
+              "DATE"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "sales_line_count",
+              "BIGINT"
+            ],
+            [
+              "order_count",
+              "BIGINT"
+            ],
+            [
+              "units_sold",
+              "HUGEINT"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(38,2)"
+            ]
+          ]
+        },
+        "dim_customer": {
+          "rows": 100,
+          "schema": [
+            [
+              "customer_id",
+              "VARCHAR"
+            ],
+            [
+              "customer_segment",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "dim_date": {
+          "rows": 25,
+          "schema": [
+            [
+              "date_key",
+              "DATE"
+            ],
+            [
+              "calendar_year",
+              "BIGINT"
+            ],
+            [
+              "calendar_month",
+              "BIGINT"
+            ],
+            [
+              "day_of_month",
+              "BIGINT"
+            ]
+          ]
+        },
+        "dim_product": {
+          "rows": 21,
+          "schema": [
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "product_name",
+              "VARCHAR"
+            ],
+            [
+              "category",
+              "VARCHAR"
+            ],
+            [
+              "supplier_id",
+              "VARCHAR"
+            ],
+            [
+              "supplier_name",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "dim_store": {
+          "rows": 4,
+          "schema": [
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "store_name",
+              "VARCHAR"
+            ],
+            [
+              "region",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "fact_inventory_movements": {
+          "rows": 100323,
+          "schema": [
+            [
+              "movement_id",
+              "VARCHAR"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "movement_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "movement_date",
+              "DATE"
+            ],
+            [
+              "movement_type",
+              "VARCHAR"
+            ],
+            [
+              "quantity_delta",
+              "INTEGER"
+            ],
+            [
+              "updated_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "source_version",
+              "BIGINT"
+            ]
+          ]
+        },
+        "fact_sales": {
+          "rows": 100001,
+          "schema": [
+            [
+              "order_id",
+              "VARCHAR"
+            ],
+            [
+              "line_number",
+              "INTEGER"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "customer_id",
+              "VARCHAR"
+            ],
+            [
+              "sold_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "sales_date",
+              "DATE"
+            ],
+            [
+              "quantity",
+              "INTEGER"
+            ],
+            [
+              "unit_price",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "discount_amount",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "currency",
+              "VARCHAR"
+            ],
+            [
+              "gross_sales",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(19,2)"
+            ],
+            [
+              "updated_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "source_version",
+              "BIGINT"
+            ]
+          ]
+        },
+        "inventory_balance_by_store_product": {
+          "rows": 80,
+          "schema": [
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "inventory_on_hand",
+              "HUGEINT"
+            ]
+          ]
+        },
+        "store_product_summary": {
+          "rows": 80,
+          "schema": [
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "units_sold",
+              "HUGEINT"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(38,2)"
+            ],
+            [
+              "inventory_on_hand",
+              "HUGEINT"
+            ]
+          ]
+        }
+      },
+      "ducklake_snapshot": 1,
+      "files": {
+        "ducklake_data/analytics/business_kpis/ducklake-01a2a8ad-9b7a-77b6-9d7a-ed793a453e11.parquet": {
+          "bytes": 1580,
+          "sha256": "53264cbfcecb675dd9b75114d6f93012f4881e02500d0e891493fe3fae4b44c7"
+        },
+        "ducklake_data/analytics/category_sales/ducklake-01a2a8ad-9b7d-704e-aaf7-1e90bdee728c.parquet": {
+          "bytes": 921,
+          "sha256": "d6545a97e6ba5ff176f6a73261d1cc927dd175864935804f29288a5392b338fe"
+        },
+        "ducklake_data/analytics/daily_store_sales/ducklake-01a2a8ad-9b7c-7ea8-962f-5c10214c85ed.parquet": {
+          "bytes": 2978,
+          "sha256": "f238f60cefc376227466b808bd22b2e1ff7065e0a5446c61ea6f46d529d4b7f5"
+        },
+        "ducklake_data/analytics/dim_customer/ducklake-01a2a8ad-9b0e-72e6-9a42-3129678ebdf9.parquet": {
+          "bytes": 913,
+          "sha256": "8bd6e4fd67ce1fee4a2a523bab7a0c8a75215fa1c09d4bc0380c11c62b8c22cb"
+        },
+        "ducklake_data/analytics/dim_date/ducklake-01a2a8ad-9b0f-7330-9721-5b1b1e990233.parquet": {
+          "bytes": 1067,
+          "sha256": "c33824cc5114c2058db550fd567de7ea94f183d85a65673a8a5578236b856dcb"
+        },
+        "ducklake_data/analytics/dim_product/ducklake-01a2a8ad-9b06-7064-adb4-b6dc134ddce0.parquet": {
+          "bytes": 1323,
+          "sha256": "e2d0f5b2f39269c5adf3de578521aaba7a46db70c55ba13a78a1cea7fc251f71"
+        },
+        "ducklake_data/analytics/dim_store/ducklake-01a2a8ad-9b09-7c6e-b2b2-e32e2a0fd1ce.parquet": {
+          "bytes": 587,
+          "sha256": "df66706c62a99d4c6cca916bf182ff479da5133e54cfb0183f6b060cc7d23f76"
+        },
+        "ducklake_data/analytics/fact_inventory_movements/ducklake-01a2a8ad-9b51-7b89-94c3-2e5b7e2976ef.parquet": {
+          "bytes": 1225111,
+          "sha256": "6b02b4d0a8dd9fa29b7562edbf0089a9b0f064f4afc3b234e0884c024968578b"
+        },
+        "ducklake_data/analytics/fact_sales/ducklake-01a2a8ad-9b13-72f1-96fd-0b3fc21a2e37.parquet": {
+          "bytes": 2624799,
+          "sha256": "64043b78be1588ddb1fc15dbc81ec44393246f0bebc4736fc7b126f5f642899a"
+        },
+        "ducklake_data/analytics/inventory_balance_by_store_product/ducklake-01a2a8ad-9b7f-7915-a7e2-c1cc3cd432e2.parquet": {
+          "bytes": 1111,
+          "sha256": "d60fc643986120338cf37af7e36156320a44af558277ac7087248d5782a78375"
+        },
+        "ducklake_data/analytics/store_product_summary/ducklake-01a2a8ad-9b81-7f37-9c41-f4b8dccca099.parquet": {
+          "bytes": 2338,
+          "sha256": "35e20bfc3d44a87bd0e1fd0779a844a53e8434e3165b8ee352e16b28c90c5004"
+        },
+        "iceberg_catalog.db": {
+          "bytes": 20480,
+          "sha256": "c4e001c6bd88905e7ad0e14376bbd666e5b7e937bfb901e849141f36957219a9"
+        },
+        "iceberg_warehouse/analytics/daily_store_sales/data/00000-0-dff43dc4-d25d-4768-a139-5d4bd89e8038.parquet": {
+          "bytes": 3941,
+          "sha256": "3fa51215f4960c1a61fb3ddb5d3aafe606fb1387846499711bd9838bae838cef"
+        },
+        "iceberg_warehouse/analytics/daily_store_sales/metadata/00000-abde15f1-d86b-405a-846c-0518f3f853bb.metadata.json": {
+          "bytes": 1050,
+          "sha256": "4e772653c3734ecf21f70bc3b1682ec67a189ffe9f164e17a19850f5d76fd8ca"
+        },
+        "iceberg_warehouse/analytics/daily_store_sales/metadata/00001-a5fe56da-e454-4f15-997c-7d6fc982a1ff.metadata.json": {
+          "bytes": 2042,
+          "sha256": "ad28750c956b92949616a149db52dc1dc5ab889f04d973139721ce12c4487988"
+        },
+        "iceberg_warehouse/analytics/daily_store_sales/metadata/dff43dc4-d25d-4768-a139-5d4bd89e8038-m0.avro": {
+          "bytes": 4692,
+          "sha256": "f4c00f621ce348354f3a42568640a454690da78fd62396e2bdabf4f0d0ec945e"
+        },
+        "iceberg_warehouse/analytics/daily_store_sales/metadata/snap-6309434460752852516-0-dff43dc4-d25d-4768-a139-5d4bd89e8038.avro": {
+          "bytes": 1849,
+          "sha256": "1703815bd2b1ec7e04cc5ea9ec9caabd4cad1f5f5cf5ca466a9aedc336fb13c4"
+        },
+        "iceberg_warehouse/analytics/fact_inventory_movements/data/00000-0-c268b3d4-3efa-411f-942b-0959b891987e.parquet": {
+          "bytes": 1051248,
+          "sha256": "1c65d85a0f2b2c0367fac30edd219be5b35a12a4ef225efc8afc95301b834762"
+        },
+        "iceberg_warehouse/analytics/fact_inventory_movements/metadata/00000-4b47303e-7156-41c7-ad5c-a82cea55486c.metadata.json": {
+          "bytes": 1256,
+          "sha256": "1350479079a7e808fdbd83fbe944dca339eaa8788ac98e30aa5bf79a25987e5e"
+        },
+        "iceberg_warehouse/analytics/fact_inventory_movements/metadata/00001-38e17c35-f961-45ac-9a44-a84a3d2ba344.metadata.json": {
+          "bytes": 2276,
+          "sha256": "0adf7bae94889dcfc5e2b1e29328eaea2eec3b59c0f8a7ec5b1bca3926907fa0"
+        },
+        "iceberg_warehouse/analytics/fact_inventory_movements/metadata/c268b3d4-3efa-411f-942b-0959b891987e-m0.avro": {
+          "bytes": 4967,
+          "sha256": "c994136972302dd3c7e23c11b1f81ba58f015b17bd3931c6db88c7f49a683f29"
+        },
+        "iceberg_warehouse/analytics/fact_inventory_movements/metadata/snap-3714766229819363843-0-c268b3d4-3efa-411f-942b-0959b891987e.avro": {
+          "bytes": 1851,
+          "sha256": "79354253ab61644b92bf62ccaa4d9b2b53e2fa03fa8c5fe76c9b9bb8521192cd"
+        },
+        "iceberg_warehouse/analytics/fact_sales/data/00000-0-81dd277d-13e6-4567-8e04-e65270de0be7.parquet": {
+          "bytes": 2189725,
+          "sha256": "a39484d0c546c8f074e5b550afee254ddb9f215af12779864ce6d19582537ce8"
+        },
+        "iceberg_warehouse/analytics/fact_sales/metadata/00000-84c88fff-fe3f-44e7-89d9-d7bf5a9b548e.metadata.json": {
+          "bytes": 1636,
+          "sha256": "7bd3de6884544e3ea31e39b6e7a5df0c05a2b5191728853871e12b0aef0d8277"
+        },
+        "iceberg_warehouse/analytics/fact_sales/metadata/00001-1d47e5f5-0f55-4d31-93bc-4b940b0f082d.metadata.json": {
+          "bytes": 2628,
+          "sha256": "f6cd5cb4a9894152852c639db35f40ecdfac10382a50676b4350a462d547bc80"
+        },
+        "iceberg_warehouse/analytics/fact_sales/metadata/81dd277d-13e6-4567-8e04-e65270de0be7-m0.avro": {
+          "bytes": 5436,
+          "sha256": "afac4e11ee02e04d97bf6ccab4268f534b7f11cdca5f75f42b37d855d528f4ed"
+        },
+        "iceberg_warehouse/analytics/fact_sales/metadata/snap-4574665415520910414-0-81dd277d-13e6-4567-8e04-e65270de0be7.avro": {
+          "bytes": 1839,
+          "sha256": "79357257de1173a2cc84b01f16c288de58933545a8346c4657ba6b411e0945b7"
+        },
+        "metadata.ducklake": {
+          "bytes": 4206592,
+          "sha256": "f7af87b8cb72d0278182312cffe7315fccde9d1d3b5ad507facfd7f2e260921e"
+        }
+      },
+      "identity": "714f017285ec8af2a79fe4c66bb6a39cc7db1d26c59de5a1d04971894bb9bb8f",
+      "kind": "edap_lakehouse_v1",
+      "metrics": {
+        "gross_sales": "38247838.63",
+        "inventory_before_cutoff": 67091,
+        "inventory_movement_count": 100323,
+        "inventory_on_hand": 21713,
+        "net_sales": "36336397.55",
+        "order_count": 33335,
+        "sales_before_cutoff": "1577710.85",
+        "sales_line_count": 100001,
+        "store_S01_net": "9075174.80",
+        "store_S02_net": "9140111.99",
+        "store_S03_net": "9159808.62",
+        "store_S04_net": "8961302.14",
+        "total_discount": "1911441.08",
+        "unidentified_sales_lines": 10003,
+        "units_sold": 300296
+      },
+      "products": {
+        "daily_store_sales": {
+          "metadata": "iceberg_warehouse/analytics/daily_store_sales/metadata/00001-a5fe56da-e454-4f15-997c-7d6fc982a1ff.metadata.json",
+          "rows": 96,
+          "schema": [
+            [
+              "sales_date",
+              "DATE"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "sales_line_count",
+              "BIGINT"
+            ],
+            [
+              "order_count",
+              "BIGINT"
+            ],
+            [
+              "units_sold",
+              "BIGINT"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(38,2)"
+            ]
+          ],
+          "snapshot_id": 6309434460752852516
+        },
+        "fact_inventory_movements": {
+          "metadata": "iceberg_warehouse/analytics/fact_inventory_movements/metadata/00001-38e17c35-f961-45ac-9a44-a84a3d2ba344.metadata.json",
+          "rows": 100323,
+          "schema": [
+            [
+              "movement_id",
+              "VARCHAR"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "movement_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "movement_date",
+              "DATE"
+            ],
+            [
+              "movement_type",
+              "VARCHAR"
+            ],
+            [
+              "quantity_delta",
+              "INTEGER"
+            ],
+            [
+              "updated_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "source_version",
+              "BIGINT"
+            ]
+          ],
+          "snapshot_id": 3714766229819363843
+        },
+        "fact_sales": {
+          "metadata": "iceberg_warehouse/analytics/fact_sales/metadata/00001-1d47e5f5-0f55-4d31-93bc-4b940b0f082d.metadata.json",
+          "rows": 100001,
+          "schema": [
+            [
+              "order_id",
+              "VARCHAR"
+            ],
+            [
+              "line_number",
+              "INTEGER"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "customer_id",
+              "VARCHAR"
+            ],
+            [
+              "sold_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "sales_date",
+              "DATE"
+            ],
+            [
+              "quantity",
+              "INTEGER"
+            ],
+            [
+              "unit_price",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "discount_amount",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "currency",
+              "VARCHAR"
+            ],
+            [
+              "gross_sales",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(19,2)"
+            ],
+            [
+              "updated_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "source_version",
+              "BIGINT"
+            ]
+          ],
+          "snapshot_id": 4574665415520910414
+        }
+      },
+      "release_id": "lake-dde0553cd7a7486c8875495a786b91cc",
+      "root": "/tmp/edap-lakehouse-final-yUpp/lakehouse/lake-dde0553cd7a7486c8875495a786b91cc",
+      "source": {
+        "manifest_sha256": "e36f54722dba031ea28bd65dc192356811379ac2320b966fc54ed220e70c96df",
+        "release_id": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+        "watermark": "2026-01-27T00:00:00+00:00"
+      },
+      "versions": {
+        "duckdb": "2.0.1",
+        "ducklake_format": "1.1",
+        "iceberg_format": 2,
+        "pyarrow": "25.0.1",
+        "pyiceberg": "0.12.0"
+      }
+    },
+    "current_pointer": {
+      "manifest_sha256": "cb9c06f912b8b26617af1a33fe9130ce3463fc9b0d2158a67fe141763dc30c9b",
+      "release_id": "lake-dde0553cd7a7486c8875495a786b91cc"
+    },
+    "initial": {
+      "created_at": "2026-12-24T15:31:04.777656+00:00",
+      "datasets": {
+        "business_kpis": {
+          "rows": 1,
+          "schema": [
+            [
+              "sales_line_count",
+              "BIGINT"
+            ],
+            [
+              "gross_sales",
+              "DECIMAL(38,2)"
+            ],
+            [
+              "total_discount",
+              "DECIMAL(38,2)"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(38,2)"
+            ],
+            [
+              "units_sold",
+              "HUGEINT"
+            ],
+            [
+              "order_count",
+              "BIGINT"
+            ],
+            [
+              "unidentified_sales_lines",
+              "BIGINT"
+            ],
+            [
+              "inventory_movement_count",
+              "BIGINT"
+            ],
+            [
+              "inventory_on_hand",
+              "HUGEINT"
+            ]
+          ]
+        },
+        "category_sales": {
+          "rows": 3,
+          "schema": [
+            [
+              "category",
+              "VARCHAR"
+            ],
+            [
+              "sales_line_count",
+              "BIGINT"
+            ],
+            [
+              "order_count",
+              "BIGINT"
+            ],
+            [
+              "units_sold",
+              "HUGEINT"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(38,2)"
+            ]
+          ]
+        },
+        "daily_store_sales": {
+          "rows": 96,
+          "schema": [
+            [
+              "sales_date",
+              "DATE"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "sales_line_count",
+              "BIGINT"
+            ],
+            [
+              "order_count",
+              "BIGINT"
+            ],
+            [
+              "units_sold",
+              "HUGEINT"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(38,2)"
+            ]
+          ]
+        },
+        "dim_customer": {
+          "rows": 100,
+          "schema": [
+            [
+              "customer_id",
+              "VARCHAR"
+            ],
+            [
+              "customer_segment",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "dim_date": {
+          "rows": 25,
+          "schema": [
+            [
+              "date_key",
+              "DATE"
+            ],
+            [
+              "calendar_year",
+              "BIGINT"
+            ],
+            [
+              "calendar_month",
+              "BIGINT"
+            ],
+            [
+              "day_of_month",
+              "BIGINT"
+            ]
+          ]
+        },
+        "dim_product": {
+          "rows": 21,
+          "schema": [
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "product_name",
+              "VARCHAR"
+            ],
+            [
+              "category",
+              "VARCHAR"
+            ],
+            [
+              "supplier_id",
+              "VARCHAR"
+            ],
+            [
+              "supplier_name",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "dim_store": {
+          "rows": 4,
+          "schema": [
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "store_name",
+              "VARCHAR"
+            ],
+            [
+              "region",
+              "VARCHAR"
+            ]
+          ]
+        },
+        "fact_inventory_movements": {
+          "rows": 100323,
+          "schema": [
+            [
+              "movement_id",
+              "VARCHAR"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "movement_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "movement_date",
+              "DATE"
+            ],
+            [
+              "movement_type",
+              "VARCHAR"
+            ],
+            [
+              "quantity_delta",
+              "INTEGER"
+            ],
+            [
+              "updated_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "source_version",
+              "BIGINT"
+            ]
+          ]
+        },
+        "fact_sales": {
+          "rows": 100001,
+          "schema": [
+            [
+              "order_id",
+              "VARCHAR"
+            ],
+            [
+              "line_number",
+              "INTEGER"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "customer_id",
+              "VARCHAR"
+            ],
+            [
+              "sold_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "sales_date",
+              "DATE"
+            ],
+            [
+              "quantity",
+              "INTEGER"
+            ],
+            [
+              "unit_price",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "discount_amount",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "currency",
+              "VARCHAR"
+            ],
+            [
+              "gross_sales",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(19,2)"
+            ],
+            [
+              "updated_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "source_version",
+              "BIGINT"
+            ]
+          ]
+        },
+        "inventory_balance_by_store_product": {
+          "rows": 80,
+          "schema": [
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "inventory_on_hand",
+              "HUGEINT"
+            ]
+          ]
+        },
+        "store_product_summary": {
+          "rows": 80,
+          "schema": [
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "units_sold",
+              "HUGEINT"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(38,2)"
+            ],
+            [
+              "inventory_on_hand",
+              "HUGEINT"
+            ]
+          ]
+        }
+      },
+      "ducklake_snapshot": 1,
+      "files": {
+        "ducklake_data/analytics/business_kpis/ducklake-01a2a8ad-565e-7361-9aff-24864311ee13.parquet": {
+          "bytes": 1580,
+          "sha256": "cab3fcd521d9df33d25bcd3673f373b3fdc96d0f8115d2bfd531feba3c84d723"
+        },
+        "ducklake_data/analytics/category_sales/ducklake-01a2a8ad-5663-79cb-a5cf-7d77964afad7.parquet": {
+          "bytes": 922,
+          "sha256": "b9d473471464f5bd7337d4e48d45706d4ff801759f71a9f9369437420012444f"
+        },
+        "ducklake_data/analytics/daily_store_sales/ducklake-01a2a8ad-5661-7fa5-a5ac-26fb14b3686d.parquet": {
+          "bytes": 2979,
+          "sha256": "aba49caf8575ddb470955449db9f812bc1ff8eadd41ca2f569610595b82b27e8"
+        },
+        "ducklake_data/analytics/dim_customer/ducklake-01a2a8ad-552a-710f-b0ac-2cc05bd8b366.parquet": {
+          "bytes": 913,
+          "sha256": "8bd6e4fd67ce1fee4a2a523bab7a0c8a75215fa1c09d4bc0380c11c62b8c22cb"
+        },
+        "ducklake_data/analytics/dim_date/ducklake-01a2a8ad-552c-7c24-96bd-96de0e2b1469.parquet": {
+          "bytes": 1067,
+          "sha256": "c33824cc5114c2058db550fd567de7ea94f183d85a65673a8a5578236b856dcb"
+        },
+        "ducklake_data/analytics/dim_product/ducklake-01a2a8ad-5524-776f-84d3-05e8a14247a8.parquet": {
+          "bytes": 1323,
+          "sha256": "e2d0f5b2f39269c5adf3de578521aaba7a46db70c55ba13a78a1cea7fc251f71"
+        },
+        "ducklake_data/analytics/dim_store/ducklake-01a2a8ad-5527-7e7d-9762-20c593149abe.parquet": {
+          "bytes": 587,
+          "sha256": "df66706c62a99d4c6cca916bf182ff479da5133e54cfb0183f6b060cc7d23f76"
+        },
+        "ducklake_data/analytics/fact_inventory_movements/ducklake-01a2a8ad-55e0-7faf-aa7b-e5b36829ec11.parquet": {
+          "bytes": 1225116,
+          "sha256": "c1fcec35827672537486e5b5050eddba37d87bc8cba5c39890413e03ba906ce9"
+        },
+        "ducklake_data/analytics/fact_sales/ducklake-01a2a8ad-5538-7dfb-b16e-2fe93cdc3962.parquet": {
+          "bytes": 2624817,
+          "sha256": "d3f3f08fc5baa9792738e408e1c7c9fd5d58ac9290544abafb55e81d83d1c567"
+        },
+        "ducklake_data/analytics/inventory_balance_by_store_product/ducklake-01a2a8ad-5665-7425-ba3a-1eda6f13c54d.parquet": {
+          "bytes": 1104,
+          "sha256": "a750053eecaf99d300f89909cdb29f1dcf3a6fa8d5d5aee6c87a0c38b1892e8a"
+        },
+        "ducklake_data/analytics/store_product_summary/ducklake-01a2a8ad-5666-7ded-b9fc-b31eec9882b2.parquet": {
+          "bytes": 2311,
+          "sha256": "3525e243f811a270a3eea59e5e32fca7c446ffd2aee28cf3fc30387a23295217"
+        },
+        "iceberg_catalog.db": {
+          "bytes": 20480,
+          "sha256": "377fddb0110b80a2be867af8324a139c73b51d68581821cb877c21fc287329c8"
+        },
+        "iceberg_warehouse/analytics/daily_store_sales/data/00000-0-bed1e4b6-5952-4e5b-bb7f-9b1862706f02.parquet": {
+          "bytes": 3949,
+          "sha256": "0db84a7adcd5824ecd0490859a8e0047bd20541e7f7acb916228a3fb6de1f0fe"
+        },
+        "iceberg_warehouse/analytics/daily_store_sales/metadata/00000-15460eef-0054-4690-b637-b1479574464d.metadata.json": {
+          "bytes": 1050,
+          "sha256": "0b5f785af106f16a051b34a267d12b0473174e5f9c76e61e3137fe6085476aeb"
+        },
+        "iceberg_warehouse/analytics/daily_store_sales/metadata/00001-acdd8767-b203-4db4-8ba3-e0715ef7e47b.metadata.json": {
+          "bytes": 2037,
+          "sha256": "687ce3ede10ec57b73ebf04f4dc5ad019458027b49d460ba16cab78902523d5f"
+        },
+        "iceberg_warehouse/analytics/daily_store_sales/metadata/bed1e4b6-5952-4e5b-bb7f-9b1862706f02-m0.avro": {
+          "bytes": 4693,
+          "sha256": "bb7a7442a4012402931cb6aa42b02797b8e0cb6dc34e9a9202715e8c315abea5"
+        },
+        "iceberg_warehouse/analytics/daily_store_sales/metadata/snap-656481322896122187-0-bed1e4b6-5952-4e5b-bb7f-9b1862706f02.avro": {
+          "bytes": 1848,
+          "sha256": "6cfe1a450dbbcc1bebf4aba7f1e969d7ab9477930451f5a26a45f0421a2cdd53"
+        },
+        "iceberg_warehouse/analytics/fact_inventory_movements/data/00000-0-d353f3a9-ef40-4efd-940f-2170070aca3e.parquet": {
+          "bytes": 1051243,
+          "sha256": "8d3f1875b4a1e590846e26d7ffb940d7fae7d872886ea0d73a75cdd3320ff28b"
+        },
+        "iceberg_warehouse/analytics/fact_inventory_movements/metadata/00000-56d58d8c-ac75-46dd-8b71-677257d61e40.metadata.json": {
+          "bytes": 1256,
+          "sha256": "539d3160c13f9022f5f65286e61558ff7e76199ff365a599b94e3c288bda5b11"
+        },
+        "iceberg_warehouse/analytics/fact_inventory_movements/metadata/00001-e06216d8-3b70-4d05-a77b-18baf2ee9b71.metadata.json": {
+          "bytes": 2276,
+          "sha256": "b2c941d413400b956e19c2426292e1489b6521dfc4714315c4440330e8c726e5"
+        },
+        "iceberg_warehouse/analytics/fact_inventory_movements/metadata/d353f3a9-ef40-4efd-940f-2170070aca3e-m0.avro": {
+          "bytes": 4975,
+          "sha256": "ebcb2309133e5d53d572bfe096f8d8c073e0d9fa8f24abeb77d8f833f7c6f2ef"
+        },
+        "iceberg_warehouse/analytics/fact_inventory_movements/metadata/snap-2551590938442310450-0-d353f3a9-ef40-4efd-940f-2170070aca3e.avro": {
+          "bytes": 1854,
+          "sha256": "e8b70ae78c4a4b940720bb2c5ef5e8df71e287e7f435ed34fa0cf663b058aeab"
+        },
+        "iceberg_warehouse/analytics/fact_sales/data/00000-0-e8403d93-244d-4d85-94ba-cb77479cb537.parquet": {
+          "bytes": 2189105,
+          "sha256": "b6c44794dd5c3c2efc09d3159abc0931ca567cdcaa2b6eb59ba4680c3ac9c5cd"
+        },
+        "iceberg_warehouse/analytics/fact_sales/metadata/00000-68bfe210-66b1-4fae-8643-e581b1984da1.metadata.json": {
+          "bytes": 1636,
+          "sha256": "206699ec05a2ae259b3c2f75526741164735914f0512db4dae512a0abf8e169f"
+        },
+        "iceberg_warehouse/analytics/fact_sales/metadata/00001-8cb23671-1277-4840-a552-91ea506df2dc.metadata.json": {
+          "bytes": 2628,
+          "sha256": "b4333bf73747c286d56e017ff3a6de572bdca271431e1ff862bdf447ad20deb7"
+        },
+        "iceberg_warehouse/analytics/fact_sales/metadata/e8403d93-244d-4d85-94ba-cb77479cb537-m0.avro": {
+          "bytes": 5434,
+          "sha256": "a3cbaa47f192f2a2d3c3b833e3e1aadaf0e28c7f4f65d00508f7a3ab9d114bd3"
+        },
+        "iceberg_warehouse/analytics/fact_sales/metadata/snap-6471007253758515441-0-e8403d93-244d-4d85-94ba-cb77479cb537.avro": {
+          "bytes": 1843,
+          "sha256": "32d12ab77d72ad73ac90dfa2b83862fad0a43566162357708561a901ddc2eabb"
+        },
+        "metadata.ducklake": {
+          "bytes": 4206592,
+          "sha256": "bca7aba9cd688bef8758b154f45697732e3db7ce904f67643718b21cf0fc955d"
+        }
+      },
+      "identity": "0404ec1353851ad3463be7ff42fcd4bebfa55e7641b78e01364a530c5c5a55a6",
+      "kind": "edap_lakehouse_v1",
+      "metrics": {
+        "gross_sales": "38247838.63",
+        "inventory_before_cutoff": 67091,
+        "inventory_movement_count": 100323,
+        "inventory_on_hand": 21714,
+        "net_sales": "36336399.55",
+        "order_count": 33335,
+        "sales_before_cutoff": "1577712.85",
+        "sales_line_count": 100001,
+        "store_S01_net": "9075176.80",
+        "store_S02_net": "9140111.99",
+        "store_S03_net": "9159808.62",
+        "store_S04_net": "8961302.14",
+        "total_discount": "1911439.08",
+        "unidentified_sales_lines": 10003,
+        "units_sold": 300296
+      },
+      "products": {
+        "daily_store_sales": {
+          "metadata": "iceberg_warehouse/analytics/daily_store_sales/metadata/00001-acdd8767-b203-4db4-8ba3-e0715ef7e47b.metadata.json",
+          "rows": 96,
+          "schema": [
+            [
+              "sales_date",
+              "DATE"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "sales_line_count",
+              "BIGINT"
+            ],
+            [
+              "order_count",
+              "BIGINT"
+            ],
+            [
+              "units_sold",
+              "BIGINT"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(38,2)"
+            ]
+          ],
+          "snapshot_id": 656481322896122187
+        },
+        "fact_inventory_movements": {
+          "metadata": "iceberg_warehouse/analytics/fact_inventory_movements/metadata/00001-e06216d8-3b70-4d05-a77b-18baf2ee9b71.metadata.json",
+          "rows": 100323,
+          "schema": [
+            [
+              "movement_id",
+              "VARCHAR"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "movement_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "movement_date",
+              "DATE"
+            ],
+            [
+              "movement_type",
+              "VARCHAR"
+            ],
+            [
+              "quantity_delta",
+              "INTEGER"
+            ],
+            [
+              "updated_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "source_version",
+              "BIGINT"
+            ]
+          ],
+          "snapshot_id": 2551590938442310450
+        },
+        "fact_sales": {
+          "metadata": "iceberg_warehouse/analytics/fact_sales/metadata/00001-8cb23671-1277-4840-a552-91ea506df2dc.metadata.json",
+          "rows": 100001,
+          "schema": [
+            [
+              "order_id",
+              "VARCHAR"
+            ],
+            [
+              "line_number",
+              "INTEGER"
+            ],
+            [
+              "product_id",
+              "VARCHAR"
+            ],
+            [
+              "store_id",
+              "VARCHAR"
+            ],
+            [
+              "customer_id",
+              "VARCHAR"
+            ],
+            [
+              "sold_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "sales_date",
+              "DATE"
+            ],
+            [
+              "quantity",
+              "INTEGER"
+            ],
+            [
+              "unit_price",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "discount_amount",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "currency",
+              "VARCHAR"
+            ],
+            [
+              "gross_sales",
+              "DECIMAL(18,2)"
+            ],
+            [
+              "net_sales",
+              "DECIMAL(19,2)"
+            ],
+            [
+              "updated_at",
+              "TIMESTAMP WITH TIME ZONE"
+            ],
+            [
+              "source_version",
+              "BIGINT"
+            ]
+          ],
+          "snapshot_id": 6471007253758515441
+        }
+      },
+      "release_id": "lake-e7fcd558ff9c4c34ab65d94916d3bda7",
+      "root": "/tmp/edap-lakehouse-final-yUpp/lakehouse/lake-e7fcd558ff9c4c34ab65d94916d3bda7",
+      "source": {
+        "manifest_sha256": "1c7a32a73552621234ffc35622f664b9c780c017747cf1c5e254f850273fb5df",
+        "release_id": "gov-2519197bcaa9e4df22486cdfd990efca959cb076eccbef4baadacdb834bbda04",
+        "watermark": "2026-01-26T00:00:00+00:00"
+      },
+      "versions": {
+        "duckdb": "2.0.1",
+        "ducklake_format": "1.1",
+        "iceberg_format": 2,
+        "pyarrow": "25.0.1",
+        "pyiceberg": "0.12.0"
+      }
+    },
+    "initial_pointer": {
+      "manifest_sha256": "3e406eccf966c66717d0b7740676f1afd1dfcd91af3abfde235be4a19bc22e1b",
+      "release_id": "lake-e7fcd558ff9c4c34ab65d94916d3bda7"
+    },
+    "old_reader_stable": true,
+    "orphan_attempts_invisible": true,
+    "rejections": {
+      "after_pointer": "Injected failure after pointer",
+      "before_pointer": "Injected failure before pointer",
+      "contention": "Another EDAP pipeline writer owns this workdir",
+      "missing_data": "Lakehouse file inventory/hash mismatch",
+      "partial_product": "Injected failure after first Iceberg commit",
+      "stale_source": "Stale or competing governed source",
+      "tampered_metadata": "Lakehouse file inventory/hash mismatch"
+    },
+    "replay_idempotent": true,
+    "source_unchanged": true
+  },
+  "live_services": "Pending infrastructure (no PostgreSQL, SeaweedFS or REST writes exercised).",
+  "regression": {
+    "concurrency": "{\n  \"profile\": \"local_same_process_sessions\",\n  \"duckdb\": \"2.0.1\",\n  \"initial\": [\n    [\n      \"1\",\n      \"10.00\",\n      \"1\"\n    ],\n    [\n      \"2\",\n      \"20.00\",\n      \"1\"\n    ]\n  ],\n  \"nonconflicting_appends\": [\n    [\n      \"1\",\n      \"10.00\",\n      \"1\"\n    ],\n    [\n      \"2\",\n      \"20.00\",\n      \"1\"\n    ],\n    [\n      \"3\",\n      \"30.00\",\n      \"1\"\n    ],\n    [\n      \"4\",\n      \"40.00\",\n      \"1\"\n    ]\n  ],\n  \"conflict\": \"TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\\nTransaction conflict - attempting to insert into table with index \\\"2\\\" - but another transaction has deleted from it\",\n  \"replayed\": [\n    [\n      \"1\",\n      \"12.00\",\n      \"3\"\n    ],\n    [\n      \"2\",\n      \"20.00\",\n      \"1\"\n    ],\n    [\n      \"3\",\n      \"30.00\",\n      \"1\"\n    ],\n    [\n      \"4\",\n      \"40.00\",\n      \"1\"\n    ]\n  ],\n  \"snapshot_read_isolation\": true,\n  \"namespace\": \"concurrency_8888c6484f394d39ba38c22c9eb29512\"\n}\nPASS independent append, snapshot isolation, overlapping update rejection and fresh replay\n",
+    "ducklake": "ENGINE 2.0.1 DUCKLAKE EXTENSION 08089b16dc\nCHANGES {'fact_sales': {'inserts': 0, 'updates': 1}, 'fact_inventory_movements': {'inserts': 0, 'updates': 1}}\nFILE SCANS WITHOUT DELETE APPLICATION {'fact_sales': 100002, 'fact_inventory_movements': 100324} LOGICAL {'fact_sales': 100001, 'fact_inventory_movements': 100323}\nSNAPSHOTS [(0, 0, '2026-12-24T15:30:07.685334+00:00'), (1, 1, '2026-12-24T15:30:08.430121+00:00'), (2, 1, '2026-12-24T15:30:08.929372+00:00'), (3, 2, '2026-12-24T15:30:10.414116+00:00')]\nHISTORICAL NET SALES 36336399.55 36336397.55 INVENTORY 21714 21713\nPASS two governed facts, multi-table snapshots, time travel, rollback, metadata-only schema evolution, read-only reopen and source integrity\nPASS exact two-release fixture acceptance\n",
+    "iceberg": "METADATA file:///tmp/edap-ch07-regression-SEQR/iceberg/warehouse/analytics/fact_sales/metadata/00001-ceac5844-e432-4e7c-a93e-91e6ab0e15b8.metadata.json file:///tmp/edap-ch07-regression-SEQR/iceberg/warehouse/analytics/fact_sales/metadata/00002-52b7438b-a408-4d76-aed8-6da9c0d6e7df.metadata.json\nHISTORY [{'snapshot_id': 4380553883365156045, 'operation': 'Operation.APPEND'}, {'snapshot_id': 7948893441648114347, 'operation': 'Operation.DELETE'}, {'snapshot_id': 6143750917024034122, 'operation': 'Operation.APPEND'}]\nMETRICS [100001, '36336399.55'] [100001, '36336397.55']\nPASS local Iceberg v2 append/overwrite, metadata history and exact DuckDB + PyIceberg parity\nPASS exact 100k fixture acceptance\n"
+  }
+}

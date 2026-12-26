@@ -1,0 +1,44 @@
+╭─ Ungrouped Aggregate ────────────────────╮
+│ Aggregates: count_star(), sum(#0),       │
+│             sum(#1)                      │
+│ ~1 row                                   │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections: lines, net                  │
+│ ~297,814 rows                            │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections: lines, net                  │
+│ ~297,814 rows                            │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ CAST(#0 AS INTEGER),                     │
+│ __internal_decompress_string(#1),        │
+│ CAST(#2 AS INTEGER), #3, #4              │
+│ ~297,814 rows                            │
+╰─────────────────────┬────────────────────╯
+╭─ Hash Group By ─────┴────────────────────╮
+│ Groups: #0, #1, #2                       │
+│ Aggregates: count_star(), sum(#3)        │
+│ ~297,814 rows                            │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections: replica, order_id,          │
+│              line_number, net_sales      │
+│ ~1,000,010 rows                          │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ CAST(#0 AS TINYINT),                     │
+│ __internal_compress_string_uhugeint(#1), │
+│ CAST(#2 AS TINYINT), #3                  │
+│ ~1,000,010 rows                          │
+╰─────────────────────┬────────────────────╯
+╭─ Seq Scan ──────────┴────────────────────╮
+│ Table: scale.main.scaled_sales           │
+│ Type: Sequential Scan                    │
+│ Projections: replica, order_id,          │
+│              line_number, net_sales      │
+│ ~1,000,010 rows                          │
+╰──────────────────────────────────────────╯

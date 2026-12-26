@@ -1,0 +1,34 @@
+native_optimized rows 9137 net 3352213.12 join order ['store_id = store_id', 'product_id = product_id']
+native_forced rows 9137 net 3352213.12 join order ['product_id = product_id', 'store_id = store_id']
+ducklake_snapshot rows 9137 net 3352213.12 join order ['store_id = store_id', 'product_id = product_id']
+PASS plan stages, optimized/forced order, exact native and pinned DuckLake results, private ANALYZE and source integrity
+PASS exact typed parity of 3 aggregation plans and 2 point lookup plans
+baseline 6.558 13.23
+preaggregate 5.726 9.59
+materialized 4.072 7.144
+art_index 1.204 3.616
+scan_only 1.417 4.207
+materialization rows 1920
+mem64_threads1 median_ms 175.227 p95_ms 281.278 spilled_bytes 7176192
+mem512_threads2 median_ms 83.9 p95_ms 108.391 spilled_bytes 0
+mem64_threads2 median_ms 108.281 p95_ms 135.519 spilled_bytes 15564800
+mem512_threads1 median_ms 118.859 p95_ms 147.422 spilled_bytes 0
+PASS exact result parity and unchanged source across all cases
+PASS local Chapter 8 gate: exact results, profile and spill checks, budgets, immutable source; baseline candidate only
+native_optimized rows 9137 net 3352213.12 join order ['store_id = store_id', 'product_id = product_id']
+native_forced rows 9137 net 3352213.12 join order ['product_id = product_id', 'store_id = store_id']
+ducklake_snapshot rows 9137 net 3352213.12 join order ['store_id = store_id', 'product_id = product_id']
+PASS plan stages, optimized/forced order, exact native and pinned DuckLake results, private ANALYZE and source integrity
+PASS exact typed parity of 3 aggregation plans and 2 point lookup plans
+baseline 4.958 7.739
+preaggregate 4.152 15.256
+materialized 2.455 3.374
+art_index 0.684 0.831
+scan_only 0.977 1.377
+materialization rows 1920
+mem64_threads1 median_ms 164.51 p95_ms 229.513 spilled_bytes 6881280
+mem512_threads2 median_ms 110.305 p95_ms 118.074 spilled_bytes 0
+mem64_threads2 median_ms 123.578 p95_ms 171.136 spilled_bytes 14450688
+mem512_threads1 median_ms 103.307 p95_ms 115.437 spilled_bytes 0
+PASS exact result parity and unchanged source across all cases
+PASS local Chapter 8 gate: exact results, profile and spill checks, budgets, immutable source, reference comparison

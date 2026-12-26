@@ -1,0 +1,11 @@
+edap_analytics:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('EDAP_DBT_DATABASE') }}"
+      schema: dbt_analytics
+      threads: 1
+      settings:
+        TimeZone: UTC
+        memory_limit: 512MB

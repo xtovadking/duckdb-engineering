@@ -1,0 +1,102 @@
+[
+    {
+        "name": "ORDER_BY",
+        "children": [
+            {
+                "name": "HASH_GROUP_BY",
+                "children": [
+                    {
+                        "name": "PROJECTION",
+                        "children": [
+                            {
+                                "name": "HASH_JOIN",
+                                "children": [
+                                    {
+                                        "name": "HASH_JOIN",
+                                        "children": [
+                                            {
+                                                "name": "DUCKLAKE_SCAN",
+                                                "children": [],
+                                                "extra_info": {
+                                                    "Table": "lake.analytics.fact_sales",
+                                                    "Projections": [
+                                                        "product_id",
+                                                        "store_id",
+                                                        "net_sales"
+                                                    ],
+                                                    "Filters": "((sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE))",
+                                                    "Estimated Cardinality": "20000"
+                                                }
+                                            },
+                                            {
+                                                "name": "DUCKLAKE_SCAN",
+                                                "children": [],
+                                                "extra_info": {
+                                                    "Table": "lake.analytics.dim_product",
+                                                    "Projections": [
+                                                        "product_id",
+                                                        "category"
+                                                    ],
+                                                    "Filters": "(category = 'Electronics')",
+                                                    "Estimated Cardinality": "4"
+                                                }
+                                            }
+                                        ],
+                                        "extra_info": {
+                                            "Join Type": "INNER",
+                                            "Conditions": "product_id = product_id",
+                                            "Estimated Cardinality": "3809"
+                                        }
+                                    },
+                                    {
+                                        "name": "DUCKLAKE_SCAN",
+                                        "children": [],
+                                        "extra_info": {
+                                            "Table": "lake.analytics.dim_store",
+                                            "Projections": [
+                                                "store_id",
+                                                "region"
+                                            ],
+                                            "Estimated Cardinality": "4"
+                                        }
+                                    }
+                                ],
+                                "extra_info": {
+                                    "Join Type": "INNER",
+                                    "Conditions": "store_id = store_id",
+                                    "Estimated Cardinality": "3809"
+                                }
+                            }
+                        ],
+                        "extra_info": {
+                            "Projections": [
+                                "region",
+                                "category",
+                                "net_sales"
+                            ],
+                            "Estimated Cardinality": "3809"
+                        }
+                    }
+                ],
+                "extra_info": {
+                    "Groups": [
+                        "#0",
+                        "#1"
+                    ],
+                    "Aggregates": [
+                        "count_star()",
+                        "sum(#2)"
+                    ],
+                    "Estimated Cardinality": "3"
+                }
+            }
+        ],
+        "extra_info": {
+            "Order By": [
+                "region ASC",
+                "category ASC"
+            ],
+            "Estimated Cardinality": "3"
+        }
+    }
+]

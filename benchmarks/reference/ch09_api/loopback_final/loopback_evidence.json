@@ -1,0 +1,20 @@
+{
+  "transport": "real TCP loopback HTTP",
+  "host": "127.0.0.1",
+  "authorized": {
+    "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+    "store_id": "S01",
+    "sales_lines": 7461,
+    "net_sales": "2749671.69"
+  },
+  "status_codes": [
+    200,
+    401,
+    403
+  ],
+  "access_log_disabled": true,
+  "signing_key_removed": true,
+  "secret_redaction_verified": true,
+  "lifespan_cleanup": true,
+  "source_unchanged": true
+}

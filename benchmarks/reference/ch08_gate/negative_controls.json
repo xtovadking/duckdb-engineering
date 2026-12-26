@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "simulated_negative_controls": {
+    "latency": [
+      "preaggregate: reference p95 regression"
+    ],
+    "resources": [
+      "mem64_threads1: RSS budget",
+      "mem64_threads1: expected spill behavior"
+    ],
+    "incompatible": "Incomparable reference: environment",
+    "wrong_money": "Incorrect fixed-fixture results",
+    "missing_sample": "baseline: invalid sample set"
+  }
+}

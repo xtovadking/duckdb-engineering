@@ -1,0 +1,83 @@
+{
+  "cloud_prepare": {
+    "cloud_executed": false,
+    "net_sales": "2749671.69",
+    "release_id": "gov-3c300965b849e158b353a38b5f5eda90757f425c09398137dcfb7e9befa995be",
+    "sales_lines": 7461,
+    "status": "local_export_verified",
+    "total_lines": 100001,
+    "total_net_sales": "36336397.55"
+  },
+  "commands": [
+    {
+      "command": "core-python -m py_compile scripts/appendix_b_reference.py",
+      "exit": 0
+    },
+    {
+      "command": "core-python scripts/appendix_b_reference.py --run-root data/ch10_capstone_run --output data/appendix_b_check",
+      "exit": 1,
+      "finding": "ResourceInUseException after fetchone; pending DB-API result; corrected to full fetchall for bounded aggregates"
+    },
+    {
+      "command": "core-python scripts/appendix_b_reference.py --run-root data/ch10_capstone_run --output data/appendix_b_check_v2",
+      "exit": 0
+    },
+    {
+      "command": "core-python -c conditional aggregate COUNT(*) FILTER (WHERE quantity>1) read-only governed fact_sales",
+      "exit": 0,
+      "result": 79992
+    },
+    {
+      "command": "core-python optional/motherduck_smoke.py --governed-root data/ch10_capstone_run/pipeline/governed --prepare data/appendix_b_cloud_preview",
+      "exit": 0
+    },
+    {
+      "command": "env -u MOTHERDUCK_TOKEN core-python optional/motherduck_smoke.py --governed-root data/ch10_capstone_run/pipeline/governed --cloud-database edap_lab",
+      "exit": 1,
+      "expected": "No approved token/query; rejected before network"
+    },
+    {
+      "command": "core-python -m py_compile scripts/appendix_b_reference.py (corrected code)",
+      "exit": 0
+    }
+  ],
+  "environment": {
+    "core": "data/ch09_runtime/core/bin/python",
+    "duckdb": "2.0.1",
+    "python": "3.12.16"
+  },
+  "reference_report": {
+    "arrow_batches": 1,
+    "ducklake_snapshot": 1,
+    "engine": "2.0.1",
+    "explain_analyze": "executed",
+    "iceberg_snapshot": 4978571810859670711,
+    "parquet_row_groups": 1,
+    "pending": [
+      "live S3",
+      "shared PostgreSQL catalog",
+      "authenticated REST catalog writes",
+      "MotherDuck cloud"
+    ],
+    "polars_rows": 4,
+    "scoped": {
+      "net_sales": "2749671.69",
+      "sales_lines": 7461
+    },
+    "settings": {
+      "max_temp_directory_size": "953.6 MiB",
+      "memory_limit": "488.2 MiB",
+      "temp_directory": "./data/appendix_b_check_v2/spill",
+      "threads": "2"
+    },
+    "source_hashes_unchanged": true,
+    "source_release": "gov-3c300965b849e158b353a38b5f5eda90757f425c09398137dcfb7e9befa995be",
+    "status": "passed_local",
+    "total": {
+      "net_sales": "36336397.55",
+      "sales_lines": 100001
+    },
+    "window_rows": 4
+  },
+  "scope": "Local synthetic release only; no remote execution or production capacity claim"
+}

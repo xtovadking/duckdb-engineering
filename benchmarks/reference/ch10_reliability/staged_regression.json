@@ -1,0 +1,41 @@
+{
+  "health": 200,
+  "query": {
+    "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+    "store_id": "S01",
+    "sales_lines": 7461,
+    "net_sales": "2749671.69"
+  },
+  "missing_token": 401,
+  "cross_store": 403,
+  "metrics_unauthorized": 403,
+  "metrics_authorized": 200,
+  "source_unchanged": true,
+  "scope": "native process staged from exact Dockerfile COPY sources; not Docker",
+  "dockerfile_static": "passed",
+  "compose_yaml_static": "passed",
+  "workflow_yaml_static": "passed",
+  "copied_inputs": [
+    "api/__init__.py",
+    "api/auth.py",
+    "api/main.py",
+    "api/telemetry.py",
+    "config/policy.json",
+    "fixtures/contracts/retail_v1.json",
+    "fixtures/reference/ch02_kpis_seed42_100k.json",
+    "requirements-api.lock",
+    "scripts/analytics_validation.py",
+    "scripts/bootstrap.py",
+    "scripts/full_release.py",
+    "scripts/governed_release.py",
+    "scripts/publish_files.py",
+    "scripts/secure_analytics.py",
+    "scripts/telemetry.py",
+    "scripts/validate_dbt.py",
+    "scripts/validate_fixture.py"
+  ],
+  "scratch_cleanup": true,
+  "signing_key_removed": true,
+  "docker_runtime": "pending",
+  "hosted_ci": "pending"
+}

@@ -1,0 +1,17 @@
+{
+  "engine": "2.0.1",
+  "source_release": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+  "source_storage_version": "v2.0.0+",
+  "logical_import": {
+    "storage_version": "v2.0.0+",
+    "verified_marts": 11
+  },
+  "compatibility_candidate": {
+    "storage_version": "v1.5.0+",
+    "verified_marts": 11
+  },
+  "requested_compatibility_version": "v1.5.0",
+  "older_engine_execution": "pending",
+  "source_unchanged": true,
+  "published": false
+}

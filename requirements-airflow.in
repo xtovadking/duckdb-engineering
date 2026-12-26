@@ -1,0 +1,4 @@
+# Install in a separate Python 3.12 environment with the official Airflow 3.4.1
+# constraints-3.12.txt, not the EDAP core requirements.lock.
+apache-airflow[postgres]==3.4.1
+apache-airflow-providers-standard

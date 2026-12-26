@@ -1,0 +1,241 @@
+{
+    "io": {
+        "total_bytes_read": 16646144,
+        "total_bytes_written": 14450688,
+        "total_read_operations": 88,
+        "total_read_time": 0.002367,
+        "total_write_operations": 79,
+        "total_write_time": 0.003074
+    },
+    "operator": [
+        {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "intermediate_size_bytes": 0,
+            "name": "RESULT_COLLECTOR",
+            "timing": 0.000010546,
+            "type": "RESULT_COLLECTOR",
+            "children": [
+                {
+                    "extra_info": {
+                        "Aggregates": [
+                            "count_star()",
+                            "sum(#0)",
+                            "sum(#1)"
+                        ],
+                        "Estimated Cardinality": "1"
+                    },
+                    "intermediate_rows": 1,
+                    "intermediate_size_bytes": 40,
+                    "name": "UNGROUPED_AGGREGATE",
+                    "timing": 0.005846905999999997,
+                    "type": "UNGROUPED_AGGREGATE",
+                    "children": [
+                        {
+                            "extra_info": {
+                                "Projections": [
+                                    "lines",
+                                    "net"
+                                ],
+                                "Estimated Cardinality": "297814"
+                            },
+                            "intermediate_rows": 1000010,
+                            "intermediate_size_bytes": 24000240,
+                            "name": "PROJECTION",
+                            "timing": 0.00009669699999999995,
+                            "type": "PROJECTION",
+                            "children": [
+                                {
+                                    "extra_info": {
+                                        "Projections": [
+                                            "lines",
+                                            "net"
+                                        ],
+                                        "Estimated Cardinality": "297814"
+                                    },
+                                    "intermediate_rows": 1000010,
+                                    "intermediate_size_bytes": 24000240,
+                                    "name": "PROJECTION",
+                                    "timing": 0.00007215899999999997,
+                                    "type": "PROJECTION",
+                                    "children": [
+                                        {
+                                            "extra_info": {
+                                                "Projections": [
+                                                    "CAST(#0 AS INTEGER)",
+                                                    "__internal_decompress_string(#1)",
+                                                    "CAST(#2 AS INTEGER)",
+                                                    "#3",
+                                                    "#4"
+                                                ],
+                                                "Estimated Cardinality": "297814"
+                                            },
+                                            "intermediate_rows": 1000010,
+                                            "intermediate_size_bytes": 48000480,
+                                            "name": "PROJECTION",
+                                            "timing": 0.0077597719999999955,
+                                            "type": "PROJECTION",
+                                            "children": [
+                                                {
+                                                    "extra_info": {
+                                                        "Groups": [
+                                                            "#0",
+                                                            "#1",
+                                                            "#2"
+                                                        ],
+                                                        "Aggregates": [
+                                                            "count_star()",
+                                                            "sum(#3)"
+                                                        ],
+                                                        "Estimated Cardinality": "297814"
+                                                    },
+                                                    "intermediate_rows": 1000010,
+                                                    "intermediate_size_bytes": 42000420,
+                                                    "name": "HASH_GROUP_BY",
+                                                    "timing": 0.20760843699999992,
+                                                    "type": "HASH_GROUP_BY",
+                                                    "children": [
+                                                        {
+                                                            "extra_info": {
+                                                                "Projections": [
+                                                                    "replica",
+                                                                    "order_id",
+                                                                    "line_number",
+                                                                    "net_sales"
+                                                                ],
+                                                                "Estimated Cardinality": "1000010"
+                                                            },
+                                                            "intermediate_rows": 1000010,
+                                                            "intermediate_size_bytes": 34251988,
+                                                            "name": "PROJECTION",
+                                                            "timing": 0.00013800900000000008,
+                                                            "type": "PROJECTION",
+                                                            "children": [
+                                                                {
+                                                                    "extra_info": {
+                                                                        "Projections": [
+                                                                            "CAST(#0 AS TINYINT)",
+                                                                            "__internal_compress_string_uhugeint(#1)",
+                                                                            "CAST(#2 AS TINYINT)",
+                                                                            "#3"
+                                                                        ],
+                                                                        "Estimated Cardinality": "1000010"
+                                                                    },
+                                                                    "intermediate_rows": 1000010,
+                                                                    "intermediate_size_bytes": 34251988,
+                                                                    "name": "PROJECTION",
+                                                                    "timing": 0.0014108819999999996,
+                                                                    "type": "PROJECTION",
+                                                                    "children": [
+                                                                        {
+                                                                            "extra_info": {
+                                                                                "Table": "scale.main.scaled_sales",
+                                                                                "Type": "Sequential Scan",
+                                                                                "Projections": [
+                                                                                    "replica",
+                                                                                    "order_id",
+                                                                                    "line_number",
+                                                                                    "net_sales"
+                                                                                ],
+                                                                                "Estimated Cardinality": "1000010"
+                                                                            },
+                                                                            "intermediate_rows": 1000010,
+                                                                            "intermediate_size_bytes": 40252048,
+                                                                            "name": "SEQ_SCAN",
+                                                                            "row_groups_scanned": 9,
+                                                                            "rows_scanned": 1000010,
+                                                                            "timing": 0.008975142999999998,
+                                                                            "total_row_groups_to_scan": 9,
+                                                                            "type": "TABLE_SCAN"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "optimizer": {
+        "aggregate_function_rewriter": 0.000005008,
+        "aggregate_reuse": 0.000002173,
+        "build_side_probe_side": 0.000001162,
+        "column_lifetime": 0.000005187,
+        "common_aggregate": 0.000001352,
+        "common_subexpressions": 0.000001432,
+        "common_subplan": 0.000007801,
+        "cte_filter_pusher": 2.8e-7,
+        "cte_inlining": 2.91e-7,
+        "deliminator": 6.5e-7,
+        "duplicate_groups": 0.000004066,
+        "empty_result_pullup": 2.4e-7,
+        "expression_rewriter": 0.000010937,
+        "filter_pullup": 4.61e-7,
+        "filter_pushdown": 0.000004807,
+        "grouping_sets": 6.31e-7,
+        "in_clause": 4.2e-7,
+        "join_elimination": 0.000005087,
+        "join_filter_pushdown": 9.71e-7,
+        "join_order": 0.00003986,
+        "late_materialization": 5.91e-7,
+        "limit_pushdown": 2.8e-7,
+        "outer_join_simplification": 0.000001932,
+        "partial_aggregate_pushdown": 0.000001201,
+        "partitioned_execution": 3.7e-7,
+        "projection_placement": 0.000014242,
+        "projection_pullup": 0.000002173,
+        "redundant_order_keys": 0.000002564,
+        "regex_range": 2.5e-7,
+        "reorder_filter": 9.41e-7,
+        "row_group_pruner": 2.11e-7,
+        "row_number_rewriter": 3.2e-7,
+        "sampling_pushdown": 1.8e-7,
+        "scalar_fn_pushdown": 1.9e-7,
+        "self_join_aggregate": 9.02e-7,
+        "statistics_propagation": 0.000100892,
+        "top_n": 2.2e-7,
+        "top_n_window_elimination": 0.000001422,
+        "total_time": 0.000278237,
+        "type_pushdown": 4.7e-7,
+        "unnest_rewriter": 4.31e-7,
+        "unused_columns": 0.000010977,
+        "window_self_join": 3.8e-7
+    },
+    "physical_planner": {
+        "column_binding": 0.000005498,
+        "create_plan": 0.000022193,
+        "resolve_types": 2.41e-7,
+        "total_time": 0.000031377
+    },
+    "planner": {
+        "binding_time": 0.00016696,
+        "total_time": 0.000448142
+    },
+    "query": {
+        "cpu_time": 0.2319185509999999,
+        "sql": "SELECT COUNT(*) AS groups, SUM(lines) AS sales_lines,\n       SUM(net) AS net_sales\nFROM (\n    SELECT replica, order_id, line_number,\n           COUNT(*) AS lines, SUM(net_sales) AS net\n    FROM scaled_sales\n    GROUP BY replica, order_id, line_number\n) AS grouped_sales",
+        "total_intermediate_rows": 7000071,
+        "total_intermediate_size_bytes": 246757444,
+        "total_row_groups_scanned": 9,
+        "total_row_groups_to_scan": 9,
+        "total_rows_scanned": 1000010,
+        "total_time": 0.121400836
+    },
+    "system": {
+        "blocked_thread_time": 0.0008129999999999999,
+        "peak_buffer_memory": 64217088,
+        "peak_streaming_buffer_size": 40,
+        "peak_temp_dir_size": 14811136,
+        "total_bytes_spilled": 14450688,
+        "total_memory_allocated": 175898624
+    }
+}

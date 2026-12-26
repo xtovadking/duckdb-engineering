@@ -1,0 +1,68 @@
+{
+  "test_model": "closed-loop TCP loopback, fixed request counts, no retries, no container",
+  "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+  "warmup_requests": 5,
+  "stages": [
+    {
+      "concurrent_clients": 1,
+      "requests": 40,
+      "status_counts": {
+        "200": 40
+      },
+      "elapsed_seconds": 0.3113,
+      "requests_per_second": 128.5,
+      "successful_requests_per_second": 128.5,
+      "all_p50_ms": 6.344,
+      "all_p95_ms": 13.222,
+      "success_p95_ms": 13.222,
+      "rss_bytes_at_phase_end": 101793792
+    },
+    {
+      "concurrent_clients": 4,
+      "requests": 120,
+      "status_counts": {
+        "200": 29,
+        "503": 91
+      },
+      "elapsed_seconds": 0.3877,
+      "requests_per_second": 309.52,
+      "successful_requests_per_second": 74.8,
+      "all_p50_ms": 10.704,
+      "all_p95_ms": 24.663,
+      "success_p95_ms": 28.608,
+      "rss_bytes_at_phase_end": 101793792
+    },
+    {
+      "concurrent_clients": 8,
+      "requests": 120,
+      "status_counts": {
+        "200": 19,
+        "503": 101
+      },
+      "elapsed_seconds": 0.3026,
+      "requests_per_second": 396.58,
+      "successful_requests_per_second": 62.79,
+      "all_p50_ms": 18.394,
+      "all_p95_ms": 33.948,
+      "success_p95_ms": 50.234,
+      "rss_bytes_at_phase_end": 102318080
+    }
+  ],
+  "server_metrics_reconciled": true,
+  "overload_alert_activated": true,
+  "alert_cleared_after_100_sequential_successes": true,
+  "unexpected_statuses_or_transport_errors_during_load": 0,
+  "planned_interruption_probe_status": 0,
+  "restart_seconds": 0.7498,
+  "restart_lab_budget_seconds": 15,
+  "first_query_after_restart": {
+    "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+    "store_id": "S01",
+    "sales_lines": 7461,
+    "net_sales": "2749671.69"
+  },
+  "metrics_reset_verified": true,
+  "source_unchanged": true,
+  "secret_redaction_verified": true,
+  "scope": "local synthetic service; no production SLO or cgroup proof"
+}

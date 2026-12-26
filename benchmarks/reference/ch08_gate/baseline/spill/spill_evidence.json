@@ -1,0 +1,263 @@
+{
+  "release": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+  "manifest_sha256": "e36f54722dba031ea28bd65dc192356811379ac2320b966fc54ed220e70c96df",
+  "python": "3.12.16",
+  "duckdb": "2.0.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "visible_cpus": 9,
+  "host_meminfo": "MemTotal:       10206448 kB",
+  "scratch_free_bytes_before": 18868252672,
+  "scratch_filesystem": "Filesystem     Type 1K-blocks   Used Available Use% Mounted on\n/dev/vdb       ext4  20466256 980256  18421040   6% /workspace\n",
+  "database_size_bytes": 4993024,
+  "source_rows": 100001,
+  "scale": 10,
+  "expected": [
+    1000010,
+    1000010,
+    "363363975.50"
+  ],
+  "warmups_per_case": 2,
+  "repeats": 20,
+  "case_order": [
+    "mem64_threads1",
+    "mem512_threads2",
+    "mem64_threads2",
+    "mem512_threads1"
+  ],
+  "method": "Linux separate process per case; query+fetch time excludes setup/profiling; warm OS cache, no cache reset; profile from one additional execution; process RSS lifetime",
+  "source_unchanged": true,
+  "cases": {
+    "mem64_threads1": {
+      "settings": {
+        "max_temp_directory_size": "953.6 MiB",
+        "memory_limit": "61.0 MiB",
+        "temp_directory": "<EDAP_ROOT>/data/ch08_gate_1798127413/baseline/spill/mem64_threads1/temp",
+        "threads": "1"
+      },
+      "samples_ms": [
+        169.715503,
+        205.100732,
+        192.049422,
+        281.278433,
+        207.891683,
+        192.798834,
+        160.948117,
+        314.205044,
+        234.160119,
+        178.797778,
+        158.733306,
+        159.145553,
+        170.088709,
+        156.021892,
+        217.175737,
+        171.656328,
+        169.022027,
+        188.704021,
+        162.106364,
+        162.032158
+      ],
+      "median_ms": 175.227053,
+      "p95_ms": 281.278433,
+      "p95_method": "nearest_rank",
+      "rows": [
+        "1000010",
+        "1000010",
+        "363363975.50"
+      ],
+      "system": {
+        "blocked_thread_time": 0.0,
+        "peak_buffer_memory": 63844352,
+        "peak_streaming_buffer_size": 40,
+        "peak_temp_dir_size": 7176192,
+        "total_bytes_spilled": 7176192,
+        "total_memory_allocated": 160694272
+      },
+      "query": {
+        "cpu_time": 0.14735969100000001,
+        "sql": "SELECT COUNT(*) AS groups, SUM(lines) AS sales_lines,\n       SUM(net) AS net_sales\nFROM (\n    SELECT replica, order_id, line_number,\n           COUNT(*) AS lines, SUM(net_sales) AS net\n    FROM scaled_sales\n    GROUP BY replica, order_id, line_number\n) AS grouped_sales",
+        "total_intermediate_rows": 7000071,
+        "total_intermediate_size_bytes": 246757444,
+        "total_row_groups_scanned": 9,
+        "total_row_groups_to_scan": 9,
+        "total_rows_scanned": 1000010,
+        "total_time": 0.149782374
+      },
+      "profile_sha256": "9e445a5b822c8a06c50b1da55c395e247be104946bbca5731231aa6383d25360",
+      "process_peak_rss_kib_linux": 219476
+    },
+    "mem512_threads2": {
+      "settings": {
+        "max_temp_directory_size": "953.6 MiB",
+        "memory_limit": "488.2 MiB",
+        "temp_directory": "<EDAP_ROOT>/data/ch08_gate_1798127413/baseline/spill/mem512_threads2/temp",
+        "threads": "2"
+      },
+      "samples_ms": [
+        108.391487,
+        107.722284,
+        73.495291,
+        74.923381,
+        88.151169,
+        80.200732,
+        91.657168,
+        83.196797,
+        108.600038,
+        106.712181,
+        78.898866,
+        80.078669,
+        80.437181,
+        83.27868,
+        82.072767,
+        84.521912,
+        107.754101,
+        85.923858,
+        75.568507,
+        106.784654
+      ],
+      "median_ms": 83.900296,
+      "p95_ms": 108.391487,
+      "p95_method": "nearest_rank",
+      "rows": [
+        "1000010",
+        "1000010",
+        "363363975.50"
+      ],
+      "system": {
+        "blocked_thread_time": 6.7e-05,
+        "peak_buffer_memory": 87457792,
+        "peak_streaming_buffer_size": 40,
+        "peak_temp_dir_size": 0,
+        "total_bytes_spilled": 0,
+        "total_memory_allocated": 129236992
+      },
+      "query": {
+        "cpu_time": 0.15605180499999996,
+        "sql": "SELECT COUNT(*) AS groups, SUM(lines) AS sales_lines,\n       SUM(net) AS net_sales\nFROM (\n    SELECT replica, order_id, line_number,\n           COUNT(*) AS lines, SUM(net_sales) AS net\n    FROM scaled_sales\n    GROUP BY replica, order_id, line_number\n) AS grouped_sales",
+        "total_intermediate_rows": 7000071,
+        "total_intermediate_size_bytes": 246757444,
+        "total_row_groups_scanned": 9,
+        "total_row_groups_to_scan": 9,
+        "total_rows_scanned": 1000010,
+        "total_time": 0.082645125
+      },
+      "profile_sha256": "50c93d7abf4f7b440fe539ebe1f1cd875bd15c1533fff551af46961ef9969d7c",
+      "process_peak_rss_kib_linux": 274764
+    },
+    "mem64_threads2": {
+      "settings": {
+        "max_temp_directory_size": "953.6 MiB",
+        "memory_limit": "61.0 MiB",
+        "temp_directory": "<EDAP_ROOT>/data/ch08_gate_1798127413/baseline/spill/mem64_threads2/temp",
+        "threads": "2"
+      },
+      "samples_ms": [
+        113.473055,
+        98.252045,
+        100.13738,
+        135.518556,
+        126.775962,
+        110.082861,
+        121.919617,
+        148.043589,
+        117.196565,
+        99.861546,
+        94.185111,
+        94.198541,
+        99.971685,
+        113.029236,
+        106.47831,
+        129.287611,
+        91.813852,
+        102.311812,
+        119.270446,
+        95.160593
+      ],
+      "median_ms": 108.2805855,
+      "p95_ms": 135.518556,
+      "p95_method": "nearest_rank",
+      "rows": [
+        "1000010",
+        "1000010",
+        "363363975.50"
+      ],
+      "system": {
+        "blocked_thread_time": 0.000237,
+        "peak_buffer_memory": 64217088,
+        "peak_streaming_buffer_size": 40,
+        "peak_temp_dir_size": 15958016,
+        "total_bytes_spilled": 15564800,
+        "total_memory_allocated": 179568640
+      },
+      "query": {
+        "cpu_time": 0.199891935,
+        "sql": "SELECT COUNT(*) AS groups, SUM(lines) AS sales_lines,\n       SUM(net) AS net_sales\nFROM (\n    SELECT replica, order_id, line_number,\n           COUNT(*) AS lines, SUM(net_sales) AS net\n    FROM scaled_sales\n    GROUP BY replica, order_id, line_number\n) AS grouped_sales",
+        "total_intermediate_rows": 7000071,
+        "total_intermediate_size_bytes": 246757444,
+        "total_row_groups_scanned": 9,
+        "total_row_groups_to_scan": 9,
+        "total_rows_scanned": 1000010,
+        "total_time": 0.104007603
+      },
+      "profile_sha256": "73a5fd99b114cd382a775b9b7b9835a8617eea93fc262473ffa1eb1b92ad0711",
+      "process_peak_rss_kib_linux": 222416
+    },
+    "mem512_threads1": {
+      "settings": {
+        "max_temp_directory_size": "953.6 MiB",
+        "memory_limit": "488.2 MiB",
+        "temp_directory": "<EDAP_ROOT>/data/ch08_gate_1798127413/baseline/spill/mem512_threads1/temp",
+        "threads": "1"
+      },
+      "samples_ms": [
+        109.209893,
+        107.8871,
+        118.959691,
+        114.483195,
+        128.474747,
+        139.050474,
+        129.286054,
+        131.963595,
+        105.519914,
+        183.504571,
+        112.162037,
+        135.451761,
+        107.771377,
+        118.75792,
+        109.717062,
+        112.197289,
+        125.692229,
+        147.422047,
+        122.982229,
+        112.973341
+      ],
+      "median_ms": 118.8588055,
+      "p95_ms": 147.422047,
+      "p95_method": "nearest_rank",
+      "rows": [
+        "1000010",
+        "1000010",
+        "363363975.50"
+      ],
+      "system": {
+        "blocked_thread_time": 0.0,
+        "peak_buffer_memory": 86208512,
+        "peak_streaming_buffer_size": 40,
+        "peak_temp_dir_size": 0,
+        "total_bytes_spilled": 0,
+        "total_memory_allocated": 64225280
+      },
+      "query": {
+        "cpu_time": 0.1161681589999999,
+        "sql": "SELECT COUNT(*) AS groups, SUM(lines) AS sales_lines,\n       SUM(net) AS net_sales\nFROM (\n    SELECT replica, order_id, line_number,\n           COUNT(*) AS lines, SUM(net_sales) AS net\n    FROM scaled_sales\n    GROUP BY replica, order_id, line_number\n) AS grouped_sales",
+        "total_intermediate_rows": 7000071,
+        "total_intermediate_size_bytes": 246757444,
+        "total_row_groups_scanned": 9,
+        "total_row_groups_to_scan": 9,
+        "total_rows_scanned": 1000010,
+        "total_time": 0.12140812
+      },
+      "profile_sha256": "dd1910dba85f94f8cad0a1a8371ce7586ec963e09daa55d61a7281901f48456a",
+      "process_peak_rss_kib_linux": 259380
+    }
+  }
+}

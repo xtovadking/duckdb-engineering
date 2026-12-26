@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "repeats": 20,
+  "aggregation_p95_ms": 50,
+  "point_p95_ms": 15,
+  "high_memory_p95_ms": 750,
+  "low_memory_p95_ms": 1200,
+  "peak_temp_bytes": 67108864,
+  "worker_peak_rss_kib": 524288,
+  "relative_p95_factor": 1.5,
+  "relative_p95_slack_ms": 5,
+  "note": "Illustrative acceptance budgets for the pinned local EDAP fixture, not production SLAs."
+}

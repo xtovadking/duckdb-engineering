@@ -1,0 +1,332 @@
+{
+    "io": {
+        "total_bytes_read": 0,
+        "total_bytes_written": 0,
+        "total_read_operations": 0,
+        "total_read_time": 0.0,
+        "total_write_operations": 0,
+        "total_write_time": 0.0
+    },
+    "operator": [
+        {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "intermediate_size_bytes": 0,
+            "name": "RESULT_COLLECTOR",
+            "timing": 0.000004666,
+            "type": "RESULT_COLLECTOR",
+            "children": [
+                {
+                    "extra_info": {
+                        "Projections": [
+                            "__internal_decompress_string(#0)",
+                            "__internal_decompress_string(#1)",
+                            "#2",
+                            "#3"
+                        ],
+                        "Estimated Cardinality": "3"
+                    },
+                    "intermediate_rows": 4,
+                    "intermediate_size_bytes": 224,
+                    "name": "PROJECTION",
+                    "timing": 0.000001192,
+                    "type": "PROJECTION",
+                    "children": [
+                        {
+                            "extra_info": {
+                                "Order By": [
+                                    "region ASC",
+                                    "category ASC"
+                                ],
+                                "Estimated Cardinality": "3"
+                            },
+                            "intermediate_rows": 4,
+                            "intermediate_size_bytes": 192,
+                            "name": "ORDER_BY",
+                            "timing": 0.00006896300000000001,
+                            "type": "ORDER_BY",
+                            "children": [
+                                {
+                                    "extra_info": {
+                                        "Projections": [
+                                            "__internal_compress_string_ubigint(#0)",
+                                            "__internal_compress_string_uhugeint(#1)",
+                                            "#2",
+                                            "#3"
+                                        ],
+                                        "Estimated Cardinality": "3"
+                                    },
+                                    "intermediate_rows": 4,
+                                    "intermediate_size_bytes": 192,
+                                    "name": "PROJECTION",
+                                    "timing": 0.0000018730000000000001,
+                                    "type": "PROJECTION",
+                                    "children": [
+                                        {
+                                            "extra_info": {
+                                                "Projections": [
+                                                    "region",
+                                                    "category",
+                                                    "sales_lines",
+                                                    "net_sales"
+                                                ],
+                                                "Estimated Cardinality": "3"
+                                            },
+                                            "intermediate_rows": 4,
+                                            "intermediate_size_bytes": 224,
+                                            "name": "PROJECTION",
+                                            "timing": 0.000002964,
+                                            "type": "PROJECTION",
+                                            "children": [
+                                                {
+                                                    "extra_info": {
+                                                        "Projections": [
+                                                            "__internal_decompress_string(#0)",
+                                                            "__internal_decompress_string(#1)",
+                                                            "#2",
+                                                            "#3"
+                                                        ],
+                                                        "Estimated Cardinality": "3"
+                                                    },
+                                                    "intermediate_rows": 4,
+                                                    "intermediate_size_bytes": 256,
+                                                    "name": "PROJECTION",
+                                                    "timing": 0.000004657,
+                                                    "type": "PROJECTION",
+                                                    "children": [
+                                                        {
+                                                            "extra_info": {
+                                                                "Groups": [
+                                                                    "#0",
+                                                                    "#1"
+                                                                ],
+                                                                "Aggregates": [
+                                                                    "sum(#2)",
+                                                                    "sum(#3)"
+                                                                ],
+                                                                "Estimated Cardinality": "3"
+                                                            },
+                                                            "intermediate_rows": 4,
+                                                            "intermediate_size_bytes": 224,
+                                                            "name": "HASH_GROUP_BY",
+                                                            "timing": 0.000235863,
+                                                            "type": "HASH_GROUP_BY",
+                                                            "children": [
+                                                                {
+                                                                    "extra_info": {
+                                                                        "Projections": [
+                                                                            "region",
+                                                                            "category",
+                                                                            "sales_lines",
+                                                                            "net_sales"
+                                                                        ],
+                                                                        "Estimated Cardinality": "112"
+                                                                    },
+                                                                    "intermediate_rows": 168,
+                                                                    "intermediate_size_bytes": 8064,
+                                                                    "name": "PROJECTION",
+                                                                    "timing": 1.7e-7,
+                                                                    "type": "PROJECTION",
+                                                                    "children": [
+                                                                        {
+                                                                            "extra_info": {
+                                                                                "Projections": [
+                                                                                    "#0",
+                                                                                    "#1",
+                                                                                    "__internal_compress_string_uhugeint(#2)",
+                                                                                    "__internal_compress_string_ubigint(#3)"
+                                                                                ],
+                                                                                "Estimated Cardinality": "112"
+                                                                            },
+                                                                            "intermediate_rows": 168,
+                                                                            "intermediate_size_bytes": 8064,
+                                                                            "name": "PROJECTION",
+                                                                            "timing": 0.000003685,
+                                                                            "type": "PROJECTION",
+                                                                            "children": [
+                                                                                {
+                                                                                    "extra_info": {
+                                                                                        "Join Type": "INNER",
+                                                                                        "Conditions": "store_id = store_id",
+                                                                                        "Estimated Cardinality": "112"
+                                                                                    },
+                                                                                    "intermediate_rows": 168,
+                                                                                    "intermediate_size_bytes": 9408,
+                                                                                    "name": "HASH_JOIN",
+                                                                                    "timing": 0.000294101,
+                                                                                    "type": "HASH_JOIN",
+                                                                                    "children": [
+                                                                                        {
+                                                                                            "extra_info": {
+                                                                                                "Join Type": "INNER",
+                                                                                                "Conditions": "product_id = product_id",
+                                                                                                "Estimated Cardinality": "112"
+                                                                                            },
+                                                                                            "intermediate_rows": 168,
+                                                                                            "intermediate_size_bytes": 9408,
+                                                                                            "name": "HASH_JOIN",
+                                                                                            "timing": 0.000055483000000000004,
+                                                                                            "type": "HASH_JOIN",
+                                                                                            "children": [
+                                                                                                {
+                                                                                                    "extra_info": {
+                                                                                                        "Table": "optimization.lab.daily_product_store_sales",
+                                                                                                        "Type": "Sequential Scan",
+                                                                                                        "Projections": [
+                                                                                                            "store_id",
+                                                                                                            "product_id",
+                                                                                                            "sales_lines",
+                                                                                                            "net_sales"
+                                                                                                        ],
+                                                                                                        "Filters": "((sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE))",
+                                                                                                        "Dynamic Filters": [
+                                                                                                            "(optional: (store_id IN ('S02', 'S04', 'S01', 'S03')) AND optional: store_id IN PRF(store_id))",
+                                                                                                            "(optional: (product_id IN ('P018', 'P009', 'P012', 'P015', 'P006', 'P003')) AND optional: product_id IN PRF(product_id))"
+                                                                                                        ],
+                                                                                                        "Estimated Cardinality": "384"
+                                                                                                    },
+                                                                                                    "intermediate_rows": 168,
+                                                                                                    "intermediate_size_bytes": 9408,
+                                                                                                    "name": "SEQ_SCAN",
+                                                                                                    "row_groups_scanned": 1,
+                                                                                                    "rows_scanned": 1920,
+                                                                                                    "timing": 0.000088443,
+                                                                                                    "total_row_groups_to_scan": 1,
+                                                                                                    "type": "TABLE_SCAN"
+                                                                                                },
+                                                                                                {
+                                                                                                    "extra_info": {
+                                                                                                        "Table": "optimization.analytics.dim_product",
+                                                                                                        "Type": "Sequential Scan",
+                                                                                                        "Projections": [
+                                                                                                            "product_id",
+                                                                                                            "category"
+                                                                                                        ],
+                                                                                                        "Filters": "(category = 'Electronics')",
+                                                                                                        "Estimated Cardinality": "7"
+                                                                                                    },
+                                                                                                    "intermediate_rows": 6,
+                                                                                                    "intermediate_size_bytes": 192,
+                                                                                                    "name": "SEQ_SCAN",
+                                                                                                    "row_groups_scanned": 1,
+                                                                                                    "rows_scanned": 21,
+                                                                                                    "timing": 0.000012929,
+                                                                                                    "total_row_groups_to_scan": 1,
+                                                                                                    "type": "TABLE_SCAN"
+                                                                                                }
+                                                                                            ]
+                                                                                        },
+                                                                                        {
+                                                                                            "extra_info": {
+                                                                                                "Table": "optimization.analytics.dim_store",
+                                                                                                "Type": "Sequential Scan",
+                                                                                                "Projections": [
+                                                                                                    "store_id",
+                                                                                                    "region"
+                                                                                                ],
+                                                                                                "Estimated Cardinality": "4"
+                                                                                            },
+                                                                                            "intermediate_rows": 4,
+                                                                                            "intermediate_size_bytes": 128,
+                                                                                            "name": "SEQ_SCAN",
+                                                                                            "row_groups_scanned": 1,
+                                                                                            "rows_scanned": 4,
+                                                                                            "timing": 0.000008733,
+                                                                                            "total_row_groups_to_scan": 1,
+                                                                                            "type": "TABLE_SCAN"
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "optimizer": {
+        "aggregate_function_rewriter": 0.000003705,
+        "aggregate_reuse": 0.000003075,
+        "build_side_probe_side": 0.000011827,
+        "column_lifetime": 0.000012028,
+        "common_aggregate": 0.000002253,
+        "common_subexpressions": 0.000001892,
+        "common_subplan": 0.00004012,
+        "cte_filter_pusher": 3.11e-7,
+        "cte_inlining": 4.32e-7,
+        "deliminator": 6.02e-7,
+        "duplicate_groups": 0.000004687,
+        "empty_result_pullup": 6.41e-7,
+        "expression_rewriter": 0.000058267,
+        "filter_pullup": 0.000005788,
+        "filter_pushdown": 0.000042343,
+        "grouping_sets": 9.72e-7,
+        "in_clause": 4.61e-7,
+        "join_elimination": 0.000005228,
+        "join_filter_pushdown": 0.000039529,
+        "join_order": 0.000116054,
+        "late_materialization": 5.01e-7,
+        "limit_pushdown": 3.4e-7,
+        "outer_join_simplification": 0.000003084,
+        "partial_aggregate_pushdown": 0.000005878,
+        "partitioned_execution": 4.9e-7,
+        "projection_placement": 0.000019559,
+        "projection_pullup": 0.000003555,
+        "redundant_order_keys": 0.000003035,
+        "regex_range": 3.01e-7,
+        "reorder_filter": 0.000001732,
+        "row_group_pruner": 2.6e-7,
+        "row_number_rewriter": 4.3e-7,
+        "sampling_pushdown": 2.2e-7,
+        "scalar_fn_pushdown": 2.5e-7,
+        "self_join_aggregate": 7.91e-7,
+        "statistics_propagation": 0.000144596,
+        "top_n": 2.8e-7,
+        "top_n_window_elimination": 0.000002624,
+        "total_time": 0.000611726,
+        "type_pushdown": 4e-7,
+        "unnest_rewriter": 5.11e-7,
+        "unused_columns": 0.000018138,
+        "window_self_join": 4.2e-7
+    },
+    "physical_planner": {
+        "column_binding": 0.000107381,
+        "create_plan": 0.000032228,
+        "resolve_types": 0.000001042,
+        "total_time": 0.000146339
+    },
+    "planner": {
+        "binding_time": 0.000205117,
+        "total_time": 0.000266689
+    },
+    "query": {
+        "cpu_time": 0.000783722,
+        "sql": "SELECT st.region, p.category,\n       CAST(SUM(s.sales_lines) AS BIGINT) AS sales_lines,\n       SUM(s.net_sales) AS net_sales\nFROM lab.daily_product_store_sales AS s\nJOIN analytics.dim_store AS st ON s.store_id = st.store_id\nJOIN analytics.dim_product AS p ON s.product_id = p.product_id\nWHERE s.sales_date >= DATE '2026-01-15'\n  AND s.sales_date < DATE '2026-01-22'\n  AND p.category = 'Electronics'\nGROUP BY st.region, p.category\nORDER BY st.region, p.category",
+        "total_intermediate_rows": 874,
+        "total_intermediate_size_bytes": 45984,
+        "total_row_groups_scanned": 3,
+        "total_row_groups_to_scan": 3,
+        "total_rows_scanned": 1945,
+        "total_time": 0.002822047
+    },
+    "system": {
+        "blocked_thread_time": 0.0011799999999999998,
+        "peak_buffer_memory": 22195944,
+        "peak_streaming_buffer_size": 224,
+        "peak_temp_dir_size": 0,
+        "total_bytes_spilled": 0,
+        "total_memory_allocated": 4718592
+    }
+}

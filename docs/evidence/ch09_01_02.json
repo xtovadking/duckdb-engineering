@@ -1,0 +1,98 @@
+{
+  "artifact_sha256": {
+    "config/policy.json": "7c14c598b96a7dcf957b1d6488a91b9c5817cefcb4b10789ba8d954d00572a3a",
+    "scripts/secret_policy_lab.py": "bce322dede65693f8234296bef4bdd3ef647b208ba4157643e12b82803d3ad0a",
+    "scripts/secure_analytics.py": "c8514c14c48b07be0c8116464c654ca67d83836092d23a213e45eef84199a556",
+    "tests/test_ch09_security.py": "23a6f2f3576ec22649a0576a7d27325f64a75953491fd2b9cd0d59420712c875"
+  },
+  "commands": [
+    "python tests/test_ch09_security.py --governed-root /tmp/edap-governed-v3Ek/governed --output /tmp/edap-ch09-security-9qNt/reader_final",
+    "python scripts/secret_policy_lab.py --output /tmp/edap-ch09-security-9qNt/secrets_retry"
+  ],
+  "initial_failure": "DROP SECRET edap_ingest IN connection rejected by DuckDB 2.0.1 (parser error); corrected to DROP SECRET edap_ingest; fresh retry passed. No credential values retained.",
+  "interpreter": "/tmp/edap-lockcheck-p3/bin/python",
+  "limits": "Local synthetic authenticated-subject input only; no HTTP server, token/identity-provider authentication, OS/container isolation, TLS, remote IAM or S3 requests tested. Native DuckDB settings are defense-in-depth, not a SQL sandbox. Engine may auto-allow its database/internal metadata paths and temp directory; trusted predefined SQL required. Non-admin service process deployment and live resource limits pending.",
+  "reader": {
+    "authorized_result": [
+      7461,
+      "2749671.69"
+    ],
+    "bound_injection_returned_zero": true,
+    "created_external_files": false,
+    "duckdb": "2.0.1",
+    "empty_result": [
+      0,
+      "0.00"
+    ],
+    "manifest_sha256": "e36f54722dba031ea28bd65dc192356811379ac2320b966fc54ed220e70c96df",
+    "raw_engine_not_per_subject_authorized": true,
+    "rejections": {
+      "attach": "PermissionException",
+      "cross_store": "PermissionError",
+      "extension_load": "PermissionException",
+      "external_access_change": "InvalidInputException",
+      "file_export": "PermissionException",
+      "file_read": "PermissionException",
+      "injection_store": "PermissionError",
+      "overlong_dates": "ValueError",
+      "persistent_write": "InvalidInputException",
+      "resource_change": "InvalidInputException",
+      "reversed_dates": "ValueError",
+      "unknown_subject": "PermissionError"
+    },
+    "release": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+    "settings": {
+      "access_mode": "read_only",
+      "allow_community_extensions": "false",
+      "allow_extension_repositories": "forbidden",
+      "allow_persistent_secrets": "false",
+      "allow_unredacted_secrets": "false",
+      "allow_unsigned_extensions": "false",
+      "autoinstall_known_extensions": "false",
+      "autoload_known_extensions": "false",
+      "enable_external_access": "false",
+      "lock_configuration": "true",
+      "max_temp_directory_size": "244.1 MiB",
+      "memory_limit": "488.2 MiB",
+      "threads": "2"
+    },
+    "source_unchanged": true
+  },
+  "secrets": {
+    "drop_verified": true,
+    "duckdb": "2.0.1",
+    "extension": [
+      [
+        "httpfs",
+        true,
+        "f71cfdb4bf"
+      ]
+    ],
+    "matching_scope": [
+      [
+        "edap_ingest",
+        "TEMPORARY",
+        "connection"
+      ]
+    ],
+    "metadata": [
+      [
+        "edap_ingest",
+        "s3",
+        "config",
+        false,
+        "connection",
+        [
+          "s3://edap-raw/orders/"
+        ]
+      ]
+    ],
+    "network_requests": false,
+    "other_connection": [],
+    "outside_scope": [],
+    "persistent_rejected": "InvalidInputException",
+    "redaction_verified": true,
+    "secret_directory_empty": true,
+    "synthetic_credentials": true
+  }
+}

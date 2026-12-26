@@ -1,0 +1,477 @@
+{
+  "lakehouse": {
+    "manifest_sha256": "d4f2b519c357b1fc7f6c34c9b993a2fd8ddb8026a7c12692ce0d86f19307bdea",
+    "marts": 11,
+    "products": {
+      "daily_store_sales": 96,
+      "fact_inventory_movements": 100323,
+      "fact_sales": 100001
+    },
+    "release_id": "lake-8253db9038cc43dda03831953144d018",
+    "snapshot": 1
+  },
+  "pending_service_gates": [
+    "live PostgreSQL source extraction and shared DuckLake catalog",
+    "authenticated S3-compatible storage and Iceberg REST writes",
+    "Airflow scheduler/executor and persisted orchestration service",
+    "Docker/Compose runtime, hosted CI/CD, artifact delivery and traffic switching",
+    "production IdP/TLS, network/IAM, distributed monitoring and alert delivery",
+    "representative sustained load and production availability",
+    "off-host full-platform recovery and independent target-engine migration",
+    "optional MotherDuck account/client/cloud results"
+  ],
+  "performance_status": "passed",
+  "profile": "local_synthetic_capstone",
+  "reconciliation": {
+    "arrow_summary": {
+      "batches": 16,
+      "max_batch_nbytes": 511202,
+      "max_batch_rows": 8192,
+      "net_sales": "36336397.55",
+      "rows": 100001,
+      "unidentified_sales_lines": 10003
+    },
+    "dbt_models_success": 19,
+    "dbt_tests_passed": 31,
+    "duckdb_polars_arrow_exact": true,
+    "governed_manifest_sha256": "a92a614b54f75b9b35ec286169f9f7caf3faa61c22f8b69fb81935c67a5f5fd2",
+    "governed_release": "gov-3c300965b849e158b353a38b5f5eda90757f425c09398137dcfb7e9befa995be",
+    "marts": 11,
+    "metrics": {
+      "gross_sales": "38247838.63",
+      "inventory_before_cutoff": 67091,
+      "inventory_movement_count": 100323,
+      "inventory_on_hand": 21713,
+      "net_sales": "36336397.55",
+      "order_count": 33335,
+      "sales_before_cutoff": "1577710.85",
+      "sales_line_count": 100001,
+      "store_S01_net": "9075174.80",
+      "store_S02_net": "9140111.99",
+      "store_S03_net": "9159808.62",
+      "store_S04_net": "8961302.14",
+      "total_discount": "1911441.08",
+      "unidentified_sales_lines": 10003,
+      "units_sold": 300296
+    },
+    "parquet_manifest_sha256": "e974c8f94cf40fab7eedc61261cce50186e651ff2337204fea6f40a56bb27c82",
+    "parquet_release": "batch-c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef",
+    "source_quality_and_fact_grain": "passed",
+    "store_window": {
+      "end_exclusive": "2026-01-22",
+      "net_sales": "2749671.69",
+      "sales_lines": 7461,
+      "start": "2026-01-15",
+      "store_id": "S01"
+    },
+    "watermark": "2026-01-27T00:00:00+00:00"
+  },
+  "recovery": {
+    "backup_seconds": 0.1896,
+    "database_byte_identical": true,
+    "metrics": {
+      "gross_sales": "38247838.63",
+      "inventory_before_cutoff": 67091,
+      "inventory_movement_count": 100323,
+      "inventory_on_hand": 21713,
+      "net_sales": "36336397.55",
+      "order_count": 33335,
+      "sales_before_cutoff": "1577710.85",
+      "sales_line_count": 100001,
+      "store_S01_net": "9075174.80",
+      "store_S02_net": "9140111.99",
+      "store_S03_net": "9159808.62",
+      "store_S04_net": "8961302.14",
+      "total_discount": "1911441.08",
+      "unidentified_sales_lines": 10003,
+      "units_sold": 300296
+    },
+    "negatives": {
+      "corrupted_database": "rejected",
+      "existing_restore_root": "rejected",
+      "interrupted_before_pointer": "rejected",
+      "wrong_receipt": "rejected"
+    },
+    "receipt_sha256": "87a5d9d587c7662d16da970e975cf765514ad67466a452315a861f312fb33e0a",
+    "release_id": "gov-3c300965b849e158b353a38b5f5eda90757f425c09398137dcfb7e9befa995be",
+    "restore_plus_service_smoke_seconds": 1.1786,
+    "restore_seconds": 0.1745,
+    "rpo_scope": "latest backed-up governed release",
+    "rto_lab_budget_seconds": 900,
+    "service_smoke": {
+      "access_log_disabled": true,
+      "authorized": {
+        "net_sales": "2749671.69",
+        "release_id": "gov-3c300965b849e158b353a38b5f5eda90757f425c09398137dcfb7e9befa995be",
+        "sales_lines": 7461,
+        "store_id": "S01"
+      },
+      "host": "127.0.0.1",
+      "lifespan_cleanup": true,
+      "secret_redaction_verified": true,
+      "signing_key_removed": true,
+      "source_unchanged": true,
+      "status_codes": [
+        200,
+        401,
+        403
+      ],
+      "transport": "real TCP loopback HTTP"
+    },
+    "source_unchanged": true,
+    "watermark": "2026-01-27T00:00:00+00:00"
+  },
+  "reliability": {
+    "alert_cleared_after_100_sequential_successes": true,
+    "first_query_after_restart": {
+      "net_sales": "2749671.69",
+      "release_id": "gov-3c300965b849e158b353a38b5f5eda90757f425c09398137dcfb7e9befa995be",
+      "sales_lines": 7461,
+      "store_id": "S01"
+    },
+    "metrics_reset_verified": true,
+    "overload_alert_activated": true,
+    "planned_interruption_probe_status": 0,
+    "release_id": "gov-3c300965b849e158b353a38b5f5eda90757f425c09398137dcfb7e9befa995be",
+    "restart_lab_budget_seconds": 15,
+    "restart_seconds": 0.5889,
+    "scope": "local synthetic service; no production SLO or cgroup proof",
+    "secret_redaction_verified": true,
+    "server_metrics_reconciled": true,
+    "source_unchanged": true,
+    "stages": [
+      {
+        "all_p50_ms": 3.809,
+        "all_p95_ms": 6.698,
+        "concurrent_clients": 1,
+        "elapsed_seconds": 0.1668,
+        "requests": 40,
+        "requests_per_second": 239.84,
+        "rss_bytes_at_phase_end": 101597184,
+        "status_counts": {
+          "200": 40
+        },
+        "success_p95_ms": 6.698,
+        "successful_requests_per_second": 239.84
+      },
+      {
+        "all_p50_ms": 4.764,
+        "all_p95_ms": 12.348,
+        "concurrent_clients": 4,
+        "elapsed_seconds": 0.1885,
+        "requests": 120,
+        "requests_per_second": 636.56,
+        "rss_bytes_at_phase_end": 101859328,
+        "status_counts": {
+          "200": 26,
+          "503": 94
+        },
+        "success_p95_ms": 16.936,
+        "successful_requests_per_second": 137.92
+      },
+      {
+        "all_p50_ms": 9.123,
+        "all_p95_ms": 16.081,
+        "concurrent_clients": 8,
+        "elapsed_seconds": 0.1697,
+        "requests": 120,
+        "requests_per_second": 707.34,
+        "rss_bytes_at_phase_end": 102121472,
+        "status_counts": {
+          "200": 23,
+          "503": 97
+        },
+        "success_p95_ms": 17.528,
+        "successful_requests_per_second": 135.57
+      }
+    ],
+    "test_model": "closed-loop TCP loopback, fixed request counts, no retries, no container",
+    "unexpected_statuses_or_transport_errors_during_load": 0,
+    "warmup_requests": 5
+  },
+  "stages": [
+    {
+      "command": [
+        "./data/ch09_runtime/core/bin/python",
+        "./scripts/capstone.py",
+        "--check-lock",
+        "./requirements.lock"
+      ],
+      "exit_code": 0,
+      "log": "logs/core_lock.log",
+      "name": "core_lock",
+      "seconds": 0.215,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/api/bin/python",
+        "./scripts/capstone.py",
+        "--check-lock",
+        "./requirements-api.lock"
+      ],
+      "exit_code": 0,
+      "log": "logs/api_lock.log",
+      "name": "api_lock",
+      "seconds": 0.165,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/core/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "log": "logs/core_dependencies.log",
+      "name": "core_dependencies",
+      "seconds": 0.469,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/api/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "log": "logs/api_dependencies.log",
+      "name": "api_dependencies",
+      "seconds": 0.315,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/core/bin/python",
+        "-c",
+        "import duckdb; c=duckdb.connect(); c.execute('SET autoinstall_known_extensions=false; SET allow_unsigned_extensions=false; LOAD ducklake; LOAD iceberg'); print(c.execute(\"SELECT extension_name,extension_version FROM duckdb_extensions() WHERE extension_name IN ('ducklake','iceberg') AND loaded ORDER BY 1\").fetchall())"
+      ],
+      "exit_code": 0,
+      "log": "logs/extension_preflight.log",
+      "name": "extension_preflight",
+      "seconds": 0.374,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/core/bin/python",
+        "fixtures/generate.py",
+        "--rows",
+        "100000",
+        "--seed",
+        "42",
+        "--output",
+        "./data/ch10_capstone_run/raw"
+      ],
+      "exit_code": 0,
+      "log": "logs/fixture.log",
+      "name": "fixture",
+      "seconds": 1.269,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/core/bin/python",
+        "scripts/validate_fixture.py",
+        "--input",
+        "./data/ch10_capstone_run/raw"
+      ],
+      "exit_code": 0,
+      "log": "logs/fixture_quality.log",
+      "name": "fixture_quality",
+      "seconds": 0.819,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/core/bin/python",
+        "tests/test_ch06_governed.py",
+        "--input",
+        "./data/ch10_capstone_run/raw",
+        "--output",
+        "./data/ch10_capstone_run/pipeline"
+      ],
+      "exit_code": 0,
+      "log": "logs/pipeline.log",
+      "name": "pipeline",
+      "seconds": 73.789,
+      "status": "passed"
+    },
+    {
+      "name": "cross_engine_lineage",
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/core/bin/python",
+        "tests/test_lakehouse_release.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--output",
+        "./data/ch10_capstone_run/lakehouse_checks"
+      ],
+      "exit_code": 0,
+      "log": "logs/lakehouse.log",
+      "name": "lakehouse",
+      "seconds": 28.732,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/core/bin/python",
+        "scripts/performance_gate.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--lakehouse-root",
+        "./data/ch10_capstone_run/lakehouse_checks/lakehouse",
+        "--output",
+        "./data/ch10_capstone_run/performance"
+      ],
+      "exit_code": 0,
+      "log": "logs/performance.log",
+      "name": "performance",
+      "seconds": 28.462,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/api/bin/python",
+        "tests/test_ch09_security.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--output",
+        "./data/ch10_capstone_run/engine_security"
+      ],
+      "exit_code": 0,
+      "log": "logs/engine_security.log",
+      "name": "engine_security",
+      "seconds": 0.496,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/api/bin/python",
+        "tests/test_api.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--output",
+        "./data/ch10_capstone_run/api"
+      ],
+      "exit_code": 0,
+      "log": "logs/api.log",
+      "name": "api",
+      "seconds": 1.125,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/api/bin/python",
+        "tests/test_ch09_integrated.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--output",
+        "./data/ch10_capstone_run/pinned_readers"
+      ],
+      "exit_code": 0,
+      "log": "logs/pinned_readers.log",
+      "name": "pinned_readers",
+      "seconds": 5.554,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/api/bin/python",
+        "tests/test_alerts.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--output",
+        "./data/ch10_capstone_run/alerts"
+      ],
+      "exit_code": 0,
+      "log": "logs/alerts.log",
+      "name": "alerts",
+      "seconds": 0.315,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/api/bin/python",
+        "tests/test_ch09_diagnostics.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--output",
+        "./data/ch10_capstone_run/service_diagnostics"
+      ],
+      "exit_code": 0,
+      "log": "logs/service_diagnostics.log",
+      "name": "service_diagnostics",
+      "seconds": 0.616,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/api/bin/python",
+        "tests/test_recovery.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--output",
+        "./data/ch10_capstone_run/recovery"
+      ],
+      "exit_code": 0,
+      "log": "logs/recovery.log",
+      "name": "recovery",
+      "seconds": 1.884,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/api/bin/python",
+        "scripts/upgrade_rehearsal.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--output",
+        "./data/ch10_capstone_run/upgrade"
+      ],
+      "exit_code": 0,
+      "log": "logs/upgrade.log",
+      "name": "upgrade",
+      "seconds": 1.683,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/api/bin/python",
+        "tests/test_ch10_reliability.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--output",
+        "./data/ch10_capstone_run/reliability"
+      ],
+      "exit_code": 0,
+      "log": "logs/reliability.log",
+      "name": "reliability",
+      "seconds": 2.629,
+      "status": "passed"
+    },
+    {
+      "command": [
+        "./data/ch09_runtime/core/bin/python",
+        "tests/test_ch10_deployment.py",
+        "--governed-root",
+        "./data/ch10_capstone_run/pipeline/governed",
+        "--output",
+        "./data/ch10_capstone_run/staged_serving",
+        "--api-python",
+        "./data/ch09_runtime/api/bin/python"
+      ],
+      "exit_code": 0,
+      "log": "logs/staged_serving.log",
+      "name": "staged_serving",
+      "seconds": 1.327,
+      "status": "passed"
+    }
+  ],
+  "status": "passed_local"
+}

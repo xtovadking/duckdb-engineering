@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "subjects": {
+    "analyst-north": ["S01"],
+    "analyst-south": ["S02"],
+    "retail-manager": ["S01", "S02", "S03", "S04"]
+  },
+  "max_date_span_days": 31
+}

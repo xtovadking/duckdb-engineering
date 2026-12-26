@@ -1,0 +1,336 @@
+{
+  "after_restart": {
+    "api_lock_reinstall": "passed",
+    "commands": [
+      "python tests/test_api.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch09_runtime/api_final",
+      "python tests/test_alerts.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch09_runtime/alerts_final",
+      "python tests/test_api_loopback.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch09_runtime/loopback_final",
+      "python tests/test_ch09_security.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch09_runtime/security_regression"
+    ],
+    "final_runs": {
+      "alerts_final": {
+        "exit": 0,
+        "result": {
+          "alert_transition_and_recovery": true,
+          "fresh_exit": 0,
+          "freshness_synthetic_clock": true,
+          "simulated_api_latency_and_error_inputs": true,
+          "stale_exit": 2,
+          "unavailable_exit": 1,
+          "unknown_log_field_rejected": true,
+          "verified_release_observations": [
+            {
+              "batch_id": "c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef",
+              "duration_ms": 186.385,
+              "event": "release_observed",
+              "inventory_movement_count": 100323,
+              "outcome": "verified",
+              "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+              "run_id": "manual__second",
+              "sales_line_count": 100001,
+              "timestamp": "2026-12-25T00:08:51.290196+00:00",
+              "watermark": "2026-01-27T00:00:00+00:00",
+              "watermark_age_seconds": 3600.0
+            },
+            {
+              "batch_id": "c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef",
+              "duration_ms": 50.55,
+              "event": "release_observed",
+              "inventory_movement_count": 100323,
+              "outcome": "verified",
+              "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+              "run_id": "manual__second",
+              "sales_line_count": 100001,
+              "timestamp": "2026-12-25T00:08:51.341223+00:00",
+              "watermark": "2026-01-27T00:00:00+00:00",
+              "watermark_age_seconds": 172800.0
+            }
+          ]
+        }
+      },
+      "api_final": {
+        "exit": 0,
+        "result": {
+          "authorized": {
+            "net_sales": "2749671.69",
+            "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+            "sales_lines": 7461,
+            "store_id": "S01"
+          },
+          "error_alert": true,
+          "lifespan_cleanup": true,
+          "query_events": 14,
+          "redaction_verified": true,
+          "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+          "request_events": 37,
+          "simulated_controls": [
+            "held query for capacity rejection",
+            "injected application exception"
+          ],
+          "source_unchanged": true,
+          "status_codes": {
+            "authorized": 200,
+            "bad_signature": 401,
+            "capacity_busy": 503,
+            "cross_store": 403,
+            "excess_lifetime": 401,
+            "expired": 401,
+            "future_nbf": 401,
+            "health": 200,
+            "injected_path": 403,
+            "injected_query_failure": 500,
+            "invalid_date": 422,
+            "malformed_token": 401,
+            "metrics_authorized": 200,
+            "metrics_denied": 403,
+            "metrics_missing_token": 401,
+            "missing_exp": 401,
+            "missing_token": 401,
+            "monitor_no_sales": 403,
+            "overlong_range": 422,
+            "recovered": 200,
+            "reversed_date": 422,
+            "unknown_route": 404,
+            "unknown_subject": 403,
+            "wrong_alg": 401,
+            "wrong_audience": 401,
+            "wrong_issuer": 401
+          },
+          "transport": "FastAPI TestClient ASGI"
+        }
+      },
+      "loopback_final": {
+        "exit": 0,
+        "result": {
+          "access_log_disabled": true,
+          "authorized": {
+            "net_sales": "2749671.69",
+            "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+            "sales_lines": 7461,
+            "store_id": "S01"
+          },
+          "host": "127.0.0.1",
+          "lifespan_cleanup": true,
+          "secret_redaction_verified": true,
+          "signing_key_removed": true,
+          "source_unchanged": true,
+          "status_codes": [
+            200,
+            401,
+            403
+          ],
+          "transport": "real TCP loopback HTTP"
+        }
+      },
+      "security_regression": {
+        "exit": 0,
+        "result": {
+          "authorized_result": [
+            7461,
+            "2749671.69"
+          ],
+          "bound_injection_returned_zero": true,
+          "created_external_files": false,
+          "duckdb": "2.0.1",
+          "empty_result": [
+            0,
+            "0.00"
+          ],
+          "manifest_sha256": "f1a5267a9701bf1ff45ada80cec6241a3d12bcaa6600158317e2de0449dabd8e",
+          "raw_engine_not_per_subject_authorized": true,
+          "rejections": {
+            "attach": "PermissionException",
+            "cross_store": "PermissionError",
+            "extension_load": "PermissionException",
+            "external_access_change": "InvalidInputException",
+            "file_export": "PermissionException",
+            "file_read": "PermissionException",
+            "injection_store": "PermissionError",
+            "overlong_dates": "ValueError",
+            "persistent_write": "InvalidInputException",
+            "resource_change": "InvalidInputException",
+            "reversed_dates": "ValueError",
+            "unknown_subject": "PermissionError"
+          },
+          "release": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+          "settings": {
+            "access_mode": "read_only",
+            "allow_community_extensions": "false",
+            "allow_extension_repositories": "forbidden",
+            "allow_persistent_secrets": "false",
+            "allow_unredacted_secrets": "false",
+            "allow_unsigned_extensions": "false",
+            "autoinstall_known_extensions": "false",
+            "autoload_known_extensions": "false",
+            "enable_external_access": "false",
+            "lock_configuration": "true",
+            "max_temp_directory_size": "244.1 MiB",
+            "memory_limit": "488.2 MiB",
+            "threads": "2"
+          },
+          "source_unchanged": true
+        }
+      }
+    },
+    "full_final_revision_rerun": "passed on rebuilt, logically equivalent governed release",
+    "governed_metrics": {
+      "gross_sales": "38247838.63",
+      "inventory_before_cutoff": 67091,
+      "inventory_movement_count": 100323,
+      "inventory_on_hand": 21713,
+      "net_sales": "36336397.55",
+      "order_count": 33335,
+      "sales_before_cutoff": "1577710.85",
+      "sales_line_count": 100001,
+      "store_S01_net": "9075174.80",
+      "store_S02_net": "9140111.99",
+      "store_S03_net": "9159808.62",
+      "store_S04_net": "8961302.14",
+      "total_discount": "1911441.08",
+      "unidentified_sales_lines": 10003,
+      "units_sold": 300296
+    },
+    "linux_process_collector_poc": "passed RSS and CPU series observed",
+    "pip_check": "passed",
+    "py_compile": "passed",
+    "rebuild_acceptance": "PASS real Chapter 6 five-stage local workflow, dbt 50 checks, readiness/hash/contending writer/stale input/retry/cross-run idempotency and old-reader stability",
+    "rebuild_commands": [
+      "python -m pip install -r requirements.lock",
+      "python fixtures/generate.py --rows 100000 --seed 42 --output data/ch09_runtime/raw",
+      "python tests/test_ch06_governed.py --input data/ch09_runtime/raw --output data/ch09_runtime/governed_acceptance",
+      "python -m pip install -r requirements-api.lock"
+    ],
+    "restored_source": {
+      "manifest_sha256": "f1a5267a9701bf1ff45ada80cec6241a3d12bcaa6600158317e2de0449dabd8e",
+      "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e"
+    },
+    "retained_sha256": {
+      "benchmarks/reference/ch09_api/alerts_final/alert_evidence.json": "656d15646e3e0add592d547eea8a6918d31c05385a0bbaa7f72d651abf32537f",
+      "benchmarks/reference/ch09_api/alerts_final/events.jsonl": "c9ca21b11243496ce7002d34661311d3a81ebf8d13a344c7444409a0145e9f92",
+      "benchmarks/reference/ch09_api/api_final/api_evidence.json": "6031fdbec1691287ee7cb85cc0f8b2b6fbdcc2a8e57f7735eb64ebb52cf0768c",
+      "benchmarks/reference/ch09_api/api_final/events.jsonl": "68a49abf1bb45079d6a67f95867ce228fdf680486668ad10365b2cebb7420c30",
+      "benchmarks/reference/ch09_api/api_final/metrics.txt": "e6f36a6e345695fcc6f34557a3d03c14fd690ce19914e2ab2f60ae5b60dc488d",
+      "benchmarks/reference/ch09_api/loopback_final/loopback_evidence.json": "498224e5f2b97755910d4ac9d89783b3465d9237bbae43d6bb091acec5128273",
+      "benchmarks/reference/ch09_api/loopback_final/server.log": "a7b6cfa01db580c8d14cff42717ccc498b514b1ef2c6361afba30fc0af9246b4",
+      "benchmarks/reference/ch09_api/security_regression/security_evidence.json": "9f5995268f86e2f282089aa3a075b7a5edc02460779a3fc89f67c9d77ad134a7"
+    }
+  },
+  "artifacts_sha256": {
+    "api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api/auth.py": "5fccf0148c0f8e6264a775bfc6262efbca4ac4e5fa19fa6627538fe2a5f4c70f",
+    "api/issue_lab_token.py": "d7943b35b7660df9f59ae642d8b837341756297b785fe6a0cb5c46fd00d667f3",
+    "api/main.py": "08ea662d07c404a2661f687482734541645a24cc73e5e201cded2cba517cf994",
+    "api/telemetry.py": "306866b28341e0ecc8dc3a9b40298b1e00c2bc6dea34cb1887aaba1a9c4d5b1a",
+    "ops/runbook.md": "6729dff577ab7db5786f1d76eea58f8219b815dbe4ae4ccb352e14445537f464",
+    "requirements-api.in": "71607c9bb7682c92bc43eff7472b5dcd0b3bc2dc644cb8cc667848fa891b04c3",
+    "requirements-api.lock": "419c082ff292714263fb1ed5c1a1b232b58bd7199bb8c1f7b0b9d21b9bfad6ed",
+    "scripts/governed_release.py": "5e28ec0f5c1b7f17240534464abc0abd2147f46a98f34940e927a09f16c05ee6",
+    "scripts/monitor_release.py": "d3966535a3b22ba74652f6c1addd68b2f254f601565c1e5360b6370f5d2dd719",
+    "scripts/telemetry.py": "6133da84e2db81deffdc8e325e0afcb44ab9ef53c0b59f19b2aef85643ba61be",
+    "tests/test_alerts.py": "9626974c01d84c9f9bf9ed59b8c3b384de267e383161b5f236f4ef29f20803bb",
+    "tests/test_api.py": "4ea91cbc5f2e5e5ecddb3c38db9c15936efa9aaf6b70687a8e7aacd13c0b4046",
+    "tests/test_api_loopback.py": "224eebff17acaad219735fb54709f8df7f22560d9736b79e931d4309f17b9fa3"
+  },
+  "initial_executions": [
+    {
+      "authorized": {
+        "net_sales": "2749671.69",
+        "release_id": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+        "sales_lines": 7461,
+        "store_id": "S01"
+      },
+      "command": "python tests/test_api.py --governed-root /tmp/edap-governed-v3Ek/governed --output <fresh>/api",
+      "error_alert": true,
+      "exit": 0,
+      "lifespan_cleanup": true,
+      "query_events": 14,
+      "redaction_verified": true,
+      "request_events": 37,
+      "simulated_controls": [
+        "held query",
+        "injected application exception"
+      ],
+      "source_unchanged": true,
+      "status_codes": {
+        "authorized": 200,
+        "bad_signature": 401,
+        "capacity_busy": 503,
+        "cross_store": 403,
+        "excess_lifetime": 401,
+        "expired": 401,
+        "future_nbf": 401,
+        "health": 200,
+        "injected_path": 403,
+        "injected_query_failure": 500,
+        "invalid_date": 422,
+        "malformed_token": 401,
+        "metrics_authorized": 200,
+        "metrics_denied": 403,
+        "metrics_missing_token": 401,
+        "missing_exp": 401,
+        "missing_token": 401,
+        "monitor_no_sales": 403,
+        "overlong_range": 422,
+        "recovered": 200,
+        "reversed_date": 422,
+        "unknown_route": 404,
+        "unknown_subject": 403,
+        "wrong_alg": 401,
+        "wrong_audience": 401,
+        "wrong_issuer": 401
+      },
+      "transport": "ASGI TestClient"
+    },
+    {
+      "alert_transition_and_recovery": true,
+      "batch_id": "c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef",
+      "command": "python tests/test_alerts.py --governed-root /tmp/edap-governed-v3Ek/governed --output <fresh>/alerts",
+      "exit": 0,
+      "fresh_age_seconds": 3600,
+      "fresh_exit": 0,
+      "freshness_synthetic_clock": true,
+      "run_id": "manual__second",
+      "simulated_api_latency_and_error_inputs": true,
+      "stale_age_seconds": 172800,
+      "stale_exit": 2,
+      "unavailable_exit": 1,
+      "unknown_log_field_rejected": true,
+      "verified_inventory_movements": 100323,
+      "verified_sales_lines": 100001,
+      "watermark": "2026-01-27T00:00:00+00:00"
+    },
+    {
+      "authorized": {
+        "net_sales": "2749671.69",
+        "release_id": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+        "sales_lines": 7461,
+        "store_id": "S01"
+      },
+      "command": "python tests/test_api_loopback.py --governed-root /tmp/edap-governed-v3Ek/governed --output <fresh>/loopback",
+      "exit": 0,
+      "lifespan_cleanup": true,
+      "redaction_verified": true,
+      "signing_key_removed": true,
+      "source_unchanged": true,
+      "status_codes": [
+        200,
+        401,
+        403
+      ],
+      "transport": "real TCP loopback HTTP"
+    }
+  ],
+  "limits": "Local trusted HS256 lab only, no IdP/TLS/production load/cancellation/container/network/IAM tests, no external metrics scrape or actual notification delivery. Synthetic freshness and latency thresholds not measured production outcomes. No secret saved. Full final-revision local integration rerun passed after rebuilding the fixture; source manifest differs, exact outputs and KPIs reconcile.",
+  "provenance": "Transcribed summary of executed tool results before execution environment restarted; raw temporary logs lost. No invented measurements. Subsequent final-revision evidence recorded separately if available.",
+  "source_manifest_sha256": "e36f54722dba031ea28bd65dc192356811379ac2320b966fc54ed220e70c96df",
+  "source_release": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+  "versions": {
+    "PyJWT": "2.15.1",
+    "duckdb": "2.0.1",
+    "fastapi": "0.168.4",
+    "httpx2": "2.18.2",
+    "prometheus-client": "0.27.0",
+    "python": "3.12.16",
+    "uvicorn": "0.58.0"
+  }
+}

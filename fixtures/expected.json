@@ -1,0 +1,7 @@
+{
+  "illustrative_case": {
+    "sales_lines":[{"order_id":"O1001","line_number":1,"quantity":2,"unit_price":"25.00","discount_amount":"5.00"},{"order_id":"O1001","line_number":2,"quantity":1,"unit_price":"15.00","discount_amount":"0.00"}],
+    "inventory_movements":[{"movement_id":"M1","quantity_delta":10},{"movement_id":"M2","quantity_delta":-2}],
+    "expected":{"gross_sales":"65.00","net_sales":"60.00","units_sold":3,"order_count":1,"inventory_on_hand":8}
+  }
+}

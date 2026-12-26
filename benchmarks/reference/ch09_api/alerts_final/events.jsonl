@@ -1,0 +1,9 @@
+{"active":true,"alert":"high_p95_latency","event":"alert_transition","timestamp":"2026-12-25T00:08:51.102575+00:00"}
+{"active":true,"alert":"high_error_rate","event":"alert_transition","timestamp":"2026-12-25T00:08:51.102719+00:00"}
+{"active":false,"alert":"high_error_rate","event":"alert_transition","timestamp":"2026-12-25T00:08:51.102797+00:00"}
+{"active":false,"alert":"high_p95_latency","event":"alert_transition","timestamp":"2026-12-25T00:08:51.103486+00:00"}
+{"batch_id":"c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef","duration_ms":186.385,"event":"release_observed","inventory_movement_count":100323,"outcome":"verified","release_id":"gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e","run_id":"manual__second","sales_line_count":100001,"timestamp":"2026-12-25T00:08:51.290196+00:00","watermark":"2026-01-27T00:00:00+00:00","watermark_age_seconds":3600.0}
+{"active":false,"event":"release_freshness_alert","limit_seconds":86400,"simulated_clock":true,"timestamp":"2026-12-25T00:08:51.290600+00:00","watermark_age_seconds":3600.0}
+{"batch_id":"c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef","duration_ms":50.55,"event":"release_observed","inventory_movement_count":100323,"outcome":"verified","release_id":"gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e","run_id":"manual__second","sales_line_count":100001,"timestamp":"2026-12-25T00:08:51.341223+00:00","watermark":"2026-01-27T00:00:00+00:00","watermark_age_seconds":172800.0}
+{"active":true,"event":"release_freshness_alert","limit_seconds":86400,"simulated_clock":true,"timestamp":"2026-12-25T00:08:51.343147+00:00","watermark_age_seconds":172800.0}
+{"duration_ms":0.088,"error_code":"RELEASE_VERIFICATION_FAILED","event":"release_check_failed","outcome":"error","timestamp":"2026-12-25T00:08:51.343398+00:00"}

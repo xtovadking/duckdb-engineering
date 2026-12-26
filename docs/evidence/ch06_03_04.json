@@ -1,0 +1,1140 @@
+{
+  "runtime": {
+    "python": "3.12.16",
+    "duckdb": "2.0.1",
+    "dbt-core": "1.12.8",
+    "dbt-duckdb": "1.12.0",
+    "airflow": "3.4.1 candidate, not installed or executed"
+  },
+  "seed": {
+    "expected_changes": {
+      "fact_inventory_movements": {
+        "inserts": 1,
+        "updates": 1
+      },
+      "fact_sales": {
+        "inserts": 1,
+        "updates": 2
+      }
+    },
+    "input_release_id": "batch-c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef",
+    "seed_manifest_sha256": "cab43a5a7a4085581b731ca0f581354fb749aa29dd9c05c91d3fae6365be2b4b",
+    "seed_release_id": "baseline"
+  },
+  "fresh_build_results": [
+    {
+      "artifact": "run_results_1.json",
+      "sha256": "8a59b3a20dcde9544b6dc824183a6c0ea7b62dcc8d5bf8a079e68d57ab738885",
+      "results": [
+        {
+          "unique_id": "model.edap_analytics.stg_customers",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_inventory_movements",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_products",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_sales_lines",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_stores",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_suppliers",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_customer",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.int_inventory_events",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.int_sales_enriched",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_store",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_product",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_customer_customer_id.9775012dfc",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_customer_customer_id.b42affccd1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "model.edap_analytics.fact_inventory_movements",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.fact_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_store_store_id.8cb7c6ace0",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_store_store_id.90e408e197",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_product_product_id.02b1f06816",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_product_product_id.46495bf7fe",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.fact_inventory_movements_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_movement_date.2f5a37cb31",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_movement_id.15c7ef2739",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_product_id.6d3a9c24ee",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_store_id.bd164a9ec4",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_product_id__product_id__ref_dim_product_.a0532cc0c0",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_store_id__store_id__ref_dim_store_.8dd57b03a7",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_fact_inventory_movements_movement_id.23092ba8f1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.fact_sales_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_line_number.6725d0a518",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_net_sales.0d819f9cf6",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_order_id.f6f073d70b",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_product_id.39101802a8",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_sales_date.b9941c8fee",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_store_id.bb98900ae3",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_customer_id__customer_id__ref_dim_customer_.bcf71bd919",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_product_id__product_id__ref_dim_product_.b833249307",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_store_id__store_id__ref_dim_store_.09b65f45bf",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.sales_amounts_valid",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.sales_line_grain",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "model.edap_analytics.inventory_balance_by_store_product",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.business_kpis",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.category_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.daily_store_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_date",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.store_product_summary",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.business_kpis_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_date_date_key.881d0a31b6",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_movement_date__date_key__ref_dim_date_.d8b937ecb1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_sales_date__date_key__ref_dim_date_.730a8bc7b8",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_date_date_key.0869fd48f9",
+          "status": "pass",
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "artifact": "run_results_2.json",
+      "sha256": "1aac2b09f66d046c36281ea0607c8c1e5dc66cefa7eb7aae746d3c3520327c06",
+      "results": [
+        {
+          "unique_id": "model.edap_analytics.stg_customers",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_inventory_movements",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_products",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_sales_lines",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_stores",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_suppliers",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_customer",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.int_inventory_events",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.int_sales_enriched",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_store",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_product",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_customer_customer_id.9775012dfc",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_customer_customer_id.b42affccd1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "model.edap_analytics.fact_inventory_movements",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.fact_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_store_store_id.8cb7c6ace0",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_store_store_id.90e408e197",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_product_product_id.02b1f06816",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_product_product_id.46495bf7fe",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.fact_inventory_movements_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_movement_date.2f5a37cb31",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_movement_id.15c7ef2739",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_product_id.6d3a9c24ee",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_store_id.bd164a9ec4",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_product_id__product_id__ref_dim_product_.a0532cc0c0",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_store_id__store_id__ref_dim_store_.8dd57b03a7",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_fact_inventory_movements_movement_id.23092ba8f1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.fact_sales_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_line_number.6725d0a518",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_net_sales.0d819f9cf6",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_order_id.f6f073d70b",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_product_id.39101802a8",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_sales_date.b9941c8fee",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_store_id.bb98900ae3",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_customer_id__customer_id__ref_dim_customer_.bcf71bd919",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_product_id__product_id__ref_dim_product_.b833249307",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_store_id__store_id__ref_dim_store_.09b65f45bf",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.sales_amounts_valid",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.sales_line_grain",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "model.edap_analytics.inventory_balance_by_store_product",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.business_kpis",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.category_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.daily_store_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_date",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.store_product_summary",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.business_kpis_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_date_date_key.881d0a31b6",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_movement_date__date_key__ref_dim_date_.d8b937ecb1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_sales_date__date_key__ref_dim_date_.730a8bc7b8",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_date_date_key.0869fd48f9",
+          "status": "pass",
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "artifact": "run_results_negative.json",
+      "sha256": "0d0558e06cbb1503cbf0fdaaaca29186c6fd51c194a5ddb3ca55ef9ccbdcd3d3",
+      "results": [
+        {
+          "unique_id": "test.edap_analytics.sales_line_grain",
+          "status": "fail",
+          "failures": 1
+        }
+      ]
+    }
+  ],
+  "seeded_build_results": [
+    {
+      "artifact": "run_results_1.json",
+      "sha256": "f1e245dc4e723a6dcbd379db792a284b2431ee32b1a988189a49f315b1518ae7",
+      "results": [
+        {
+          "unique_id": "model.edap_analytics.stg_customers",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_inventory_movements",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_products",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_sales_lines",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_stores",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_suppliers",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_customer",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.int_inventory_events",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.int_sales_enriched",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_store",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_product",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_customer_customer_id.9775012dfc",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_customer_customer_id.b42affccd1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "model.edap_analytics.fact_inventory_movements",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.fact_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_store_store_id.8cb7c6ace0",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_store_store_id.90e408e197",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_product_product_id.02b1f06816",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_product_product_id.46495bf7fe",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.fact_inventory_movements_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_movement_date.2f5a37cb31",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_movement_id.15c7ef2739",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_product_id.6d3a9c24ee",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_store_id.bd164a9ec4",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_product_id__product_id__ref_dim_product_.a0532cc0c0",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_store_id__store_id__ref_dim_store_.8dd57b03a7",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_fact_inventory_movements_movement_id.23092ba8f1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.fact_sales_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_line_number.6725d0a518",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_net_sales.0d819f9cf6",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_order_id.f6f073d70b",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_product_id.39101802a8",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_sales_date.b9941c8fee",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_store_id.bb98900ae3",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_customer_id__customer_id__ref_dim_customer_.bcf71bd919",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_product_id__product_id__ref_dim_product_.b833249307",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_store_id__store_id__ref_dim_store_.09b65f45bf",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.sales_amounts_valid",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.sales_line_grain",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "model.edap_analytics.inventory_balance_by_store_product",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.business_kpis",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.category_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.daily_store_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_date",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.store_product_summary",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.business_kpis_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_date_date_key.881d0a31b6",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_movement_date__date_key__ref_dim_date_.d8b937ecb1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_sales_date__date_key__ref_dim_date_.730a8bc7b8",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_date_date_key.0869fd48f9",
+          "status": "pass",
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "artifact": "run_results_2.json",
+      "sha256": "717ccac5d24d1a7a65dd55f3ee722868aecbd693ff9848872b738cfc861b5a7f",
+      "results": [
+        {
+          "unique_id": "model.edap_analytics.stg_customers",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_inventory_movements",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_products",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_sales_lines",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_stores",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.stg_suppliers",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_customer",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.int_inventory_events",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.int_sales_enriched",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_store",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_product",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_customer_customer_id.9775012dfc",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_customer_customer_id.b42affccd1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "model.edap_analytics.fact_inventory_movements",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.fact_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_store_store_id.8cb7c6ace0",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_store_store_id.90e408e197",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_product_product_id.02b1f06816",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_product_product_id.46495bf7fe",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.fact_inventory_movements_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_movement_date.2f5a37cb31",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_movement_id.15c7ef2739",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_product_id.6d3a9c24ee",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_inventory_movements_store_id.bd164a9ec4",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_product_id__product_id__ref_dim_product_.a0532cc0c0",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_store_id__store_id__ref_dim_store_.8dd57b03a7",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_fact_inventory_movements_movement_id.23092ba8f1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.fact_sales_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_line_number.6725d0a518",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_net_sales.0d819f9cf6",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_order_id.f6f073d70b",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_product_id.39101802a8",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_sales_date.b9941c8fee",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_fact_sales_store_id.bb98900ae3",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_customer_id__customer_id__ref_dim_customer_.bcf71bd919",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_product_id__product_id__ref_dim_product_.b833249307",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_store_id__store_id__ref_dim_store_.09b65f45bf",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.sales_amounts_valid",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.sales_line_grain",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "model.edap_analytics.inventory_balance_by_store_product",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.business_kpis",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.category_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.daily_store_sales",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.dim_date",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "model.edap_analytics.store_product_summary",
+          "status": "success",
+          "failures": null
+        },
+        {
+          "unique_id": "test.edap_analytics.business_kpis_reconcile",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.not_null_dim_date_date_key.881d0a31b6",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_inventory_movements_movement_date__date_key__ref_dim_date_.d8b937ecb1",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.relationships_fact_sales_sales_date__date_key__ref_dim_date_.730a8bc7b8",
+          "status": "pass",
+          "failures": 0
+        },
+        {
+          "unique_id": "test.edap_analytics.unique_dim_date_date_key.0869fd48f9",
+          "status": "pass",
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "artifact": "run_results_bad_contract.json",
+      "sha256": "7e2e5a08b01eb392a5c1b29c433a5aeed4f1bfbb1eb9f6cad42dfa47b615c3d5",
+      "results": [
+        {
+          "unique_id": "model.edap_analytics.fact_sales",
+          "status": "error",
+          "failures": null
+        }
+      ]
+    }
+  ],
+  "incremental_output": [
+    "{'input_release_id': 'batch-c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef', 'seed_release_id': 'baseline', 'seed_manifest_sha256': 'cab43a5a7a4085581b731ca0f581354fb749aa29dd9c05c91d3fae6365be2b4b', 'expected_changes': {'fact_sales': {'inserts': 1, 'updates': 2}, 'fact_inventory_movements': {'inserts': 1, 'updates': 1}}}",
+    "14:46:25  Done. PASS=50 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=50",
+    "PASS 11 marts, 15 metrics {'sales_line_count': 100001, 'gross_sales': Decimal('38247838.63'), 'total_discount': Decimal('1911441.08'), 'net_sales': Decimal('36336397.55'), 'units_sold': 300296, 'order_count': 33335, 'unidentified_sales_lines': 10003, 'inventory_movement_count': 100323, 'inventory_on_hand': 21713, 'store_S04_net': Decimal('8961302.14'), 'store_S03_net': Decimal('9159808.62'), 'store_S02_net': Decimal('9140111.99'), 'store_S01_net': Decimal('9075174.80'), 'sales_before_cutoff': Decimal('1577710.85'), 'inventory_before_cutoff': 67091}",
+    "14:46:32  Done. PASS=50 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=50",
+    "PASS 11 marts, 15 metrics {'sales_line_count': 100001, 'gross_sales': Decimal('38247838.63'), 'total_discount': Decimal('1911441.08'), 'net_sales': Decimal('36336397.55'), 'units_sold': 300296, 'order_count': 33335, 'unidentified_sales_lines': 10003, 'inventory_movement_count': 100323, 'inventory_on_hand': 21713, 'store_S04_net': Decimal('8961302.14'), 'store_S02_net': Decimal('9140111.99'), 'store_S01_net': Decimal('9075174.80'), 'store_S03_net': Decimal('9159808.62'), 'sales_before_cutoff': Decimal('1577710.85'), 'inventory_before_cutoff': 67091}",
+    "  This model has an enforced contract that failed.",
+    "  | net_sales   | VARCHAR         | DECIMAL(19,2) | data type mismatch |",
+    "14:46:39  Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1",
+    "PASS 11 marts, 15 metrics {'sales_line_count': 100001, 'gross_sales': Decimal('38247838.63'), 'total_discount': Decimal('1911441.08'), 'net_sales': Decimal('36336397.55'), 'units_sold': 300296, 'order_count': 33335, 'unidentified_sales_lines': 10003, 'inventory_movement_count': 100323, 'inventory_on_hand': 21713, 'store_S02_net': Decimal('9140111.99'), 'store_S04_net': Decimal('8961302.14'), 'store_S01_net': Decimal('9075174.80'), 'store_S03_net': Decimal('9159808.62'), 'sales_before_cutoff': Decimal('1577710.85'), 'inventory_before_cutoff': 67091}",
+    "PASS prior release incremental inserts/updates, replay, all 15 metrics and contract rejection"
+  ],
+  "native_merge_log_excerpt": [
+    "    MERGE INTO \"edap\".\"dbt_analytics\".\"fact_inventory_movements\" AS DBT_INTERNAL_DEST",
+    "    MERGE INTO \"edap\".\"dbt_analytics\".\"fact_sales\" AS DBT_INTERNAL_DEST",
+    "    MERGE INTO \"edap\".\"dbt_analytics\".\"fact_inventory_movements\" AS DBT_INTERNAL_DEST",
+    "    MERGE INTO \"edap\".\"dbt_analytics\".\"fact_sales\" AS DBT_INTERNAL_DEST"
+  ],
+  "task_output": [
+    "ValueError: Ingestion not started",
+    "INGESTED batch-c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef UNCHANGED",
+    "INGESTED batch-c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef UNCHANGED",
+    "PREPARED /tmp/edap-workflow-VDmU/ee5c18555448ecbfe5ad07e25c275a271ffb8e071038b6996272a244e469cd35/candidate/edap.duckdb",
+    "PREPARED /tmp/edap-workflow-VDmU/ee5c18555448ecbfe5ad07e25c275a271ffb8e071038b6996272a244e469cd35/candidate/edap.duckdb",
+    "14:47:43  Done. PASS=50 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=50",
+    "TRANSFORMED /tmp/edap-workflow-VDmU/ee5c18555448ecbfe5ad07e25c275a271ffb8e071038b6996272a244e469cd35/candidate/edap.duckdb",
+    "VALIDATED /tmp/edap-workflow-VDmU/ee5c18555448ecbfe5ad07e25c275a271ffb8e071038b6996272a244e469cd35/ready.json",
+    "BlockingIOError: [Errno 11] Resource temporarily unavailable",
+    "ValueError: Run input identity changed",
+    "PASS same-run input identity, competing task rejection, ingest and prepare retries, ready evidence",
+    "ValueError: Build evidence or candidate changed",
+    "14:47:53  Done. PASS=50 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=50",
+    "TRANSFORMED /tmp/edap-workflow-VDmU/ee5c18555448ecbfe5ad07e25c275a271ffb8e071038b6996272a244e469cd35/candidate/edap.duckdb",
+    "VALIDATED /tmp/edap-workflow-VDmU/ee5c18555448ecbfe5ad07e25c275a271ffb8e071038b6996272a244e469cd35/ready.json",
+    "PASS fail-closed validation, safe rebuild, unchanged ingestion and release; scheduler NOT exercised"
+  ],
+  "workflow_ready_receipt": {
+    "batch_dir": "/tmp/edap-acceptance-final-a12w/test/input/batch_02",
+    "batch_id": "c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef",
+    "candidate_sha256": "c0c4adfc008b584f4163526df279d595e167f193ed1715c49ee19a9001bd359c",
+    "input_sha256": "bc99415fd515de041522df25229d2277bf9ef854fa1d5c12ffa457e5cae1c7f0",
+    "manifest_sha256": "02bf77ad089edd59aa1867886f92eb45a3c28bbeb1b26b4907a46589adffce82",
+    "metrics": {
+      "gross_sales": "38247838.63",
+      "inventory_before_cutoff": 67091,
+      "inventory_movement_count": 100323,
+      "inventory_on_hand": 21713,
+      "net_sales": "36336397.55",
+      "order_count": 33335,
+      "sales_before_cutoff": "1577710.85",
+      "sales_line_count": 100001,
+      "store_S01_net": "9075174.80",
+      "store_S02_net": "9140111.99",
+      "store_S03_net": "9159808.62",
+      "store_S04_net": "8961302.14",
+      "total_discount": "1911441.08",
+      "unidentified_sales_lines": 10003,
+      "units_sold": 300296
+    },
+    "release_id": "batch-c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef",
+    "results_sha256": "080dc1c7f3d5e12d0d6f2738d33506035c94d20482dd88282f50dad1246eb8a3",
+    "run_id": "manual__2026-01-27T00:00:00+00:00",
+    "workdir": "/tmp/edap-acceptance-final-a12w/test/pipeline"
+  },
+  "airflow_install_result": "error: connection-timeout\n\n\u00d7 Unable to fetch https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.12.txt\n\u2570\u2500> raw.githubusercontent.com didn't respond within 5.0 seconds\n\nhint: This is probably a temporary issue with the remote server or the network connection. If this error persists, check the network configuration. There may be a firewall or proxy that's preventing the connection.",
+  "dag_static_syntax": "python -m py_compile passed; Airflow parser and scheduler not executed"
+}

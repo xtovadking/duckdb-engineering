@@ -1,0 +1,46 @@
+# Linux local serving profile; no source database, credentials or ingestion writes.
+services:
+  analytics-api:
+    image: "${EDAP_API_IMAGE:-edap-analytics-api:2.0.1}"
+    platform: linux/amd64
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    user: "${EDAP_UID:?Set non-root host UID}:${EDAP_GID:?Set host GID}"
+    environment:
+      EDAP_GOVERNED_ROOT: /releases
+      EDAP_SCRATCH_ROOT: /scratch
+      EDAP_JWT_KEY_FILE: /run/edap-jwt.key
+    volumes:
+      - type: bind
+        source: "${EDAP_GOVERNED_ROOT:?Set absolute verified release root}"
+        target: /releases
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${EDAP_JWT_KEY_FILE:?Set absolute private key file}"
+        target: /run/edap-jwt.key
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - "/scratch:size=384m,mode=0700,uid=${EDAP_UID},gid=${EDAP_GID}"
+      - "/tmp:size=32m,mode=1777"
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    mem_limit: 1g
+    cpus: 2.0
+    pids_limit: 256
+    ports:
+      - "127.0.0.1:${EDAP_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3).status == 200"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 30s

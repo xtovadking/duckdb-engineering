@@ -1,0 +1,69 @@
+{
+  "stages": [
+    {
+      "stage": "initial",
+      "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+      "store_id": "S01",
+      "sales_lines": 1110,
+      "net_sales": "412326.28"
+    },
+    {
+      "stage": "old_reader_after_publish",
+      "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+      "store_id": "S01",
+      "sales_lines": 1110,
+      "net_sales": "412326.28"
+    },
+    {
+      "stage": "invalid_pointer",
+      "startup": "rejected"
+    },
+    {
+      "stage": "old_reader_after_refusal",
+      "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+      "store_id": "S01",
+      "sales_lines": 1110,
+      "net_sales": "412326.28"
+    },
+    {
+      "stage": "replacement",
+      "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "store_id": "S01",
+      "sales_lines": 1110,
+      "net_sales": "412324.28"
+    },
+    {
+      "stage": "new_reader_after_rollback",
+      "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "store_id": "S01",
+      "sales_lines": 1110,
+      "net_sales": "412324.28"
+    },
+    {
+      "stage": "rolled_back",
+      "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+      "store_id": "S01",
+      "sales_lines": 1110,
+      "net_sales": "412326.28"
+    },
+    {
+      "stage": "restored",
+      "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "store_id": "S01",
+      "sales_lines": 1110,
+      "net_sales": "412324.28"
+    }
+  ],
+  "source_unchanged": true,
+  "copy_restored": true,
+  "monitor_exit_codes": [
+    2,
+    0,
+    1,
+    2,
+    0
+  ],
+  "simulated_clock": "2026-01-27T01:00:00+00:00",
+  "metrics_authenticated": true,
+  "tokens_absent_from_logs": true
+}

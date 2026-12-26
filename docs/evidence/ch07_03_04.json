@@ -1,0 +1,129 @@
+{
+  "concurrency": {
+    "conflict": "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"2\" - but another transaction has deleted from it",
+    "duckdb": "2.0.1",
+    "initial": [
+      [
+        "1",
+        "10.00",
+        "1"
+      ],
+      [
+        "2",
+        "20.00",
+        "1"
+      ]
+    ],
+    "namespace": "concurrency_a21109ba6d034515bb46d45497777e31",
+    "nonconflicting_appends": [
+      [
+        "1",
+        "10.00",
+        "1"
+      ],
+      [
+        "2",
+        "20.00",
+        "1"
+      ],
+      [
+        "3",
+        "30.00",
+        "1"
+      ],
+      [
+        "4",
+        "40.00",
+        "1"
+      ]
+    ],
+    "profile": "local_same_process_sessions",
+    "replayed": [
+      [
+        "1",
+        "12.00",
+        "3"
+      ],
+      [
+        "2",
+        "20.00",
+        "1"
+      ],
+      [
+        "3",
+        "30.00",
+        "1"
+      ],
+      [
+        "4",
+        "40.00",
+        "1"
+      ]
+    ],
+    "snapshot_read_isolation": true
+  },
+  "local_iceberg": {
+    "duckdb": "2.0.1",
+    "ducklake_snapshots": [
+      1,
+      2
+    ],
+    "exact_schema_and_row_parity": true,
+    "extension_sha256": "42d781e40bdb23f9c89e9b7218d2bbe17568449fa1cbdae3bf9d9e0f773ef2b0",
+    "historical_metadata_requery": true,
+    "history": [
+      {
+        "operation": "Operation.APPEND",
+        "snapshot_id": 8060094286144372151
+      },
+      {
+        "operation": "Operation.DELETE",
+        "snapshot_id": 3093440298647752254
+      },
+      {
+        "operation": "Operation.APPEND",
+        "snapshot_id": 3483720608324526471
+      }
+    ],
+    "iceberg_extension": "f979b5b28a",
+    "iceberg_snapshots": [
+      8060094286144372151,
+      3483720608324526471
+    ],
+    "metadata_locations": [
+      "file:///tmp/edap-iceberg-test-Avmy/warehouse/analytics/fact_sales/metadata/00001-7c6b4c61-a71c-4cb8-9b58-c02f9e23c228.metadata.json",
+      "file:///tmp/edap-iceberg-test-Avmy/warehouse/analytics/fact_sales/metadata/00002-f5f752bd-869d-4a11-8fa8-133fba02c97b.metadata.json"
+    ],
+    "metadata_sha256": [
+      "eef066cab3cb37eec2286565252666f4022bb251c02762e16d191e304f970533",
+      "1025feb1af78fc1654b505db7889d2a499e319785130215cd8e4140c169568ec"
+    ],
+    "metrics": [
+      [
+        100001,
+        "36336399.55"
+      ],
+      [
+        100001,
+        "36336397.55"
+      ]
+    ],
+    "pyarrow": "25.0.1",
+    "pyiceberg": "0.12.0",
+    "pyiceberg_read_parity": true,
+    "source_catalog_sha256": "b524ec96a27475b5f08b03c37507714e79b608654b8d9cb793376032663466b3",
+    "source_catalog_unchanged": true
+  },
+  "service_probes": {
+    "aws_extension": "INSTALL attempted; SSL certificate error. Chapter 7 configs use bound config-provider secrets, avoiding this optional extension.",
+    "compose": "YAML parsed; no Docker runtime.",
+    "postgres": "Connection refused; no live server. Syntax and extension load reached connection attempt.",
+    "rest": "Connection refused at OAuth2 endpoint; no live server. Storage secret parameter bind succeeded."
+  },
+  "status": {
+    "live_postgres_s3": "pending",
+    "live_rest": "pending",
+    "local_concurrency": "passed",
+    "local_iceberg": "passed"
+  }
+}

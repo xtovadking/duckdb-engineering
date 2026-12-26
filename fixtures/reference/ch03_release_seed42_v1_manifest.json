@@ -1,0 +1,303 @@
+{
+  "created_at": "2026-12-24T10:49:26.116834+00:00",
+  "datasets": {
+    "dim_customer": {
+      "files": [
+        {
+          "bytes": 605,
+          "path": "dim_customer/data.parquet",
+          "rows": 100,
+          "sha256": "d04e9b17313e1779138c4145ab79da980e2da2173dbd93dd71ebb8fecbd69db9"
+        }
+      ],
+      "partition_by": [],
+      "rows": 100,
+      "schema": [
+        [
+          "customer_id",
+          "VARCHAR"
+        ],
+        [
+          "customer_segment",
+          "VARCHAR"
+        ]
+      ]
+    },
+    "dim_date": {
+      "files": [
+        {
+          "bytes": 1049,
+          "path": "dim_date/data.parquet",
+          "rows": 25,
+          "sha256": "5614aa899c7e9e0fa11a08e104767311d142bf5ebe5c57a442e089af0e8ebfeb"
+        }
+      ],
+      "partition_by": [],
+      "rows": 25,
+      "schema": [
+        [
+          "date_key",
+          "DATE"
+        ],
+        [
+          "calendar_year",
+          "BIGINT"
+        ],
+        [
+          "calendar_month",
+          "BIGINT"
+        ],
+        [
+          "day_of_month",
+          "BIGINT"
+        ]
+      ]
+    },
+    "dim_product": {
+      "files": [
+        {
+          "bytes": 1232,
+          "path": "dim_product/data.parquet",
+          "rows": 20,
+          "sha256": "014d1ce5d0bc07f9f521a4430c92b9fc0dbe24be260f1c9e3c1b4a06dcd9d3b6"
+        }
+      ],
+      "partition_by": [],
+      "rows": 20,
+      "schema": [
+        [
+          "product_id",
+          "VARCHAR"
+        ],
+        [
+          "product_name",
+          "VARCHAR"
+        ],
+        [
+          "category",
+          "VARCHAR"
+        ],
+        [
+          "supplier_id",
+          "VARCHAR"
+        ],
+        [
+          "supplier_name",
+          "VARCHAR"
+        ]
+      ]
+    },
+    "dim_store": {
+      "files": [
+        {
+          "bytes": 547,
+          "path": "dim_store/data.parquet",
+          "rows": 4,
+          "sha256": "e0965af4c313416aa9604b1ef0b2335c0e7f48a5afee5457e0a476345157cf63"
+        }
+      ],
+      "partition_by": [],
+      "rows": 4,
+      "schema": [
+        [
+          "store_id",
+          "VARCHAR"
+        ],
+        [
+          "store_name",
+          "VARCHAR"
+        ],
+        [
+          "region",
+          "VARCHAR"
+        ]
+      ]
+    },
+    "fact_inventory_movements": {
+      "files": [
+        {
+          "bytes": 126993,
+          "path": "fact_inventory_movements/store_id=S01/data_0.parquet",
+          "rows": 24998,
+          "sha256": "919514c7c00f7f6f4496a2222b494e5babb04b3729c3b005d6faadc15b638485"
+        },
+        {
+          "bytes": 127665,
+          "path": "fact_inventory_movements/store_id=S02/data_0.parquet",
+          "rows": 25299,
+          "sha256": "79ddba1a89ab8fd82fcb984119103d820d9002a6dbf910cb240d267f366c1eef"
+        },
+        {
+          "bytes": 127035,
+          "path": "fact_inventory_movements/store_id=S03/data_0.parquet",
+          "rows": 25138,
+          "sha256": "77d8b0ba3057ba88cc841cab2e6a3ef47903f21484dfc7ffe4a7ca356b053d9e"
+        },
+        {
+          "bytes": 126100,
+          "path": "fact_inventory_movements/store_id=S04/data_0.parquet",
+          "rows": 24887,
+          "sha256": "ea1fce664a7c0e0943ee5800bfe12c6b69bd16bb98b6a0206d86530e8cad8a6f"
+        }
+      ],
+      "partition_by": [
+        "store_id"
+      ],
+      "rows": 100322,
+      "schema": [
+        [
+          "movement_id",
+          "VARCHAR"
+        ],
+        [
+          "store_id",
+          "VARCHAR"
+        ],
+        [
+          "product_id",
+          "VARCHAR"
+        ],
+        [
+          "movement_at",
+          "TIMESTAMP WITH TIME ZONE"
+        ],
+        [
+          "movement_date",
+          "DATE"
+        ],
+        [
+          "movement_type",
+          "VARCHAR"
+        ],
+        [
+          "quantity_delta",
+          "INTEGER"
+        ],
+        [
+          "updated_at",
+          "TIMESTAMP WITH TIME ZONE"
+        ],
+        [
+          "source_version",
+          "BIGINT"
+        ]
+      ]
+    },
+    "fact_sales": {
+      "files": [
+        {
+          "bytes": 365379,
+          "path": "fact_sales/store_id=S01/data_0.parquet",
+          "rows": 24918,
+          "sha256": "bdd78ae2edb29019b47b3f80ee2b2f52360f33bb01339e722cd749283241b76d"
+        },
+        {
+          "bytes": 369700,
+          "path": "fact_sales/store_id=S02/data_0.parquet",
+          "rows": 25218,
+          "sha256": "1be6a2e9be39cd139f5df2ff7b36fc636388651309ef0128fd78a6bb4bb5b8cf"
+        },
+        {
+          "bytes": 367133,
+          "path": "fact_sales/store_id=S03/data_0.parquet",
+          "rows": 25057,
+          "sha256": "33922121466037081f93d8e073ef07c214c08000cae9a356c8c6e44c8b8da751"
+        },
+        {
+          "bytes": 363424,
+          "path": "fact_sales/store_id=S04/data_0.parquet",
+          "rows": 24807,
+          "sha256": "15a21b2ccc16f4743d5362c0aaac9c170ad3f64dc279b50024f82a688deabeea"
+        }
+      ],
+      "partition_by": [
+        "store_id"
+      ],
+      "rows": 100000,
+      "schema": [
+        [
+          "order_id",
+          "VARCHAR"
+        ],
+        [
+          "line_number",
+          "INTEGER"
+        ],
+        [
+          "product_id",
+          "VARCHAR"
+        ],
+        [
+          "store_id",
+          "VARCHAR"
+        ],
+        [
+          "customer_id",
+          "VARCHAR"
+        ],
+        [
+          "sold_at",
+          "TIMESTAMP WITH TIME ZONE"
+        ],
+        [
+          "sales_date",
+          "DATE"
+        ],
+        [
+          "quantity",
+          "INTEGER"
+        ],
+        [
+          "unit_price",
+          "DECIMAL(18,2)"
+        ],
+        [
+          "discount_amount",
+          "DECIMAL(18,2)"
+        ],
+        [
+          "currency",
+          "VARCHAR"
+        ],
+        [
+          "gross_sales",
+          "DECIMAL(18,2)"
+        ],
+        [
+          "net_sales",
+          "DECIMAL(19,2)"
+        ],
+        [
+          "updated_at",
+          "TIMESTAMP WITH TIME ZONE"
+        ],
+        [
+          "source_version",
+          "BIGINT"
+        ]
+      ]
+    }
+  },
+  "duckdb_version": "2.0.1",
+  "manifest_version": 1,
+  "metrics": {
+    "gross_sales": "38247798.63",
+    "inventory_before_cutoff": 67081,
+    "inventory_movement_count": 100322,
+    "inventory_on_hand": 21706,
+    "net_sales": "36336360.55",
+    "order_count": 33334,
+    "sales_before_cutoff": "1577713.85",
+    "sales_line_count": 100000,
+    "store_S01_net": "9075137.80",
+    "store_S02_net": "9140111.99",
+    "store_S03_net": "9159808.62",
+    "store_S04_net": "8961302.14",
+    "total_discount": "1911438.08",
+    "unidentified_sales_lines": 10002,
+    "units_sold": 300294
+  },
+  "release_id": "seed42-v1",
+  "source_contract_version": "1.0",
+  "source_manifest_sha256": "f0001c99a94ea0c9d1a67be67b5419221437f6fb82e578c927892f9eb819e8fb"
+}

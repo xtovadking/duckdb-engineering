@@ -1,0 +1,63 @@
+{
+  "python": "3.12.16",
+  "duckdb": "2.0.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "arch": "x86_64",
+  "cpu_count_reported": 9,
+  "cpu_affinity_count": 9,
+  "settings": {
+    "max_temp_directory_size": "953.6 MiB",
+    "memory_limit": "488.2 MiB",
+    "temp_directory": "data/tmp",
+    "threads": "2"
+  },
+  "fixture_sha256": "7642132368388e5cec60edb3395cfe29fcb5e5c863b280a97829520ad9ac8dec",
+  "rows": 100000,
+  "query": "SELECT store_id,\n       SUM(quantity * unit_price - discount_amount) AS net_sales\nFROM sales_preview\nWHERE quantity >= 2\nGROUP BY store_id\nORDER BY store_id",
+  "result": [
+    [
+      "S01",
+      "8475070.42"
+    ],
+    [
+      "S02",
+      "8531290.99"
+    ],
+    [
+      "S03",
+      "8560399.64"
+    ],
+    [
+      "S04",
+      "8345481.52"
+    ]
+  ],
+  "mode": "warm, in-memory table; includes fetchall; excludes import",
+  "warmups": 1,
+  "repeats": 20,
+  "elapsed_ms": [
+    4.228085000249848,
+    3.934343999844714,
+    4.632376000245131,
+    4.798835999736184,
+    4.287699000087741,
+    3.9974389997041726,
+    4.22383799968884,
+    3.8738640000701707,
+    3.781957000228431,
+    4.098961999716266,
+    3.5243709999122075,
+    3.715387000283954,
+    3.4616859998095606,
+    3.443378999691049,
+    3.607965999890439,
+    3.6258929999348766,
+    3.7505899999814574,
+    3.4931740001411526,
+    3.825912000138487,
+    3.6503689998426125
+  ],
+  "p50_ms": 3.803934500183459,
+  "p95_ms": 4.632376000245131,
+  "p95_method": "nearest rank"
+}

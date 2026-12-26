@@ -1,0 +1,271 @@
+{
+  "airflow": "3.4.1",
+  "airflow_graph": "passed_import_and_graph_not_scheduler",
+  "dbt_core": "1.12.8",
+  "dbt_duckdb": "1.12.0",
+  "dlt": "1.33.0",
+  "duckdb": "2.0.1",
+  "extension_versions": {
+    "avro": "4176191c96",
+    "ducklake": "08089b16dc",
+    "iceberg": "f979b5b28a"
+  },
+  "lakehouse": {
+    "manifest_sha256": "a3e907bc29f2f3dea2eb510f91c687abbe69e83f9cc9ffdd59e65206bc65f720",
+    "marts": 11,
+    "products": {
+      "daily_store_sales": 96,
+      "fact_inventory_movements": 100323,
+      "fact_sales": 100001
+    },
+    "release_id": "lake-943fcc8e71e64c33b789661e321a8d93",
+    "snapshot": 1
+  },
+  "local_restart_seconds": 0.6344,
+  "local_restore_seconds": 1.0979,
+  "pipeline_regression": {
+    "environment": {
+      "cgroup_limits": {
+        "cpu.max": null,
+        "memory.max": null
+      },
+      "cpu_affinity_count": 9,
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "duckdb": "2.0.1",
+      "filesystem": "ext2/ext3",
+      "memory": "MemTotal:       10206448 kB",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16"
+    },
+    "raw_samples": 5,
+    "scope": "Fresh directory; sequential independent subprocesses; no OS cache purge; stage time includes process startup, loading/merging and publication; validation outside timing; Linux RSS tree sampled 25ms, shared pages may be counted twice; spill not measured",
+    "status": "passed",
+    "summary": {
+      "incremental_01": {
+        "median_input_bytes_per_second": 374.8332073398729,
+        "median_input_records_per_second": 3.004211896065566,
+        "p50_seconds": 4.327258013000119,
+        "p95_seconds": 4.757503196000016,
+        "peak_sampled_tree_rss_bytes": 381771776,
+        "samples": 5
+      },
+      "incremental_02": {
+        "median_input_bytes_per_second": 150.7841934069291,
+        "median_input_records_per_second": 0.8239573410214704,
+        "p50_seconds": 3.640965194000046,
+        "p95_seconds": 3.964274929000112,
+        "peak_sampled_tree_rss_bytes": 381407232,
+        "samples": 5
+      },
+      "initialize": {
+        "median_input_bytes_per_second": 3836762.439526546,
+        "median_input_records_per_second": 24616.793757006686,
+        "p50_seconds": 8.14285572599988,
+        "p95_seconds": 9.761235104999969,
+        "peak_sampled_tree_rss_bytes": 431730688,
+        "samples": 5
+      },
+      "replay_02": {
+        "median_input_bytes_per_second": 480.876502377529,
+        "median_input_records_per_second": 2.627740450150432,
+        "p50_seconds": 1.1416652660000182,
+        "p95_seconds": 1.3928535090001333,
+        "peak_sampled_tree_rss_bytes": 176795648,
+        "samples": 5
+      }
+    }
+  },
+  "polars": "2.2.0",
+  "production_flag_exit": 2,
+  "profile": "fresh_isolated_linux_reader_local_synthetic",
+  "pyarrow": "25.0.1",
+  "pyiceberg": "0.12.0",
+  "python": "3.12.16",
+  "query_gate": {
+    "baseline_p95_ms": 11.000081,
+    "materialized_p95_ms": 3.847888,
+    "spill_bytes_64M_threads1": 7995392,
+    "spill_bytes_64M_threads2": 14778368,
+    "status": "passed"
+  },
+  "reader_progressive_commands_passed": 69,
+  "readiness_negative_cases_rejected": 6,
+  "reconciliation": {
+    "arrow_summary": {
+      "batches": 16,
+      "max_batch_nbytes": 511202,
+      "max_batch_rows": 8192,
+      "net_sales": "36336397.55",
+      "rows": 100001,
+      "unidentified_sales_lines": 10003
+    },
+    "dbt_models_success": 19,
+    "dbt_tests_passed": 31,
+    "duckdb_polars_arrow_exact": true,
+    "governed_manifest_sha256": "635a77beedc1448ee696b3a2a2b2de35eaa14432cad90de872786b84d178c17f",
+    "governed_release": "gov-52242adaa1830d6b615e18845c0f85748e1ab949461d78a6fe9232cf6c8284bc",
+    "marts": 11,
+    "metrics": {
+      "gross_sales": "38247838.63",
+      "inventory_before_cutoff": 67091,
+      "inventory_movement_count": 100323,
+      "inventory_on_hand": 21713,
+      "net_sales": "36336397.55",
+      "order_count": 33335,
+      "sales_before_cutoff": "1577710.85",
+      "sales_line_count": 100001,
+      "store_S01_net": "9075174.80",
+      "store_S02_net": "9140111.99",
+      "store_S03_net": "9159808.62",
+      "store_S04_net": "8961302.14",
+      "total_discount": "1911441.08",
+      "unidentified_sales_lines": 10003,
+      "units_sold": 300296
+    },
+    "parquet_manifest_sha256": "be2b20ae647a4bb5c9600d7dbbb4bb4582a2eb40b44d4a53c8252fc9734e5456",
+    "parquet_release": "batch-c3f9917982f539246c68f5be31f496d4f01472f1fb61c81e1fde64612d2855ef",
+    "source_quality_and_fact_grain": "passed",
+    "store_window": {
+      "end_exclusive": "2026-01-22",
+      "net_sales": "2749671.69",
+      "sales_lines": 7461,
+      "start": "2026-01-15",
+      "store_id": "S01"
+    },
+    "watermark": "2026-01-27T00:00:00+00:00"
+  },
+  "reliability_status_counts": [
+    {
+      "clients": 1,
+      "counts": {
+        "200": 40
+      }
+    },
+    {
+      "clients": 4,
+      "counts": {
+        "200": 30,
+        "503": 90
+      }
+    },
+    {
+      "clients": 8,
+      "counts": {
+        "200": 26,
+        "503": 94
+      }
+    }
+  ],
+  "remaining_external_gates": [
+    "live PostgreSQL source extraction and shared DuckLake catalog",
+    "authenticated S3-compatible storage and Iceberg REST writes",
+    "Airflow scheduler/executor and persisted orchestration service",
+    "Docker/Compose runtime, hosted CI/CD, artifact delivery and traffic switching",
+    "production IdP/TLS, network/IAM, distributed monitoring and alert delivery",
+    "representative sustained load and production availability",
+    "off-host full-platform recovery and independent target-engine migration",
+    "optional MotherDuck account/client/cloud results"
+  ],
+  "stages": [
+    {
+      "name": "core_lock",
+      "seconds": 0.217,
+      "status": "passed"
+    },
+    {
+      "name": "api_lock",
+      "seconds": 0.167,
+      "status": "passed"
+    },
+    {
+      "name": "core_dependencies",
+      "seconds": 0.567,
+      "status": "passed"
+    },
+    {
+      "name": "api_dependencies",
+      "seconds": 0.415,
+      "status": "passed"
+    },
+    {
+      "name": "extension_preflight",
+      "seconds": 0.367,
+      "status": "passed"
+    },
+    {
+      "name": "fixture",
+      "seconds": 1.675,
+      "status": "passed"
+    },
+    {
+      "name": "fixture_quality",
+      "seconds": 0.672,
+      "status": "passed"
+    },
+    {
+      "name": "pipeline",
+      "seconds": 83.951,
+      "status": "passed"
+    },
+    {
+      "name": "cross_engine_lineage",
+      "status": "passed"
+    },
+    {
+      "name": "lakehouse",
+      "seconds": 27.116,
+      "status": "passed"
+    },
+    {
+      "name": "performance",
+      "seconds": 29.214,
+      "status": "passed"
+    },
+    {
+      "name": "engine_security",
+      "seconds": 0.416,
+      "status": "passed"
+    },
+    {
+      "name": "api",
+      "seconds": 1.698,
+      "status": "passed"
+    },
+    {
+      "name": "pinned_readers",
+      "seconds": 5.989,
+      "status": "passed"
+    },
+    {
+      "name": "alerts",
+      "seconds": 0.368,
+      "status": "passed"
+    },
+    {
+      "name": "service_diagnostics",
+      "seconds": 0.768,
+      "status": "passed"
+    },
+    {
+      "name": "recovery",
+      "seconds": 2.045,
+      "status": "passed"
+    },
+    {
+      "name": "upgrade",
+      "seconds": 1.8,
+      "status": "passed"
+    },
+    {
+      "name": "reliability",
+      "seconds": 3.112,
+      "status": "passed"
+    },
+    {
+      "name": "staged_serving",
+      "seconds": 1.269,
+      "status": "passed"
+    }
+  ],
+  "status": "passed_local_not_production"
+}

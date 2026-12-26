@@ -1,0 +1,14 @@
+# Optional loopback lab only; provision a separate non-superuser catalog role.
+services:
+  lake_catalog:
+    image: postgres:17.12
+    environment:
+      POSTGRES_DB: edap_lake
+      POSTGRES_USER: edap_lake_admin
+      POSTGRES_PASSWORD: "${EDAP_LAKE_ADMIN_PASSWORD:?Set a disposable lab admin password}"
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - edap_lake_catalog:/var/lib/postgresql/data
+volumes:
+  edap_lake_catalog:

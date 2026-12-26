@@ -1,0 +1,54 @@
+{
+  "contract_version": "1.0",
+  "case_study": "synthetic retail",
+  "time_basis": "UTC",
+  "currency": "USD",
+  "tables": {
+    "sales_lines": {
+      "key": ["order_id", "line_number"],
+      "columns": {"order_id":"VARCHAR","line_number":"INTEGER","product_id":"VARCHAR","store_id":"VARCHAR","customer_id":"VARCHAR","sold_at":"TIMESTAMPTZ","quantity":"INTEGER","unit_price":"DECIMAL(18,2)","discount_amount":"DECIMAL(18,2)","currency":"VARCHAR","updated_at":"TIMESTAMPTZ","source_version":"BIGINT"},
+      "nullable": ["customer_id"],
+      "foreign_keys": {"product_id":"products.product_id","store_id":"stores.store_id","customer_id":"customers.customer_id"},
+      "rules": ["quantity > 0","unit_price >= 0","discount_amount >= 0","discount_amount <= quantity * unit_price","currency = USD","source_version >= 1"]
+    },
+    "products": {
+      "key":["product_id"],
+      "columns":{"product_id":"VARCHAR","product_name":"VARCHAR","category":"VARCHAR","supplier_id":"VARCHAR","updated_at":"TIMESTAMPTZ","source_version":"BIGINT"},
+      "nullable":[],
+      "foreign_keys":{"supplier_id":"suppliers.supplier_id"}
+    },
+    "customers": {
+      "key":["customer_id"],
+      "columns":{"customer_id":"VARCHAR","customer_segment":"VARCHAR","updated_at":"TIMESTAMPTZ","source_version":"BIGINT"},
+      "nullable":[]
+    },
+    "stores": {
+      "key":["store_id"],
+      "columns":{"store_id":"VARCHAR","store_name":"VARCHAR","region":"VARCHAR","updated_at":"TIMESTAMPTZ","source_version":"BIGINT"},
+      "nullable":[]
+    },
+    "suppliers": {
+      "key":["supplier_id"],
+      "columns":{"supplier_id":"VARCHAR","supplier_name":"VARCHAR","updated_at":"TIMESTAMPTZ","source_version":"BIGINT"},
+      "nullable":[]
+    },
+    "inventory_movements": {
+      "key":["movement_id"],
+      "columns":{"movement_id":"VARCHAR","store_id":"VARCHAR","product_id":"VARCHAR","movement_at":"TIMESTAMPTZ","movement_type":"VARCHAR","quantity_delta":"INTEGER","updated_at":"TIMESTAMPTZ","source_version":"BIGINT"},
+      "nullable":[],
+      "foreign_keys":{"store_id":"stores.store_id","product_id":"products.product_id"},
+      "rules":["quantity_delta != 0","source_version >= 1","opening inventory is represented as an opening movement"]
+    }
+  },
+  "metric_definitions": {
+    "gross_sales":"SUM(quantity * unit_price)",
+    "net_sales":"SUM(quantity * unit_price - discount_amount)",
+    "units_sold":"SUM(quantity)",
+    "order_count":"COUNT(DISTINCT order_id)",
+    "inventory_on_hand":"SUM(quantity_delta) through the reporting cutoff by store_id and product_id"
+  },
+  "scope": "Completed sale lines in USD; taxes, canceled lines, returns and currency conversion are excluded from baseline net_sales. Inventory movements are independently sourced; do not subtract sales again.",
+  "ingestion_metadata": ["batch_id", "source_id", "ingested_at"],
+  "version_conflict_policy": "Retain the highest source_version for a business key; identical replay is a no-op, conflicting payload at same source_version requires quarantine. Source updated_at plus business-key tie-breaker and overlap can guide extraction; source_version resolves row revisions.",
+  "note":"Logical source contract for the synthetic fixture. Chapter 1 implements source generation and physical staging DDL; ingestion metadata and incremental conflict policy are reserved for pipeline processing."
+}

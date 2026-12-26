@@ -1,0 +1,79 @@
+{
+  "changes": {
+    "fact_inventory_movements": {
+      "inserts": 0,
+      "updates": 1
+    },
+    "fact_sales": {
+      "inserts": 0,
+      "updates": 1
+    }
+  },
+  "duckdb": "2.0.1",
+  "ducklake_extension": "08089b16dc",
+  "extension_sha256": "7a406c72e7783a1b862f7536b5553df978453bd5e2215274e0044ffcc2ca988d",
+  "file_hashes": {
+    "fact_inventory_movements": {
+      "/tmp/edap-ducklake-9gZB/data_files/analytics/fact_inventory_movements/ducklake-01a2a899-9d01-78a5-9024-e690242c7a00.parquet": "c1fcec35827672537486e5b5050eddba37d87bc8cba5c39890413e03ba906ce9",
+      "/tmp/edap-ducklake-9gZB/data_files/analytics/fact_inventory_movements/ducklake-01a2a899-9f51-70d5-bb5d-f63ae43ae925.parquet": "575d1903ebfdc179288041a0b7bc0b902a2e66f1d468d923f5399d28ddc3a5f4",
+      "/tmp/edap-ducklake-9gZB/data_files/analytics/fact_inventory_movements/ducklake-01a2a899-9f52-7b0a-9330-2e5d6065e70d-delete.parquet": "fb58155182598fa8cd5a7d6bff15fd6e8a45a2a2696ad21daaba04dc0b82240e"
+    },
+    "fact_sales": {
+      "/tmp/edap-ducklake-9gZB/data_files/analytics/fact_sales/ducklake-01a2a899-9c5b-7e3b-a746-0072b47b7e49.parquet": "d3f3f08fc5baa9792738e408e1c7c9fd5d58ac9290544abafb55e81d83d1c567",
+      "/tmp/edap-ducklake-9gZB/data_files/analytics/fact_sales/ducklake-01a2a899-9f1f-7dd0-88ca-221f4c2665f4.parquet": "3eec22d564832aacaeeea870d2799cace196e1bd94936c321958c3f9ab89c14f",
+      "/tmp/edap-ducklake-9gZB/data_files/analytics/fact_sales/ducklake-01a2a899-9f2d-7ffe-af75-b5f1cba7ea38-delete.parquet": "65d1566106bdd3359c1cabeb8993b70957fcaacadd0389cdd50949681d3cdceb"
+    }
+  },
+  "history": [
+    {
+      "id": 0,
+      "schema_version": 0,
+      "timestamp": "2026-12-24T15:09:28.735889+00:00"
+    },
+    {
+      "id": 1,
+      "schema_version": 1,
+      "timestamp": "2026-12-24T15:09:29.690114+00:00"
+    },
+    {
+      "id": 2,
+      "schema_version": 1,
+      "timestamp": "2026-12-24T15:09:30.168638+00:00"
+    },
+    {
+      "id": 3,
+      "schema_version": 2,
+      "timestamp": "2026-12-24T15:09:31.614482+00:00"
+    }
+  ],
+  "inventory": [
+    21714,
+    21713
+  ],
+  "logical_counts": {
+    "fact_inventory_movements": 100323,
+    "fact_sales": 100001
+  },
+  "metadata_only_add_column": true,
+  "net_sales": [
+    "36336399.55",
+    "36336397.55"
+  ],
+  "raw_file_counts": {
+    "fact_inventory_movements": 100324,
+    "fact_sales": 100002
+  },
+  "reopen_read_only": true,
+  "requested_ducklake_version": "1.1",
+  "rollback_no_snapshot": true,
+  "snapshots": {
+    "correction": 2,
+    "initial": 1,
+    "schema": 3
+  },
+  "source_a": "gov-2519197bcaa9e4df22486cdfd990efca959cb076eccbef4baadacdb834bbda04",
+  "source_a_manifest_sha256": "1c7a32a73552621234ffc35622f664b9c780c017747cf1c5e254f850273fb5df",
+  "source_b": "gov-b9c55ff1e352d21dcdfdea35cfa5d6a84c5dfa4a14d1a48478ae2838c476e3d3",
+  "source_b_manifest_sha256": "e36f54722dba031ea28bd65dc192356811379ac2320b966fc54ed220e70c96df",
+  "source_unchanged": true
+}

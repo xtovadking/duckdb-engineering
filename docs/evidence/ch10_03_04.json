@@ -1,0 +1,307 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "duckdb": "2.0.1",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "logical_cpu_count": 9,
+    "docker_cli": null
+  },
+  "commands": [
+    {
+      "command": "api-python tests/test_recovery.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch10_reliability/recovery",
+      "exit": 0
+    },
+    {
+      "command": "api-python scripts/upgrade_rehearsal.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch10_reliability/upgrade",
+      "exit": 0
+    },
+    {
+      "command": "api-python tests/test_ch10_reliability.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch10_reliability/load",
+      "exit": 0
+    },
+    {
+      "command": "api-python scripts/restore.py backup/restore with external receipt hash -- new disposable destinations",
+      "exit": 0
+    },
+    {
+      "command": "api-python tests/test_api.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch10_reliability/api_regression",
+      "exit": 0
+    },
+    {
+      "command": "core-python tests/test_ch10_deployment.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch10_reliability/staged_regression --api-python data/ch09_runtime/api/bin/python",
+      "exit": 0
+    }
+  ],
+  "compileall": "passed",
+  "pip_check": "passed",
+  "results": {
+    "reliability_evidence": {
+      "test_model": "closed-loop TCP loopback, fixed request counts, no retries, no container",
+      "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "warmup_requests": 5,
+      "stages": [
+        {
+          "concurrent_clients": 1,
+          "requests": 40,
+          "status_counts": {
+            "200": 40
+          },
+          "elapsed_seconds": 0.3113,
+          "requests_per_second": 128.5,
+          "successful_requests_per_second": 128.5,
+          "all_p50_ms": 6.344,
+          "all_p95_ms": 13.222,
+          "success_p95_ms": 13.222,
+          "rss_bytes_at_phase_end": 101793792
+        },
+        {
+          "concurrent_clients": 4,
+          "requests": 120,
+          "status_counts": {
+            "200": 29,
+            "503": 91
+          },
+          "elapsed_seconds": 0.3877,
+          "requests_per_second": 309.52,
+          "successful_requests_per_second": 74.8,
+          "all_p50_ms": 10.704,
+          "all_p95_ms": 24.663,
+          "success_p95_ms": 28.608,
+          "rss_bytes_at_phase_end": 101793792
+        },
+        {
+          "concurrent_clients": 8,
+          "requests": 120,
+          "status_counts": {
+            "200": 19,
+            "503": 101
+          },
+          "elapsed_seconds": 0.3026,
+          "requests_per_second": 396.58,
+          "successful_requests_per_second": 62.79,
+          "all_p50_ms": 18.394,
+          "all_p95_ms": 33.948,
+          "success_p95_ms": 50.234,
+          "rss_bytes_at_phase_end": 102318080
+        }
+      ],
+      "server_metrics_reconciled": true,
+      "overload_alert_activated": true,
+      "alert_cleared_after_100_sequential_successes": true,
+      "unexpected_statuses_or_transport_errors_during_load": 0,
+      "planned_interruption_probe_status": 0,
+      "restart_seconds": 0.7498,
+      "restart_lab_budget_seconds": 15,
+      "first_query_after_restart": {
+        "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+        "store_id": "S01",
+        "sales_lines": 7461,
+        "net_sales": "2749671.69"
+      },
+      "metrics_reset_verified": true,
+      "source_unchanged": true,
+      "secret_redaction_verified": true,
+      "scope": "local synthetic service; no production SLO or cgroup proof"
+    },
+    "recovery_evidence": {
+      "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "receipt_sha256": "e5fa5ac37823ce8b38c497be6c68863ef27d57fd9a5385c3fe3ee4de38dc3f64",
+      "watermark": "2026-01-27T00:00:00+00:00",
+      "metrics": {
+        "gross_sales": "38247838.63",
+        "inventory_before_cutoff": 67091,
+        "inventory_movement_count": 100323,
+        "inventory_on_hand": 21713,
+        "net_sales": "36336397.55",
+        "order_count": 33335,
+        "sales_before_cutoff": "1577710.85",
+        "sales_line_count": 100001,
+        "store_S01_net": "9075174.80",
+        "store_S02_net": "9140111.99",
+        "store_S03_net": "9159808.62",
+        "store_S04_net": "8961302.14",
+        "total_discount": "1911441.08",
+        "unidentified_sales_lines": 10003,
+        "units_sold": 300296
+      },
+      "backup_seconds": 0.4724,
+      "restore_seconds": 0.4702,
+      "restore_plus_service_smoke_seconds": 1.7771,
+      "rto_lab_budget_seconds": 900,
+      "rpo_scope": "latest backed-up governed release",
+      "negatives": {
+        "corrupted_database": "rejected",
+        "wrong_receipt": "rejected",
+        "interrupted_before_pointer": "rejected",
+        "existing_restore_root": "rejected"
+      },
+      "database_byte_identical": true,
+      "source_unchanged": true,
+      "service_smoke": {
+        "transport": "real TCP loopback HTTP",
+        "host": "127.0.0.1",
+        "authorized": {
+          "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+          "store_id": "S01",
+          "sales_lines": 7461,
+          "net_sales": "2749671.69"
+        },
+        "status_codes": [
+          200,
+          401,
+          403
+        ],
+        "access_log_disabled": true,
+        "signing_key_removed": true,
+        "secret_redaction_verified": true,
+        "lifespan_cleanup": true,
+        "source_unchanged": true
+      }
+    },
+    "cli_restore": {
+      "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "manifest_sha256": "f1a5267a9701bf1ff45ada80cec6241a3d12bcaa6600158317e2de0449dabd8e",
+      "watermark": "2026-01-27T00:00:00+00:00",
+      "metrics": {
+        "gross_sales": "38247838.63",
+        "inventory_before_cutoff": 67091,
+        "inventory_movement_count": 100323,
+        "inventory_on_hand": 21713,
+        "net_sales": "36336397.55",
+        "order_count": 33335,
+        "sales_before_cutoff": "1577710.85",
+        "sales_line_count": 100001,
+        "store_S01_net": "9075174.80",
+        "store_S02_net": "9140111.99",
+        "store_S03_net": "9159808.62",
+        "store_S04_net": "8961302.14",
+        "total_discount": "1911441.08",
+        "unidentified_sales_lines": 10003,
+        "units_sold": 300296
+      }
+    },
+    "staged_regression": {
+      "health": 200,
+      "query": {
+        "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+        "store_id": "S01",
+        "sales_lines": 7461,
+        "net_sales": "2749671.69"
+      },
+      "missing_token": 401,
+      "cross_store": 403,
+      "metrics_unauthorized": 403,
+      "metrics_authorized": 200,
+      "source_unchanged": true,
+      "scope": "native process staged from exact Dockerfile COPY sources; not Docker",
+      "dockerfile_static": "passed",
+      "compose_yaml_static": "passed",
+      "workflow_yaml_static": "passed",
+      "copied_inputs": [
+        "api/__init__.py",
+        "api/auth.py",
+        "api/main.py",
+        "api/telemetry.py",
+        "config/policy.json",
+        "fixtures/contracts/retail_v1.json",
+        "fixtures/reference/ch02_kpis_seed42_100k.json",
+        "requirements-api.lock",
+        "scripts/analytics_validation.py",
+        "scripts/bootstrap.py",
+        "scripts/full_release.py",
+        "scripts/governed_release.py",
+        "scripts/publish_files.py",
+        "scripts/secure_analytics.py",
+        "scripts/telemetry.py",
+        "scripts/validate_dbt.py",
+        "scripts/validate_fixture.py"
+      ],
+      "scratch_cleanup": true,
+      "signing_key_removed": true,
+      "docker_runtime": "pending",
+      "hosted_ci": "pending"
+    },
+    "upgrade_evidence": {
+      "engine": "2.0.1",
+      "source_release": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "source_storage_version": "v2.0.0+",
+      "logical_import": {
+        "storage_version": "v2.0.0+",
+        "verified_marts": 11
+      },
+      "compatibility_candidate": {
+        "storage_version": "v1.5.0+",
+        "verified_marts": 11
+      },
+      "requested_compatibility_version": "v1.5.0",
+      "older_engine_execution": "pending",
+      "source_unchanged": true,
+      "published": false
+    },
+    "cli_backup_receipt": {
+      "format": "edap_serving_backup_v1",
+      "pointer": {
+        "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+        "manifest_sha256": "f1a5267a9701bf1ff45ada80cec6241a3d12bcaa6600158317e2de0449dabd8e"
+      },
+      "watermark": "2026-01-27T00:00:00+00:00",
+      "duckdb_version": "2.0.1",
+      "created_at_utc": "2026-12-25T00:30:31.541556+00:00",
+      "receipt_sha256": "2713b51e66022120fdb03f938c9311428a36d14229baf18f77d3b0bd127dc24b"
+    },
+    "api_regression": {
+      "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "authorized": {
+        "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+        "store_id": "S01",
+        "sales_lines": 7461,
+        "net_sales": "2749671.69"
+      },
+      "status_codes": {
+        "authorized": 200,
+        "missing_token": 401,
+        "malformed_token": 401,
+        "expired": 401,
+        "future_nbf": 401,
+        "wrong_issuer": 401,
+        "wrong_audience": 401,
+        "excess_lifetime": 401,
+        "bad_signature": 401,
+        "wrong_alg": 401,
+        "missing_exp": 401,
+        "cross_store": 403,
+        "unknown_subject": 403,
+        "monitor_no_sales": 403,
+        "injected_path": 403,
+        "invalid_date": 422,
+        "overlong_range": 422,
+        "reversed_date": 422,
+        "metrics_missing_token": 401,
+        "metrics_denied": 403,
+        "unknown_route": 404,
+        "capacity_busy": 503,
+        "injected_query_failure": 500,
+        "recovered": 200,
+        "metrics_authorized": 200,
+        "health": 200
+      },
+      "request_events": 37,
+      "query_events": 14,
+      "error_alert": true,
+      "redaction_verified": true,
+      "lifespan_cleanup": true,
+      "source_unchanged": true,
+      "simulated_controls": [
+        "held query for capacity rejection",
+        "injected application exception"
+      ],
+      "transport": "FastAPI TestClient ASGI"
+    }
+  },
+  "pending": [
+    "older independent DuckDB engine validation and extension migration",
+    "backup of mutable ingestion state, external catalogs/object storage and orchestration; off-host encrypted versioned backup and full DR",
+    "production representative arrival rates, longer duration, network, TLS, cgroup, traffic management, multi-replica and external alerts",
+    "container and hosted CI, capstone full deployment"
+  ]
+}

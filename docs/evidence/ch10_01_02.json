@@ -1,0 +1,213 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "duckdb": "2.0.1",
+    "yaml": "6.0.5",
+    "platform": "x86_64",
+    "docker_cli": null,
+    "podman_cli": null
+  },
+  "commands": [
+    {
+      "command": "python optional/motherduck_smoke.py --governed-root data/ch09_runtime/governed_acceptance/governed --prepare data/ch10_runtime/cloud-lab-final",
+      "exit": 0
+    },
+    {
+      "command": "env -u MOTHERDUCK_TOKEN python optional/motherduck_smoke.py --governed-root data/ch09_runtime/governed_acceptance/governed --cloud-database edap_lab",
+      "exit": 1,
+      "expected": "guard refusal; no network"
+    },
+    {
+      "command": "core-python tests/test_ch10_deployment.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch10_runtime/deployment_layout_final --api-python data/ch09_runtime/api/bin/python",
+      "exit": 0
+    },
+    {
+      "command": "api-python tests/test_ch09_security.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch10_runtime/security_regression",
+      "exit": 0
+    },
+    {
+      "command": "api-python tests/test_ch09_integrated.py --governed-root data/ch09_runtime/governed_acceptance/governed --output data/ch10_runtime/rollover_regression",
+      "exit": 0
+    }
+  ],
+  "pip_check_api_and_core": "passed",
+  "compileall": "passed",
+  "results": {
+    "security_evidence": {
+      "release": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "manifest_sha256": "f1a5267a9701bf1ff45ada80cec6241a3d12bcaa6600158317e2de0449dabd8e",
+      "duckdb": "2.0.1",
+      "authorized_result": [
+        7461,
+        "2749671.69"
+      ],
+      "empty_result": [
+        0,
+        "0.00"
+      ],
+      "rejections": {
+        "cross_store": "PermissionError",
+        "unknown_subject": "PermissionError",
+        "injection_store": "PermissionError",
+        "reversed_dates": "ValueError",
+        "overlong_dates": "ValueError",
+        "persistent_write": "InvalidInputException",
+        "file_read": "PermissionException",
+        "file_export": "PermissionException",
+        "attach": "PermissionException",
+        "extension_load": "PermissionException",
+        "resource_change": "InvalidInputException",
+        "external_access_change": "InvalidInputException"
+      },
+      "settings": {
+        "access_mode": "read_only",
+        "allow_community_extensions": "false",
+        "allow_extension_repositories": "forbidden",
+        "allow_persistent_secrets": "false",
+        "allow_unredacted_secrets": "false",
+        "allow_unsigned_extensions": "false",
+        "autoinstall_known_extensions": "false",
+        "autoload_known_extensions": "false",
+        "enable_external_access": "false",
+        "lock_configuration": "true",
+        "max_temp_directory_size": "244.1 MiB",
+        "memory_limit": "488.2 MiB",
+        "threads": "2"
+      },
+      "bound_injection_returned_zero": true,
+      "raw_engine_not_per_subject_authorized": true,
+      "source_unchanged": true,
+      "created_external_files": false
+    },
+    "cloud_local_export": {
+      "status": "local_export_verified",
+      "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+      "sales_lines": 7461,
+      "net_sales": "2749671.69",
+      "total_lines": 100001,
+      "total_net_sales": "36336397.55",
+      "cloud_executed": false
+    },
+    "rollover_regression": {
+      "stages": [
+        {
+          "stage": "initial",
+          "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412326.28"
+        },
+        {
+          "stage": "old_reader_after_publish",
+          "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412326.28"
+        },
+        {
+          "stage": "invalid_pointer",
+          "startup": "rejected"
+        },
+        {
+          "stage": "old_reader_after_refusal",
+          "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412326.28"
+        },
+        {
+          "stage": "replacement",
+          "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412324.28"
+        },
+        {
+          "stage": "new_reader_after_rollback",
+          "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412324.28"
+        },
+        {
+          "stage": "rolled_back",
+          "release_id": "gov-21069aa9bdf2989691efb86136e05e3e58f2bb3baa7fdc8d616a868d71781651",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412326.28"
+        },
+        {
+          "stage": "restored",
+          "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+          "store_id": "S01",
+          "sales_lines": 1110,
+          "net_sales": "412324.28"
+        }
+      ],
+      "source_unchanged": true,
+      "copy_restored": true,
+      "monitor_exit_codes": [
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "simulated_clock": "2026-01-27T01:00:00+00:00",
+      "metrics_authenticated": true,
+      "tokens_absent_from_logs": true
+    },
+    "deployment_evidence": {
+      "health": 200,
+      "query": {
+        "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+        "store_id": "S01",
+        "sales_lines": 7461,
+        "net_sales": "2749671.69"
+      },
+      "missing_token": 401,
+      "cross_store": 403,
+      "metrics_unauthorized": 403,
+      "metrics_authorized": 200,
+      "source_unchanged": true,
+      "scope": "native process staged from exact Dockerfile COPY sources; not Docker",
+      "dockerfile_static": "passed",
+      "compose_yaml_static": "passed",
+      "workflow_yaml_static": "passed",
+      "copied_inputs": [
+        "api/__init__.py",
+        "api/auth.py",
+        "api/main.py",
+        "api/telemetry.py",
+        "config/policy.json",
+        "fixtures/contracts/retail_v1.json",
+        "fixtures/reference/ch02_kpis_seed42_100k.json",
+        "requirements-api.lock",
+        "scripts/analytics_validation.py",
+        "scripts/bootstrap.py",
+        "scripts/full_release.py",
+        "scripts/governed_release.py",
+        "scripts/publish_files.py",
+        "scripts/secure_analytics.py",
+        "scripts/telemetry.py",
+        "scripts/validate_dbt.py",
+        "scripts/validate_fixture.py"
+      ],
+      "scratch_cleanup": true,
+      "signing_key_removed": true,
+      "docker_runtime": "pending",
+      "hosted_ci": "pending"
+    },
+    "cloud_guard": {
+      "cloud_query_without_approval_or_token_exit": 1,
+      "remote_connection_attempted": false
+    }
+  },
+  "pending": [
+    "actual container build, compose config/runtime, read-only mount, user, capability, tmpfs/cgroup and image artifact verification",
+    "hosted CI and manual delivery",
+    "MotherDuck compatible client extension and provider account/region/permissions/usage, cloud upload and query",
+    "production registry, immutable base digest selection, signed/hardened artifact and actual deployment/traffic switching",
+    "full integration and recovery acceptance"
+  ]
+}

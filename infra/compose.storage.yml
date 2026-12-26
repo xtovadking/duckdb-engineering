@@ -1,0 +1,15 @@
+# Optional local service profile; requires Docker Compose and verified image digest.
+services:
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.59
+    command: ["mini", "-dir=/data", "-ip.bind=0.0.0.0"]
+    environment:
+      AWS_ACCESS_KEY_ID: "${EDAP_S3_ACCESS_KEY:?Set a disposable lab access key}"
+      AWS_SECRET_ACCESS_KEY: "${EDAP_S3_SECRET_KEY:?Set a disposable lab secret key}"
+      S3_BUCKET: edap-lab
+    ports:
+      - "127.0.0.1:8333:8333"
+    volumes:
+      - edap_storage_data:/data
+volumes:
+  edap_storage_data:

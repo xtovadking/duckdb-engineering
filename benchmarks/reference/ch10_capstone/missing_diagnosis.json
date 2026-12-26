@@ -1,0 +1,8 @@
+{
+  "clock": "2026-12-25T00:39:44.245739+00:00",
+  "clock_mode": "system_utc",
+  "error_type": "FileNotFoundError",
+  "next_action": "Inspect release manifests and access; do not bypass integrity validation.",
+  "profile": "local_synthetic_capstone",
+  "status": "invalid_or_unavailable"
+}

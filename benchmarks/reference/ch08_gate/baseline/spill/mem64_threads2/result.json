@@ -1,0 +1,58 @@
+{
+  "settings": {
+    "max_temp_directory_size": "953.6 MiB",
+    "memory_limit": "61.0 MiB",
+    "temp_directory": "<EDAP_ROOT>/data/ch08_gate_1798127413/baseline/spill/mem64_threads2/temp",
+    "threads": "2"
+  },
+  "samples_ms": [
+    113.473055,
+    98.252045,
+    100.13738,
+    135.518556,
+    126.775962,
+    110.082861,
+    121.919617,
+    148.043589,
+    117.196565,
+    99.861546,
+    94.185111,
+    94.198541,
+    99.971685,
+    113.029236,
+    106.47831,
+    129.287611,
+    91.813852,
+    102.311812,
+    119.270446,
+    95.160593
+  ],
+  "median_ms": 108.2805855,
+  "p95_ms": 135.518556,
+  "p95_method": "nearest_rank",
+  "rows": [
+    "1000010",
+    "1000010",
+    "363363975.50"
+  ],
+  "system": {
+    "blocked_thread_time": 0.000237,
+    "peak_buffer_memory": 64217088,
+    "peak_streaming_buffer_size": 40,
+    "peak_temp_dir_size": 15958016,
+    "total_bytes_spilled": 15564800,
+    "total_memory_allocated": 179568640
+  },
+  "query": {
+    "cpu_time": 0.199891935,
+    "sql": "SELECT COUNT(*) AS groups, SUM(lines) AS sales_lines,\n       SUM(net) AS net_sales\nFROM (\n    SELECT replica, order_id, line_number,\n           COUNT(*) AS lines, SUM(net_sales) AS net\n    FROM scaled_sales\n    GROUP BY replica, order_id, line_number\n) AS grouped_sales",
+    "total_intermediate_rows": 7000071,
+    "total_intermediate_size_bytes": 246757444,
+    "total_row_groups_scanned": 9,
+    "total_row_groups_to_scan": 9,
+    "total_rows_scanned": 1000010,
+    "total_time": 0.104007603
+  },
+  "profile_sha256": "73a5fd99b114cd382a775b9b7b9835a8617eea93fc262473ffa1eb1b92ad0711",
+  "process_peak_rss_kib_linux": 222416
+}

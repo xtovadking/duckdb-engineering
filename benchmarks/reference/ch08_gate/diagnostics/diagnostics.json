@@ -1,0 +1,62 @@
+{
+  "duckdb": "2.0.1",
+  "source_sha256": "71d6c445bf9300f3b53d062885a1cf217a3e45927db7fbb1a65d3456ad68015d",
+  "failure": "Out of Memory Error: failed to offload data block of size 256.0 KiB (0 bytes/0 bytes used).\nThis limit was set by the 'max_temp_directory_size' setting.\nBy default, this setting utilizes the available disk space on the drive where the 'temp_directory' is located.\nYou can adjust this setting, by using (for example) PRAGMA max_temp_directory_size='10GiB'\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads",
+  "blocked": {
+    "settings": {
+      "max_temp_directory_size": "0 bytes",
+      "memory_limit": "61.0 MiB",
+      "preserve_insertion_order": "true",
+      "temp_directory": "<EDAP_ROOT>/data/ch08_gate_1798127413/diagnostics/temp",
+      "threads": "1"
+    },
+    "memory_by_tag": [
+      [
+        "BASE_TABLE",
+        786432,
+        0
+      ]
+    ],
+    "temporary_files": [
+      [
+        "<EDAP_ROOT>/data/ch08_gate_1798127413/diagnostics/temp/duckdb_temp_8_0_storage_DEFAULT-0.tmp",
+        0
+      ]
+    ],
+    "disk_free_bytes": 18846715904
+  },
+  "recovery": {
+    "settings": {
+      "max_temp_directory_size": "953.6 MiB",
+      "memory_limit": "61.0 MiB",
+      "preserve_insertion_order": "true",
+      "temp_directory": "<EDAP_ROOT>/data/ch08_gate_1798127413/diagnostics/temp",
+      "threads": "1"
+    },
+    "memory_by_tag": [
+      [
+        "BASE_TABLE",
+        262144,
+        0
+      ]
+    ],
+    "temporary_files": [],
+    "disk_free_bytes": 18844700672
+  },
+  "result": [
+    "1000010",
+    "1000010",
+    "363363975.50"
+  ],
+  "system": {
+    "blocked_thread_time": 0.0,
+    "peak_buffer_memory": 63860736,
+    "peak_streaming_buffer_size": 40,
+    "peak_temp_dir_size": 6094848,
+    "total_bytes_spilled": 5832704,
+    "total_memory_allocated": 160694272
+  },
+  "profile_sha256": "18678b89df49bd92ff6d417ea41d331ecad655dbd9e045168b0699bfb12bf085",
+  "source_unchanged": true,
+  "insertion_order_setting_verified": true
+}

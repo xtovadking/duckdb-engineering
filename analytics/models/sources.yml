@@ -1,0 +1,12 @@
+version: 2
+sources:
+- name: edap_staging
+  schema: staging
+  description: Validated, version-pinned Chapter 5 staging snapshot.
+  tables:
+  - name: suppliers
+  - name: products
+  - name: stores
+  - name: customers
+  - name: sales_lines
+  - name: inventory_movements

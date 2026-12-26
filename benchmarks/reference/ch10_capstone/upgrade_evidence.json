@@ -1,0 +1,17 @@
+{
+  "compatibility_candidate": {
+    "storage_version": "v1.5.0+",
+    "verified_marts": 11
+  },
+  "engine": "2.0.1",
+  "logical_import": {
+    "storage_version": "v2.0.0+",
+    "verified_marts": 11
+  },
+  "older_engine_execution": "pending",
+  "published": false,
+  "requested_compatibility_version": "v1.5.0",
+  "source_release": "gov-3c300965b849e158b353a38b5f5eda90757f425c09398137dcfb7e9befa995be",
+  "source_storage_version": "v2.0.0+",
+  "source_unchanged": true
+}

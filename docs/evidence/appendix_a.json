@@ -1,0 +1,114 @@
+{
+  "commands": [
+    {
+      "command": "core-python scripts/capstone.py --check-lock requirements.lock",
+      "exit": 0
+    },
+    {
+      "command": "api-python scripts/capstone.py --check-lock requirements-api.lock",
+      "exit": 0
+    },
+    {
+      "command": "core-python -m pip check",
+      "exit": 0
+    },
+    {
+      "command": "api-python -m pip check",
+      "exit": 0
+    },
+    {
+      "command": "core-python scripts/check_environment.py",
+      "exit": 0
+    },
+    {
+      "command": "core-python scripts/validate_contract.py",
+      "exit": 0
+    },
+    {
+      "command": "core-python -c signed local DuckLake and Iceberg LOAD preflight; autoinstall=false",
+      "exit": 0
+    },
+    {
+      "command": "core-python fixtures/generate.py --rows 100000 --seed 42 --output data/appendix_a_validation/raw",
+      "exit": 0
+    },
+    {
+      "command": "core-python scripts/verify_reference_fixture.py --input data/appendix_a_validation/raw",
+      "exit": 0
+    },
+    {
+      "command": "core-python tests/test_reference_fixture.py --input data/appendix_a_validation/raw",
+      "exit": 0
+    },
+    {
+      "command": "core-python -m py_compile scripts/verify_reference_fixture.py tests/test_reference_fixture.py",
+      "exit": 0
+    }
+  ],
+  "environment": {
+    "duckdb": "2.0.1",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "manifest": {
+    "contract_version": "1.0",
+    "expected": {
+      "gross_sales": "38247798.63",
+      "inventory_on_hand": 21706,
+      "net_sales": "36336360.55",
+      "order_count": 33334,
+      "units_sold": 300294
+    },
+    "files": {
+      "customers.csv": {
+        "bytes": 4305,
+        "sha256": "c745ed15d5b91bd1e823395e44e026a2ae11210b9bcefa7addd4260da1ba77c5"
+      },
+      "inventory_movements.jsonl": {
+        "bytes": 21271326,
+        "sha256": "729c7844bb3721672c1eea51e3a980b2da3f642ab1be23f29ca8c4a54068e4a2"
+      },
+      "products.csv": {
+        "bytes": 1294,
+        "sha256": "dab3247552dc5a3e4d01a7f34b6ec0078f1bac3d89f000aa2dff014ff8c53adb"
+      },
+      "sales_lines.csv": {
+        "bytes": 9964728,
+        "sha256": "7642132368388e5cec60edb3395cfe29fcb5e5c863b280a97829520ad9ac8dec"
+      },
+      "stores.csv": {
+        "bytes": 243,
+        "sha256": "417c0a0aaa56887349aa8e74f85ec9f2ebe96ef515497ae75d84661fa2bbff9b"
+      },
+      "suppliers.csv": {
+        "bytes": 307,
+        "sha256": "7b8ff075d5b946665d035f4b3004eb086763799e33d29e4e1bf64ca6b4f41350"
+      }
+    },
+    "row_counts": {
+      "customers": 100,
+      "inventory_movements": 100322,
+      "products": 20,
+      "sales_lines": 100000,
+      "stores": 4,
+      "suppliers": 5
+    },
+    "sales_line_count": 100000,
+    "seed": 42
+  },
+  "reference_manifest_equal": true,
+  "reference_manifest_sha256": "f0001c99a94ea0c9d1a67be67b5419221437f6fb82e578c927892f9eb819e8fb",
+  "results": {
+    "api_lock": "{\"PyJWT\": \"2.15.1\", \"annotated-doc\": \"0.0.7\", \"annotated-types\": \"0.8.0\", \"anyio\": \"4.16.0\", \"certifi\": \"2026.11.20\", \"click\": \"8.5.1\", \"duckdb\": \"2.0.1\", \"fastapi\": \"0.168.4\", \"h11\": \"0.16.0\", \"httpcore2\": \"2.18.2\", \"httpx2\": \"2.18.2\", \"idna\": \"3.22\", \"opentelemetry-api\": \"1.46.2\", \"prometheus_client\": \"0.27.0\", \"pydantic\": \"2.14.4\", \"pydantic_core\": \"2.50.5\", \"starlette\": \"1.11.2\", \"truststore\": \"0.10.5\", \"typing-inspection\": \"0.4.5\", \"typing_extensions\": \"4.16.0\", \"uvicorn\": \"0.58.0\"}",
+    "api_pip": "No broken requirements found.",
+    "contract": "PASS: 6 logical table contracts; illustrative KPI calculation {'gross_sales': '65.00', 'net_sales': '60.00', 'units_sold': 3, 'order_count': 1, 'inventory_on_hand': 8}",
+    "core_lock": "{\"GitPython\": \"3.2.1\", \"Jinja2\": \"3.1.6\", \"MarkupSafe\": \"3.0.4\", \"PyYAML\": \"6.0.5\", \"Pygments\": \"2.21.1\", \"RapidFuzz\": \"3.14.7\", \"SQLAlchemy\": \"2.1.10\", \"agate\": \"1.9.1\", \"annotated-types\": \"0.8.0\", \"attrs\": \"26.1.0\", \"babel\": \"2.19.0\", \"cachetools\": \"8.0.5\", \"certifi\": \"2026.11.20\", \"charset-normalizer\": \"3.5.3\", \"click\": \"8.5.1\", \"colorama\": \"0.4.6\", \"croniter\": \"8.0.1\", \"daff\": \"1.4.2\", \"dbt-adapters\": \"1.25.0\", \"dbt-common\": \"1.39.0\", \"dbt-core\": \"1.12.8\", \"dbt-core-experimental-parser\": \"2.0.15\", \"dbt-duckdb\": \"1.12.0\", \"dbt-extractor\": \"0.6.0\", \"dbt-protos\": \"1.0.658\", \"deepdiff\": \"8.6.2\", \"dlt\": \"1.33.0\", \"duckdb\": \"2.0.1\", \"fsspec\": \"2026.9.0\", \"gitdb\": \"4.0.12\", \"giturlparse\": \"0.17.0\", \"humanize\": \"4.17.0\", \"idna\": \"3.22\", \"importlib_metadata\": \"10.2.0\", \"isodate\": \"0.7.2\", \"jsonpath-ng\": \"1.18.0\", \"jsonschema\": \"4.26.0\", \"jsonschema-specifications\": \"2025.9.1\", \"lazy-importer\": \"0.1.0\", \"leather\": \"0.4.1\", \"markdown-it-py\": \"4.4.0\", \"mashumaro\": \"3.17\", \"mdurl\": \"0.1.2\", \"metricflow\": \"0.214.0\", \"mmh3\": \"5.3.2\", \"more-itertools\": \"10.8.0\", \"msgpack\": \"1.2.4\", \"networkx\": \"3.7\", \"opentelemetry-api\": \"1.46.2\", \"orderly-set\": \"5.5.0\", \"orjson\": \"3.13.0\", \"packaging\": \"26.4\", \"parsedatetime\": \"2.7\", \"pathspec\": \"1.0.4\", \"pathvalidate\": \"3.3.1\", \"pendulum\": \"3.3.0\", \"pluggy\": \"1.7.0\", \"polars\": \"2.2.0\", \"polars-runtime-32\": \"2.2.0\", \"protobuf\": \"6.33.6\", \"pyarrow\": \"25.0.1\", \"pydantic\": \"2.14.4\", \"pydantic_core\": \"2.50.5\", \"pyiceberg\": \"0.12.0\", \"pyparsing\": \"3.3.4\", \"pyroaring\": \"1.2.0\", \"python-dateutil\": \"2.9.0.post0\", \"python-dotenv\": \"1.2.4\", \"python-slugify\": \"9.2.1\", \"pytimeparse\": \"1.1.10\", \"pytz\": \"2026.6\", \"referencing\": \"0.37.0\", \"requests\": \"2.34.2\", \"requirements-parser\": \"0.13.1\", \"rich\": \"15.0.0\", \"rich-argparse\": \"1.8.0\", \"rpds-py\": \"2026.9.1\", \"semver\": \"3.2.2\", \"setuptools\": \"84.2.1\", \"simplejson\": \"4.3.0\", \"six\": \"1.17.0\", \"smmap\": \"5.0.3\", \"snowplow-tracker\": \"1.1.1\", \"sqlglot\": \"30.41.0\", \"sqlparse\": \"0.6.1\", \"strictyaml\": \"1.7.3\", \"tabulate\": \"0.10.0\", \"tenacity\": \"9.2.1\", \"text-unidecode\": \"1.3\", \"tomlkit\": \"0.15.3\", \"typing-inspection\": \"0.4.5\", \"typing_extensions\": \"4.16.0\", \"tzdata\": \"2026.6\", \"urllib3\": \"2.8.1\", \"zipp\": \"4.1.2\", \"zstandard\": \"0.26.0\"}",
+    "core_pip": "No broken requirements found.",
+    "environment": "duckdb==2.0.1\npolars==2.2.0\npyarrow==25.0.1\ndbt-core==1.12.8\ndbt-duckdb==1.12.0\ndlt==1.33.0\npyiceberg==0.12.0\nPASS: DuckDB v2.0.1, aggregate=6",
+    "extensions": "[('avro', '4176191c96'), ('core_functions', 'v2.0.1'), ('ducklake', '08089b16dc'), ('iceberg', 'f979b5b28a'), ('icu', 'v2.0.1'), ('json', 'v2.0.1'), ('parquet', 'v2.0.1')]",
+    "generate": "Generated 100000 sales lines; manifest=data/appendix_a_validation/raw/manifest.json",
+    "tests": "PASS: 100000 sales lines, six source tables, hashes, keys, relationships and five KPIs reconciled\nPASS: exact reference manifest, all six source file hashes and five KPIs\nPASS: 100000 sales lines, six source tables, hashes, keys, relationships and five KPIs reconciled\nPASS: exact reference manifest, all six source file hashes and five KPIs\nPASS: reference match, altered manifest, same-size modified source, unexpected file, restored copy",
+    "verify": "PASS: 100000 sales lines, six source tables, hashes, keys, relationships and five KPIs reconciled\nPASS: exact reference manifest, all six source file hashes and five KPIs"
+  },
+  "scope": "Validated installed lock environments, not fresh dependency downloads; local installed signed extensions; standard fixed fixture only. No fresh hosted CI, service or optional cloud validation."
+}

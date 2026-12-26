@@ -1,0 +1,35 @@
+# EDAP verification record — first-edition local candidate v1.0.0-rc.1
+
+**Local engineering acceptance passed; overall reader-resource release is blocked.** This is neither a GitHub tag nor production approval. Linux x86-64, CPython 3.12.16; DuckDB 2.0.1, Polars 2.2.0, PyArrow 25.0.1, dlt 1.33.0, dbt-core 1.12.8, dbt-duckdb 1.12.0, PyIceberg 0.12.0, separate API lock and independently constrained Airflow 3.4.1 freeze (139 pins). Each environment installed from the package registry with pip cache disabled in a fresh extracted workspace; no previous environment or extension cache used. Official constraints retrieved and signed Avro/DuckLake/Iceberg/HTTPFS/PostgreSQL extension installation repeated. Initial clean preflight failed because Avro was missing; setup and CI fixed, then preflight and full retry passed. The isolated retry used the newly installed environments, not a prior author's environment.
+
+## Reproduce
+
+Follow README.md, install the exact three independent locks (Airflow only for that profile), and the matching CLI. The following were executed, using fresh output directories. The progressive command sequence is included in scripts/reader_walkthrough.sh (the same 69 commands, with location normalized for reader use).
+
+```bash
+python -m pip check
+python scripts/check_environment.py
+python scripts/validate_contract.py
+.venv-api/bin/python -m pip check
+python -c "import duckdb; duckdb.connect().execute('SET allow_unsigned_extensions=false; INSTALL avro; INSTALL ducklake; INSTALL iceberg; INSTALL httpfs; INSTALL postgres')"
+python scripts/capstone.py --api-python .venv-api/bin/python --output data/ch10_capstone
+python scripts/verify_readiness.py --run-root data/ch10_capstone
+python tests/test_readiness.py --run-root data/ch10_capstone
+python tests/test_capstone_diagnostics.py --run-root data/ch10_capstone
+python scripts/verify_readiness.py --run-root data/ch10_capstone --require-production
+# The last command deliberately exits 2; not a successful production gate.
+bash scripts/reader_walkthrough.sh
+python benchmarks/pipeline.py --source data/raw --batches data/ch05_integrated_batches --output data/pipeline_phase22 --repeats 5
+python tests/test_pipeline_benchmark.py data/pipeline_phase22/pipeline_report.json
+python benchmarks/pipeline.py --compare benchmarks/reference/ch05_pipeline/baseline.json data/pipeline_phase22/pipeline_report.json
+.venv-airflow/bin/python -m pip check
+.venv-airflow/bin/python tests/test_airflow_graph.py
+```
+
+The capstone passed all 20 stages in one fresh retry; readiness verifier and six incorrect-evidence controls passed. Exact 100,001 sales facts, 100,323 movements, net sales USD 36,336,397.55, 19 dbt models, 31 tests, 11 marts, 15 metrics and three local Iceberg products. Native API and staging pass: authorized S01 7,461 lines/USD 2,749,671.69; denied requests and overload recovery checked; local restore plus authenticated smoke 1.0979 s and restart 0.6344 s. Closed-loop local reliability returned 40/40 successful at one client, 30/120 at four and 26/120 at eight; remaining 503s were admitted overload rejections, not production availability proof. Same-engine rehearsal only.
+
+Unchanged query gate passed: baseline P95 11.000 ms, materialized P95 3.848 ms; measured 64 MiB spills 7,995,392 and 14,778,368 bytes. Five independent pipeline trials produced initialization P50 8.143 s/P95 9.761 s (~24,617 input records/s); raw report and duplicate/replay/negative-gate assertions passed, including unchanged 50% same-profile relative policy comparison. Pipeline spill unmeasured; five-trial P95 maximum, not a stable tail estimate or production SLA. Prior failed runs are not erased. See docs/evidence/phase22_local_receipt.json and benchmarks/reference/ch05_pipeline/phase22_candidate.json. Airflow 3.4.1 lock installed, isolated SQLite metadata migration, DAG discovery with no import errors and installed graph checks passed; not PostgreSQL-backed scheduler execution.
+
+## Outstanding mandatory gates
+
+No Docker executable/daemon on test host. Live PostgreSQL source grants/keyset and shared catalog/concurrent clients, SeaweedFS S3 authenticated PUT/read/list/denial, Iceberg REST OAuth2/commit and read-back, PostgreSQL Airflow scheduler success/replay/failure, actual Docker restrictions and hosted CI must execute on an authorized host. Full six-resource PostgreSQL extraction is not promised by the sales-only teaching lab; local full six-source file workflow passed. The added Airflow graph job and updated CI extension preflight are source-reviewed/parsed, not hosted-run proof. IdP/TLS/IAM, distributed alert routing, capacity/SLA, independent target version migration and off-host recovery remain separate real-deployment gates. Optional MotherDuck local export verified; no remote token, cost, cloud query or paid account used. No full manuscript, private editorial register, generated databases/keys/virtual environments, customer data or live secrets bundled. Candidate asset not published and signed-out repository check returned 404. Approval and final public release/download/checksum validation are pending. Do not submit the manuscript before the designated public edition asset exists.

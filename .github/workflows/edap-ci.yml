@@ -1,0 +1,82 @@
+name: EDAP serving CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Prepare locked core and API environments
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.lock
+          .venv/bin/python -m pip check
+          python -m venv .venv-api
+          .venv-api/bin/python -m pip install -r requirements-api.lock
+          .venv-api/bin/python -m pip check
+          .venv/bin/python -c "import duckdb; duckdb.connect().execute('SET allow_unsigned_extensions=false; INSTALL avro; INSTALL ducklake; INSTALL iceberg')"
+      - name: Run clean integrated local capstone and diagnostics
+        run: |
+          .venv/bin/python scripts/capstone.py --api-python .venv-api/bin/python --output data/ci-capstone
+          .venv/bin/python scripts/diagnose_capstone.py --run-root data/ci-capstone --as-of 2026-01-27T01:00:00+00:00
+          .venv/bin/python tests/test_capstone_diagnostics.py --run-root data/ci-capstone
+          .venv/bin/python scripts/verify_readiness.py --run-root data/ci-capstone
+          .venv/bin/python tests/test_readiness.py --run-root data/ci-capstone
+      - name: Build and smoke test isolated serving container
+        run: |
+          export EDAP_UID=$(id -u) EDAP_GID=$(id -g)
+          test "$EDAP_UID" -ne 0
+          export EDAP_GOVERNED_ROOT="$PWD/data/ci-capstone/pipeline/governed"
+          export EDAP_JWT_KEY_FILE="$RUNNER_TEMP/edap-ci-jwt.key"
+          export EDAP_PORT=8000
+          umask 077
+          trap 'docker compose -f infra/compose.yml down --remove-orphans; rm -f "$EDAP_JWT_KEY_FILE"' EXIT
+          .venv-api/bin/python -c 'import os,secrets; from pathlib import Path; p=Path(os.environ["EDAP_JWT_KEY_FILE"]); p.write_text(secrets.token_hex(32)); p.chmod(0o600)'
+          docker compose -f infra/compose.yml config --quiet
+          docker compose -f infra/compose.yml up --build --wait --wait-timeout 120
+          .venv-api/bin/python scripts/smoke_service.py --governed-root "$EDAP_GOVERNED_ROOT" --port "$EDAP_PORT"
+          docker tag edap-analytics-api:2.0.1 "edap-analytics-api:$GITHUB_SHA"
+          docker image inspect "edap-analytics-api:$GITHUB_SHA" --format '{{.Id}}'
+      - name: Package approved-run candidate
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir -p "$RUNNER_TEMP/edap-candidate"
+          cd "$RUNNER_TEMP/edap-candidate"
+          docker save "edap-analytics-api:$GITHUB_SHA" | gzip > edap-api.tar.gz
+          docker image inspect "edap-analytics-api:$GITHUB_SHA" --format '{{.Id}}' > image-id.txt
+          printf '%s\n' "$GITHUB_SHA" > commit.txt
+          sha256sum edap-api.tar.gz image-id.txt commit.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: edap-api-${{ github.sha }}
+          path: ${{ runner.temp }}/edap-candidate/
+          if-no-files-found: error
+          retention-days: 7
+      # No registry push or deployment credentials in this unprivileged validation workflow.
+
+  airflow-graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Install separate Airflow lock and check DAG graph
+        run: |
+          python -m venv .venv-airflow
+          .venv-airflow/bin/python -m pip install -r requirements-airflow.lock
+          .venv-airflow/bin/python -m pip check
+          .venv-airflow/bin/python tests/test_airflow_graph.py

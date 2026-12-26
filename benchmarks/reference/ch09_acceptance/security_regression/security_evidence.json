@@ -1,0 +1,46 @@
+{
+  "release": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+  "manifest_sha256": "f1a5267a9701bf1ff45ada80cec6241a3d12bcaa6600158317e2de0449dabd8e",
+  "duckdb": "2.0.1",
+  "authorized_result": [
+    7461,
+    "2749671.69"
+  ],
+  "empty_result": [
+    0,
+    "0.00"
+  ],
+  "rejections": {
+    "cross_store": "PermissionError",
+    "unknown_subject": "PermissionError",
+    "injection_store": "PermissionError",
+    "reversed_dates": "ValueError",
+    "overlong_dates": "ValueError",
+    "persistent_write": "InvalidInputException",
+    "file_read": "PermissionException",
+    "file_export": "PermissionException",
+    "attach": "PermissionException",
+    "extension_load": "PermissionException",
+    "resource_change": "InvalidInputException",
+    "external_access_change": "InvalidInputException"
+  },
+  "settings": {
+    "access_mode": "read_only",
+    "allow_community_extensions": "false",
+    "allow_extension_repositories": "forbidden",
+    "allow_persistent_secrets": "false",
+    "allow_unredacted_secrets": "false",
+    "allow_unsigned_extensions": "false",
+    "autoinstall_known_extensions": "false",
+    "autoload_known_extensions": "false",
+    "enable_external_access": "false",
+    "lock_configuration": "true",
+    "max_temp_directory_size": "244.1 MiB",
+    "memory_limit": "488.2 MiB",
+    "threads": "2"
+  },
+  "bound_injection_returned_zero": true,
+  "raw_engine_not_per_subject_authorized": true,
+  "source_unchanged": true,
+  "created_external_files": false
+}

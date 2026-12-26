@@ -1,0 +1,110 @@
+logical_plan
+╭─ Order By ─────────────────────────────────╮
+│ Order By: region, category                 │
+╰──────────────────────┬─────────────────────╯
+╭─ Projection ─────────┴─────────────────────╮
+│ Expressions: region, category,             │
+│              sales_lines, net_sales        │
+╰──────────────────────┬─────────────────────╯
+╭─ Aggregate ──────────┴─────────────────────╮
+│ Groups: region, category                   │
+│ Expressions: count_star(), sum(net_sales)  │
+╰──────────────────────┬─────────────────────╯
+╭─ Filter ─────────────┴─────────────────────╮
+│ Expressions:                               │
+│ sales_date >= CAST('2026-01-15' AS DATE),  │
+│ sales_date < CAST('2026-01-22' AS DATE),   │
+│ category = CAST('Electronics' AS VARCHAR)  │
+╰──────────────────────┬─────────────────────╯
+╭─ Comparison Join ────┴─────────────────────╮
+│ Join Type: INNER                           │
+│ Conditions: product_id = product_id        │
+╰──────────────────────┬─────────────────────╯
+                       ├───────────────────────────────────────────────────────────────────────────────╮
+╭─ Comparison Join ────┴─────────────────────╮                                       ╭─ Projection ────┴─────────────────╮
+│ Join Type: INNER                           │                                       │ Expressions: product_id,          │
+│ Conditions: store_id = store_id            │                                       │              product_name,        │
+╰──────────────────────┬─────────────────────╯                                       │              category,            │
+                       ├─────────────────────────────────────────╮                   │              supplier_id,         │
+╭─ Projection ─────────┴─────────────────────╮  ╭─ Projection ───┴────────────────╮  │              supplier_name        │
+│ Expressions: order_id, line_number,        │  │ Expressions: store_id,          │  ╰─────────────────┬─────────────────╯
+│              product_id, store_id,         │  │              store_name, region │  ╭─ Ducklake Scan ─┴─────────────────╮
+│              customer_id, sold_at,         │  ╰────────────────┬────────────────╯  │ Table: lake.analytics.dim_product │
+│              sales_date, quantity,         │  ╭─ Ducklake Scan ┴────────────────╮  ╰───────────────────────────────────╯
+│              unit_price, discount_amount,  │  │ Table: lake.analytics.dim_store │
+│              currency, gross_sales,        │  ╰─────────────────────────────────╯
+│              net_sales, updated_at,        │
+│              source_version                │
+╰──────────────────────┬─────────────────────╯
+╭─ Ducklake Scan ──────┴─────────────────────╮
+│ Table: lake.analytics.fact_sales           │
+╰────────────────────────────────────────────╯
+
+
+logical_opt
+╭─ Order By ───────────────────────────────────────────────────────────────╮
+│ Order By: region, category                                               │
+│ ~3 rows                                                                  │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Projection ────────────────────────┴────────────────────────────────────╮
+│ Expressions: region, category, sales_lines, net_sales                    │
+│ ~3 rows                                                                  │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Aggregate ─────────────────────────┴────────────────────────────────────╮
+│ Groups: region, category                                                 │
+│ Expressions: count_star(), sum(net_sales)                                │
+│ ~3 rows                                                                  │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Comparison Join ───────────────────┴────────────────────────────────────╮
+│ Join Type: INNER                                                         │
+│ Conditions: store_id = store_id                                          │
+│ ~3,809 rows                                                              │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+                                      ├────────────────────────────────────────────────────────╮
+╭─ Comparison Join ───────────────────┴────────────────────────────────────╮  ╭─ Ducklake Scan ┴────────────────╮
+│ Join Type: INNER                                                         │  │ Table: lake.analytics.dim_store │
+│ Conditions: product_id = product_id                                      │  │ ~4 rows                         │
+│ ~3,809 rows                                                              │  ╰─────────────────────────────────╯
+╰─────────────────────────────────────┬────────────────────────────────────╯
+                                      ├─────────────────────────────────────────────────────────╮
+╭─ Ducklake Scan ─────────────────────┴────────────────────────────────────╮  ╭─ Ducklake Scan ─┴─────────────────╮
+│ Filters:                                                                 │  │ Filters: category = 'Electronics' │
+│ (sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE) │  │ Table: lake.analytics.dim_product │
+│ Table: lake.analytics.fact_sales                                         │  │ ~4 rows                           │
+│ ~20,000 rows                                                             │  ╰───────────────────────────────────╯
+╰──────────────────────────────────────────────────────────────────────────╯
+
+
+physical_plan
+╭─ Order By ───────────────────────────────────────────────────────────────╮
+│ Order By: region ASC, category ASC                                       │
+│ ~3 rows                                                                  │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Hash Group By ─────────────────────┴────────────────────────────────────╮
+│ Groups: #0, #1                                                           │
+│ Aggregates: count_star(), sum(#2)                                        │
+│ ~3 rows                                                                  │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Projection ────────────────────────┴────────────────────────────────────╮
+│ Projections: region, category, net_sales                                 │
+│ ~3,809 rows                                                              │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+╭─ Hash Join ─────────────────────────┴────────────────────────────────────╮
+│ Join Type: INNER                                                         │
+│ Conditions: store_id = store_id                                          │
+│ ~3,809 rows                                                              │
+╰─────────────────────────────────────┬────────────────────────────────────╯
+                                      ├────────────────────────────────────────────────────────╮
+╭─ Hash Join ─────────────────────────┴────────────────────────────────────╮  ╭─ Ducklake Scan ┴────────────────╮
+│ Join Type: INNER                                                         │  │ Table: lake.analytics.dim_store │
+│ Conditions: product_id = product_id                                      │  │ Projections: store_id, region   │
+│ ~3,809 rows                                                              │  │ ~4 rows                         │
+╰─────────────────────────────────────┬────────────────────────────────────╯  ╰─────────────────────────────────╯
+                                      ├─────────────────────────────────────────────────────────╮
+╭─ Ducklake Scan ─────────────────────┴────────────────────────────────────╮  ╭─ Ducklake Scan ─┴─────────────────╮
+│ Table: lake.analytics.fact_sales                                         │  │ Table: lake.analytics.dim_product │
+│ Projections: product_id, store_id, net_sales                             │  │ Projections: product_id, category │
+│ Filters:                                                                 │  │ Filters: category = 'Electronics' │
+│ (sales_date >= '2026-01-15'::DATE) AND (sales_date < '2026-01-22'::DATE) │  │ ~4 rows                           │
+│ ~20,000 rows                                                             │  ╰───────────────────────────────────╯
+╰──────────────────────────────────────────────────────────────────────────╯

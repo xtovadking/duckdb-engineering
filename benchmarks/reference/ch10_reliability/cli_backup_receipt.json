@@ -1,0 +1,11 @@
+{
+  "format": "edap_serving_backup_v1",
+  "pointer": {
+    "release_id": "gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e",
+    "manifest_sha256": "f1a5267a9701bf1ff45ada80cec6241a3d12bcaa6600158317e2de0449dabd8e"
+  },
+  "watermark": "2026-01-27T00:00:00+00:00",
+  "duckdb_version": "2.0.1",
+  "created_at_utc": "2026-12-25T00:30:31.541556+00:00",
+  "receipt_sha256": "2713b51e66022120fdb03f938c9311428a36d14229baf18f77d3b0bd127dc24b"
+}

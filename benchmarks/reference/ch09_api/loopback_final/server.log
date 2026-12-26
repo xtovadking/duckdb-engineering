@@ -1,0 +1,13 @@
+INFO:     Started server process [374]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:53595 (Press CTRL+C to quit)
+{"duration_ms":1.289,"event":"http_request","release_id":"gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e","request_id":"24d1abca969b40729f0d8bb7b32c36df","route":"health","status":200,"timestamp":"2026-12-25T00:08:52.077093+00:00"}
+{"duration_ms":2.599,"event":"query_completed","outcome":"success","release_id":"gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e","request_id":"2cc6ab3d571a45c69b4ca387e6f3d3c7","result_rows":1,"timestamp":"2026-12-25T00:08:52.083802+00:00"}
+{"duration_ms":5.137,"event":"http_request","release_id":"gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e","request_id":"2cc6ab3d571a45c69b4ca387e6f3d3c7","route":"store_sales","status":200,"timestamp":"2026-12-25T00:08:52.084460+00:00"}
+{"duration_ms":0.58,"event":"http_request","release_id":"gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e","request_id":"001c2d4b595c42cb964f2952c754c606","route":"store_sales","status":401,"timestamp":"2026-12-25T00:08:52.086539+00:00"}
+{"duration_ms":0.936,"event":"http_request","release_id":"gov-f7501735524f6c94299afba8b5fb4b049074203b99748bc4f9931c6bf3f3885e","request_id":"a2cfd6038baf4c339e56228a70ab82c1","route":"store_sales","status":403,"timestamp":"2026-12-25T00:08:52.088594+00:00"}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [374]
