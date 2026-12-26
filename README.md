@@ -6,6 +6,10 @@
 
 The Enterprise DuckDB Analytics Platform (EDAP) is a synthetic retail analytics reference implementation. The local workflow and the isolated PostgreSQL, S3-compatible storage, shared DuckLake, Iceberg REST, Airflow scheduler/recovery and Docker service profiles passed their documented hosted acceptance checks. This is a production-oriented teaching reference, not a certified deployment on a reader’s infrastructure. No paid account is required for the core. MotherDuck is optional and must not be accessed without approved account, billing and data-transfer permissions.
 
+## Get the Book
+
+[Kindle](https://www.amazon.com/dp/B0HXW9XDJQ) · [Paperback](https://www.amazon.com/dp/B0HXWC6RSK) · [Hardcover](https://www.amazon.com/dp/B0HXWL2C14)
+
 ## Prerequisites and setup
 
 Reference host: Linux x86-64, CPython 3.12.16, DuckDB 2.0.1 LTS. Use a POSIX filesystem (writer locks and atomic publication); Windows and macOS require independent compatibility checks. Allow several GB of writable disk for two environments plus generated datasets; more for benchmark output/containers. A multi-core host with at least 8 GB RAM is a practical starting recommendation, not a validated minimum. Install signed, version/platform-compatible extensions from trusted repositories (internet or approved offline artifacts needed). Never install untrusted extensions or commit credentials.
