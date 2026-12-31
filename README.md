@@ -103,3 +103,9 @@ and [service profiles](docs/service-profiles.md) for the observed scope,
 reproduction steps and limits. Reader-local configuration, paid cloud
 capabilities and actual organization-specific operational acceptance are
 separate. The exact earlier rc.2 archive passed fresh core/API/CLI onboarding, all 20 capstone stages, six negative readiness controls, the 69-command progressive sequence, and the separate 20-trial benchmark with all raw-report assertions. The stable edition changes only documentation, verification-data receipts and the source manifest; runtime code, dependency locks, fixtures and CI definitions remain byte-identical to the tested candidate. Prior candidate archives remain unchanged.
+
+## XTOV Engineering Newsletter
+
+Build Better AI Systems. Join our free weekly newsletter for practical AI engineering, intelligent automation, data engineering, AI agents, and production-ready systems.
+
+**[Subscribe for free](https://xtov-engineering.kit.com/newsletter)** · [Visit the newsletter website](https://xtov-engineering.kit.com/profile)
